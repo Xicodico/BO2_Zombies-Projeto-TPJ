@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
+from constants import PLAYER_SHOOT_COOLDOWN_SECONDS
 
 if TYPE_CHECKING:
     from Player import Player
@@ -10,73 +11,56 @@ class Command():
     def execute() -> None:
         raise NotImplemented
 
-    def get_prev_pos():
-        raise NotImplemented
-
 
 
 class Up(Command):
     def execute(self, player: Player) -> None:
-        self.prev_pos = player.get_Player_body().copy()
-        player.set_Player_direction((0,-1))
-
-    def get_prev_pos(self):
-        return self.prev_pos
-
+        print("Move Up")
+        player.add_velocity((0,1))
 
 
 class Down(Command):
     def execute(self, player: Player) -> None:
-        self.prev_pos = player.get_player_body().copy()
-        player.set_player_direction((0,1))
-
-    def get_prev_pos(self):
-        return self.prev_pos
-
+        print("Move Down")
+        player.add_velocity((0,-1))
 
 
 
 class Left(Command):
     def execute(self, player: Player) -> None:
-        self.prev_pos = player.get_player_body().copy()
-        player.set_Player_direction((-1,0))
-
-    def get_prev_pos(self):
-        return self.prev_pos
+        print("Move Left")
+        player.add_velocity((-1,0))
 
 
 
 class Right(Command):
     def execute(self, player: Player):
-        self.prev_pos = player.get_player_body().copy()
-        player.set_player_direction((1,0))
+        print("Move Right")
+        player.add_velocity((1,0))
 
-    def get_prev_pos(self):
-        return self.prev_pos
 
 
 class Space(Command):
     def execute(self, player: Player):
-        player.shoot()
+        if player.get_shot_cooldown() <= 0:
+            player.shoot()
+            player.set_shot_cooldown(PLAYER_SHOOT_COOLDOWN_SECONDS)
 
 
 
 class No_op(Command):
     def execute(self, player: Player):
-        self.prev_pos = player.get_player_body().copy()
-
-    def get_prev_pos(self):
-        return self.prev_pos
+        pass
 
 
 class InputHandler():
     def __init__(self):
         self.command = {
-            pygame.K_DOWN : Down,
-            pygame.K_UP : Up,
-            pygame.K_LEFT : Left,
-            pygame.K_RIGHT : Right,
-            pygame.K_SPACE: Space,
+            pygame.K_s : Down,
+            pygame.K_w : Up,
+            pygame.K_a : Left,
+            pygame.K_d : Right,
+            pygame.MOUSEBUTTONDOWN: Space,
             0 : No_op
         }
 
@@ -104,12 +88,21 @@ class InputHandler():
 
     def handleEvents(self, player: Player):
         for event in self.__events:
+
+            print(event)
+
             if event.type == pygame.QUIT:
                 player.running(False)
                 
             elif event.type == pygame.KEYDOWN:
                 command: Command = self.handleInput(event_key=event.key)
                 command.execute(player)
+
+            elif event.type == 32788:
+                command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONDOWN)
+                command.execute(player)
+
+
                 
     
         if not pygame.event.get():

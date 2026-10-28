@@ -11,18 +11,9 @@ class Render():
         self.__scale = scale
         self.__width = width
         self.__height = height
-        self.__dt = 0.0
 
         self.display = pygame.display.set_mode((self.__scale * self.__width, self.__scale * self.__height))
 
-
-    # Setter and Getters -----------------
-
-    def get_dt(self) -> float:
-         return self.__dt
-
-    def set_dt(self, dt) -> None:
-         self.__dt = dt
 
     # ------------------------------------
     # Quit function ----------------------
@@ -53,23 +44,21 @@ class Render():
 
     def draw_shot(self, shots: list[Shot]) -> None:
         for shot in shots:
-            pygame.draw.circle(self.display, "white",shot.position, shot.radius, width=SHOT_WIDTH)
+            pygame.draw.circle(self.display, "white",center=shot.get_position(), radius=shot.get_radius(), width=SHOT_WIDTH)
 
 
     def draw_players(self, players: list[Player]) -> None:
         for player in players:
-            pygame.draw.polygon(self.display, "white", self.triangle(player.position, PLAYER_RADIUS,1), 0)
+            pygame.draw.polygon(self.display, "white", self.triangle(player.get_position(), PLAYER_RADIUS,1), 0)
 
     # ------------------------------------
     # Update window ----------------------
 
-    def update(self, clock: pygame.time.Clock, players, shots) -> None:
+    def update(self, players: list[Player], shots: list[Shot]) -> None:
 
-        self.display.fill("darkslategrey")
+        self.display.fill("gray20")
 
-        
         self.draw_players(players)
         self.draw_shot(shots)
 
         pygame.display.flip()
-        self.set_dt(clock.tick(30) / 1000)

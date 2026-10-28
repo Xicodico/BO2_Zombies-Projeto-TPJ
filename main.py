@@ -23,25 +23,24 @@ def main():
     
 
     player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
-    
-
 
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
     inputHandler = InputHandler()
-    game_object = GameObject()
+    game_object = GameObject([player])
     
 
     while game_object.running():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
+        inputHandler.handleEvents(player)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
 
-        render.update()
+        render.update([player], player.get_shots())
 
 
     render.quit()
