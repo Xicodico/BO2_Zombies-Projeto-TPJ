@@ -28,9 +28,9 @@ class Render():
 
     # ------------------------------------
     # Triangle shape ---------------------
-    def triangle(self, position, length, size) -> list[pygame.Vector2]:
-        forward = pygame.Vector2(0,size).rotate(180)
-        right = pygame.Vector2(0,size).rotate(90) * length / 1.5
+    def triangle(self, position, length, rotation, size=1) -> list[pygame.Vector2]:
+        forward = pygame.Vector2(0,size).rotate(rotation)
+        right = pygame.Vector2(0,size).rotate(rotation+90) * length / 1.5
 
         a = position + forward * length
         b = position - forward * length - right
@@ -49,7 +49,8 @@ class Render():
 
     def draw_players(self, players: list[Player]) -> None:
         for player in players:
-            pygame.draw.polygon(self.display, "white", self.triangle(player.get_position(), PLAYER_RADIUS,1), 0)
+            pygame.draw.polygon(self.display, "white",
+                                self.triangle(player.get_position(), PLAYER_RADIUS, player.get_rotation()), 0)
 
     # ------------------------------------
     # Update window ----------------------
