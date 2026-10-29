@@ -17,27 +17,23 @@ class Command():
 class Up(Command):
     def execute(self, player: Player) -> None:
         print("Move Up")
-        player.set_direction((0,-1))
 
 
 class Down(Command):
     def execute(self, player: Player) -> None:
         print("Move Down")
-        player.set_direction((0,1))
 
 
 
 class Left(Command):
     def execute(self, player: Player) -> None:
         print("Move Left")
-        player.set_direction((-1,0))
 
 
 
 class Right(Command):
     def execute(self, player: Player):
         print("Move Right")
-        player.set_direction((1,0))
 
 
 
@@ -73,10 +69,6 @@ class No_op(Command):
 class InputHandler():
     def __init__(self):
         self.command = {
-            pygame.K_s : Down,
-            pygame.K_w : Up,
-            pygame.K_a : Left,
-            pygame.K_d : Right,
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
@@ -84,6 +76,7 @@ class InputHandler():
         }
 
         self.__events = []
+        self.__pressed_keys: set[int] = set()
 
 
     # -------------------------------------
@@ -106,20 +99,25 @@ class InputHandler():
     # Event handler ----------------------
 
     def handleEvents(self, player: Player):
+
+
         for event in self.__events:
 
             print(event)
 
             if event.type == pygame.QUIT:
                 player.running(False)
-                
-            elif event.type == pygame.KEYDOWN:
-                command: Command = self.handleInput(event_key=event.key)
-                command.execute(player)
 
-            elif event.type == pygame.TEXTINPUT:
-                command: Command = self.handleInput(event_key=ord(event.dict.get('text')))
-                command.execute(player)
+            # Player Movement -----------------------------
+
+            elif event.type == pygame.KEYDOWN:
+                self.__pressed_keys.add(event.key)
+
+            elif event.type == pygame.KEYUP:
+                self.__pressed_keys.discard(event.key)
+
+
+            # Shooting Action ------------------------------
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if event.dict.get('button') == 1:
@@ -131,14 +129,30 @@ class InputHandler():
                     command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONUP)
                     command.execute(player)
 
+            # Rotating player --------------------------------
+
             elif event.type == pygame.MOUSEMOTION:
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
                     command.execute(player, event.dict.get('pos'))
 
+        direction = (
+            int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
+            int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
+        )
 
-                
+
+        if direction != (0,0):
+            if pygame.K_LSHIFT in self.__pressed_keys:
+                player.set_sprint(True)
+
+            else:
+                player.set_sprint(False)
+
+            player.set_direction(direction)
+            
+     
     
-        if not pygame.event.get():
+        if not self.__events:
             command: Command = self.handleInput(event_key=0)
             command.execute(player)
 
@@ -148,4 +162,3 @@ class InputHandler():
             return self.command[0]()
 
         return self.command[event_key]()
-

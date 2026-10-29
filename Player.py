@@ -8,13 +8,13 @@ class Player():
         self.__position = (x,y)
         self.__radius = PLAYER_RADIUS
 
-        self.__direction = (0,0)
-        self.__velocity = 0
+        self.__direction: tuple[int,int] = (0,0)
+        self.__velocity = 0.0
+        self.__is_sprinting = False
+        self.__rotation = 0.0
 
-        self.__rotation: float = 0
 
-
-        self.__shot_cooldown: float = 0
+        self.__shot_cooldown = 0.0
         self.__shots: list[Shot] = []
         self.__shooting = False
 
@@ -46,6 +46,9 @@ class Player():
     def get_shooting(self) -> bool:
         return self.__shooting
 
+    def get_sprinting(self) -> bool:
+        return self.__is_sprinting
+
     # -------------------------------------------
     # Setters ----------------------------------
 
@@ -60,13 +63,17 @@ class Player():
 
     def set_direction(self, direction) -> None:
         self.__direction = direction
-        self.__velocity = PLAYER_SPEED
+        self.__velocity = 2*PLAYER_SPEED if self.__is_sprinting else PLAYER_SPEED
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
 
-    def set_shooting(self, flag) -> None:
+
+    def set_shooting(self, flag: bool) -> None:
         self.__shooting = flag
+
+    def set_sprint(self, flag: bool) -> None:
+        self.__is_sprinting = flag
 
 
     # -------------------------------------------
@@ -118,8 +125,12 @@ class Player():
 
 
         self.move(dt)
-        self.__velocity = self.__velocity - PLAYER_SPEED * dt if self.__velocity - PLAYER_SPEED * dt > 0 \
-                                                              else 0
+
+        if self.__velocity - PLAYER_SPEED * dt > 0:
+            self.__velocity -= PLAYER_SPEED * dt
+
+        else:
+            self.__velocity = 0
 
     def shoot(self) -> None:
         shot = Shot(self.get_position()[0],self.get_position()[1])
