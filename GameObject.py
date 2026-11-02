@@ -4,8 +4,6 @@ from Player import Player
 from Shot import Shot
 
 
-from constants import SCREEN_SCALE
-
 class GameObject():
 
     def __init__(self, players: list[Player], shots= [],

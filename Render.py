@@ -13,6 +13,8 @@ class Render():
         self.__height = height
 
         self.display = pygame.display.set_mode((self.__scale * self.__width, self.__scale * self.__height))
+        pygame.display.set_caption('BO2 Zombies')
+        
 
 
     # ------------------------------------
