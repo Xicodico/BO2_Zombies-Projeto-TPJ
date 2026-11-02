@@ -5,7 +5,8 @@ from .settings import MAX_FPS, MAX_FRAME_TIME, SCREEN_H, SCREEN_W, SIM_DT, TITLE
 
 
 class App:
-    def __init__(self):
+    def __init__(self, start=None):
+        """start: optional function app -> first Scene (default: the menu)."""
         pygame.init()
         pygame.display.set_caption(TITLE)
         self.screen = pygame.display.set_mode((SCREEN_W, SCREEN_H))
@@ -13,7 +14,8 @@ class App:
         self.running = True
         self.fps = 0.0
         from .scenes import MenuScene
-        self.scene = MenuScene(self)
+        self.scene = (start or MenuScene)(self)
+        pygame.mouse.set_visible(self.scene.show_cursor)
         self._next_scene = None
 
     def change_scene(self, scene):
@@ -41,6 +43,8 @@ class App:
             pygame.display.flip()
 
             if self._next_scene is not None:
+                self.scene.leave()
                 self.scene, self._next_scene = self._next_scene, None
                 pygame.mouse.set_visible(self.scene.show_cursor)
+        self.scene.leave()
         pygame.quit()

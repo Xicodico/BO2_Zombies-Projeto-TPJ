@@ -106,5 +106,34 @@ class WorldTests(unittest.TestCase):
         self.assertEqual(PlayerInput.from_dict(i.to_dict()), i)
 
 
+
+class NetworkTests(unittest.TestCase):
+    def test_host_and_client_over_localhost(self):
+        import time
+        from game.net import Client, RemoteWorld, Server, snapshot
+        server = Server(port=5599)
+        client = Client("127.0.0.1", 5599)
+        try:
+            world = World(TileMap.load(MAP_PATH))
+            world.add_player(0)
+            deadline = time.time() + 3
+            while client.pid is None or client.state is None:
+                joined, _, inputs = server.poll()
+                for pid in joined:
+                    world.add_player(pid)
+                if client.pid is not None:
+                    client.send_input(PlayerInput(move=Vector2(1, 0)))
+                world.update(1 / 60, inputs)
+                server.broadcast(snapshot(world, 0, False))
+                time.sleep(0.01)
+                self.assertLess(time.time(), deadline)
+            remote = RemoteWorld(world.map)
+            remote.apply(client.state)
+            self.assertEqual(sorted(remote.players), [0, 1])
+        finally:
+            client.close()
+            server.close()
+
+
 if __name__ == "__main__":
     unittest.main()
