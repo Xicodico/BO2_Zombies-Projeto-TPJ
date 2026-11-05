@@ -45,10 +45,16 @@ class Perks(Interactable):
     # --------------------------------
     # Interact Function --------------
 
-    def interact(self, player: Player):
+    def interact(self, player: Player) -> None:
         if player.get_points() >= self._cost:
             player.set_points(player.get_points() - self._cost)
             print(f'Interacted with  {self.__class__.__name__}')
+            
+            player.add_perk(self.__class__.__name__)
+            print('Current perks: ', player.get_perks())
+
+            self._is_interactable = False
+            self._show_text = False
 
 
 
@@ -61,33 +67,60 @@ class Jugger_Nog(Perks):
         self.set_cost(2500)
         self._symbol = None
 
+    def interact(self, player):
+        super().interact(player)
+        player.set_health(250)
+
+
+
 
 class Speed_Cola(Perks):
     def __init__(self, x, y, rotation, width=10, height=40):
         super().__init__(x, y, rotation, width, height)
 
+        self._color = 'darkgreen'
         self.set_cost(3000)
         self._symbol = None
+
+    def interact(self, player):
+        super().interact(player)
+        player.set_velocity(250)
 
 
 class Quick_Revive(Perks):
     def __init__(self, x, y, rotation, width=10, height=40):
         super().__init__(x, y, rotation, width, height)
+
+        self._color = 'cyan3'
         self.set_cost(1500)
         self._symbol = None
+
+    def interact(self, player):
+        super().interact(player)
+        player.set_health(250)
 
 
 class Double_Tap(Perks):
     def __init__(self, x, y, rotation, width=10, height=40):
         super().__init__(x, y, rotation, width, height)
 
+        self._color = 'gold'
         self.set_cost(2000)
         self._symbol = None
+
+    def interact(self, player):
+        super().interact(player)
+        player.set_health(250)
 
 
 class Stamina_Up(Perks):
     def __init__(self, x, y, rotation, width=10, height=40):
         super().__init__(x, y, rotation, width, height)
 
+        self._color = 'goldenrod4'
         self.set_cost(2000)
         self._symbol = None
+
+    def interact(self, player):
+        super().interact(player)
+        player.set_health(250)

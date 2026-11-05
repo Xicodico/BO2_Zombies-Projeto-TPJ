@@ -23,9 +23,10 @@ class Player():
 
 
         self._points = 5000
+        self._health = 100
         self._can_interact = False
         self._interacted = False
-        self._current_perks: set[str] = []
+        self._current_perks: set[str] = set([])
         
 
 
@@ -76,6 +77,9 @@ class Player():
     def get_perks(self) -> set[str]:
         return self._current_perks
 
+    def get_health(self) -> int:
+        return self._health
+
     # -------------------------------------------
     # Setters ----------------------------------
 
@@ -112,6 +116,9 @@ class Player():
 
     def set_points(self, points: int) -> None:
         self._points = points
+
+    def set_health(self, health: int) -> None:
+        self._health = health
 
 
 

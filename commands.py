@@ -79,9 +79,6 @@ class InputHandler():
 
 
         for event in self.__events:
-
-            #print(event)
-
             if event.type == pygame.QUIT:
                 player.set_player_running(False)
 

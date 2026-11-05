@@ -80,9 +80,7 @@ class GameObject():
                         interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
                 if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
-                    player.set_points( player.get_points() - interactable.get_cost() )
-                    interactable.set_show_text(False)
-                    interactable.set_is_interactable(False)
+                    interactable.interact(player)
 
                 
 
