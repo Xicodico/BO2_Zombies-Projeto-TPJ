@@ -16,14 +16,16 @@ class Player():
         self.__is_sprinting = False
         self.__rotation = 0.0
 
-
+        self._weapon = ''
         self.__shot_cooldown = 0.0
         self.__shots: list[Shot] = []
         self.__shooting = False
 
 
-        self._points = 500
+        self._points = 5000
         self._can_interact = False
+        self._interacted = False
+        self._current_perks: set[str] = []
         
 
 
@@ -60,11 +62,19 @@ class Player():
     def get_sprinting(self) -> bool:
         return self.__is_sprinting
 
+
+
     def get_points(self) -> int:
         return self._points
 
-    def get_interact(self) -> bool:
+    def get_can_interact(self) -> bool:
         return self._can_interact
+
+    def get_interacted(self) -> bool:
+        return self._interacted
+
+    def get_perks(self) -> set[str]:
+        return self._current_perks
 
     # -------------------------------------------
     # Setters ----------------------------------
@@ -88,16 +98,17 @@ class Player():
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
 
-
     def set_shooting(self, flag: bool) -> None:
         self.__shooting = flag
 
     def set_sprint(self, flag: bool) -> None:
         self.__is_sprinting = flag
 
-    def set_interact(self, flag: bool) -> None:
+    def set_can_interact(self, flag: bool) -> None:
         self._can_interact = flag
 
+    def set_interacted(self, flag: bool) -> None:
+        self._interacted = flag
 
     def set_points(self, points: int) -> None:
         self._points = points
@@ -127,7 +138,13 @@ class Player():
         self.__position = (self.__position[0] + direction[0], \
                             self.__position[1] + direction[1] )
 
-        #print(self.__position)
+
+    # ------------------------------------------
+    # Add Perks --------------------------------
+
+    def add_perk(self, perk_name) -> None:
+        self._current_perks.add(perk_name)
+
 
     # ------------------------------------------
     # Update Player ----------------------------

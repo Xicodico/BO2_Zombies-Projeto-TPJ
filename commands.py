@@ -116,13 +116,14 @@ class InputHandler():
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
             int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
         )
-        
 
-        if ( pygame.K_e in self.__pressed_keys ) and player.get_interact():
+
+        if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
             self._hold_counter += 1
 
             if self._hold_counter >= PLAYER_HOLD_NUMBER:
                 print('Player interacted!')
+                player.set_interacted(True)
                 self._hold_counter = 0
 
         else:

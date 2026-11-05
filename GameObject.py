@@ -51,24 +51,40 @@ class GameObject():
 
 
         for interactable in self._interactables:
-            ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
-                       interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
+            if interactable.get_is_interactable():
+                ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
+                        interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
-            if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
-                interactable.set_show_text(True)
-                player.set_interact(True)
-                counter += 1
+                if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
+                    interactable.set_show_text(True)
+                    counter += 1
 
-            else:
-                interactable.set_show_text(False)
+                else:
+                    interactable.set_show_text(False)
 
-        if counter >= 1:
-            player.set_interact(True)
+        if (counter >= 1) and player.get_points() >= interactable.get_cost():
+            player.set_can_interact(True)
         else:
-            player.set_interact(False)
+            player.set_can_interact(False)
 
-            
 
+    # ----------------------------------------
+    # Make an interaction possible. If it is a door open it, if it is a box give a weapon, if it is a perk give the name string
+    
+    def interaction(self, player: Player):
+        px , py = player.get_position()
+        
+        for interactable in self._interactables:
+            if interactable.get_is_interactable():
+                ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
+                        interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
+
+                if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
+                    player.set_points( player.get_points() - interactable.get_cost() )
+                    interactable.set_show_text(False)
+                    interactable.set_is_interactable(False)
+
+                
 
     # ------------------------------------------
     # Update Game Object -----------------------
@@ -78,6 +94,10 @@ class GameObject():
         for player in self.__players:
             player.update(self.__dt)
             self.distance_to_interactable(player)
+
+            if player._interacted:
+                self.interaction(player)
+
 
             for shot in player.get_shots():
                 shot.update(self.__dt)
