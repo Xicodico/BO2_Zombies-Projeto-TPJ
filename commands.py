@@ -6,36 +6,11 @@ if TYPE_CHECKING:
 
 import pygame
 from math import atan, atan2
-from constants import PI
+from constants import PI, PLAYER_HOLD_NUMBER
 
 class Command():
     def execute() -> None:
         raise NotImplemented
-
-
-
-class Up(Command):
-    def execute(self, player: Player) -> None:
-        print("Move Up")
-
-
-class Down(Command):
-    def execute(self, player: Player) -> None:
-        print("Move Down")
-
-
-
-class Left(Command):
-    def execute(self, player: Player) -> None:
-        print("Move Left")
-
-
-
-class Right(Command):
-    def execute(self, player: Player):
-        print("Move Right")
-
-
 
 class LeftClick_Down(Command):
     def execute(self, player: Player):
@@ -78,6 +53,8 @@ class InputHandler():
         self.__events = []
         self.__pressed_keys: set[int] = set()
 
+        self._hold_counter = 0
+
 
     # -------------------------------------
     # Setter and Getter -------------------
@@ -103,10 +80,10 @@ class InputHandler():
 
         for event in self.__events:
 
-            print(event)
+            #print(event)
 
             if event.type == pygame.QUIT:
-                player.running(False)
+                player.set_player_running(False)
 
             # Player Movement -----------------------------
 
@@ -139,6 +116,17 @@ class InputHandler():
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
             int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
         )
+        
+
+        if ( pygame.K_e in self.__pressed_keys ) and player.get_interact():
+            self._hold_counter += 1
+
+            if self._hold_counter >= PLAYER_HOLD_NUMBER:
+                print('Player interacted!')
+                self._hold_counter = 0
+
+        else:
+            self._hold_counter = 0
 
 
         if direction != (0,0):

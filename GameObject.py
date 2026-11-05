@@ -2,14 +2,18 @@ import pygame
 
 from Player import Player
 from Shot import Shot
+from Interactable import Interactable
 
+from constants import PLAYER_INTERACT_DISTANCE
+from math import sqrt, pow
 
 class GameObject():
 
-    def __init__(self, players: list[Player], shots= [],
-                  zombies=[], Interactable=[], Non_Interactable=[]) -> None:
+    def __init__(self, players: list[Player], interactables: list[Interactable] ,shots= [],
+                  zombies=[], Non_Interactable=[]) -> None:
         
         self.__players: list[Player] = players
+        self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
 
@@ -27,16 +31,43 @@ class GameObject():
     # -----------------------------------------
     # Seters ----------------------------------
 
-
     def set_dt(self, dt) -> None:
          self.__dt = dt
 
     # ------------------------------------------
     # Game Running -----------------------------
 
-
     def running(self) -> bool:
-        return True
+        return all(player.get_player_running() for player in self.__players)
+
+
+    # -----------------------------------------
+    # Calculate Player Distance to Interactable
+    # If the distance is inferior to the interactable distance range then he cannot interact with it
+
+    def distance_to_interactable(self, player: Player):
+        px , py = player.get_position()
+        counter = 0
+
+
+        for interactable in self._interactables:
+            ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
+                       interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
+
+            if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
+                interactable.set_show_text(True)
+                player.set_interact(True)
+                counter += 1
+
+            else:
+                interactable.set_show_text(False)
+
+        if counter >= 1:
+            player.set_interact(True)
+        else:
+            player.set_interact(False)
+
+            
 
 
     # ------------------------------------------
@@ -46,6 +77,7 @@ class GameObject():
     def update(self) -> None:
         for player in self.__players:
             player.update(self.__dt)
+            self.distance_to_interactable(player)
 
             for shot in player.get_shots():
                 shot.update(self.__dt)

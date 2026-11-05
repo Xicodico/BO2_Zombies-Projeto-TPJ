@@ -5,6 +5,9 @@ from Shot import Shot
 
 class Player():
     def __init__(self, x: int, y: int) -> None:
+
+        self.__player_running = True
+
         self.__position = (x,y)
         self.__radius = PLAYER_RADIUS
 
@@ -19,11 +22,16 @@ class Player():
         self.__shooting = False
 
 
-        self._points = 
+        self._points = 500
+        self._can_interact = False
+        
 
 
     # -------------------------------------------
     # Getters -----------------------------------
+
+    def get_player_running(self) -> bool:
+        return self.__player_running
 
     def get_shot_cooldown(self) -> float:
         return self.__shot_cooldown
@@ -52,8 +60,17 @@ class Player():
     def get_sprinting(self) -> bool:
         return self.__is_sprinting
 
+    def get_points(self) -> int:
+        return self._points
+
+    def get_interact(self) -> bool:
+        return self._can_interact
+
     # -------------------------------------------
     # Setters ----------------------------------
+
+    def set_player_running(self, running: bool) -> None:
+        self.__player_running = running
 
     def set_shot_cooldown(self, cooldown) -> None:
         self.__shot_cooldown = cooldown
@@ -78,6 +95,14 @@ class Player():
     def set_sprint(self, flag: bool) -> None:
         self.__is_sprinting = flag
 
+    def set_interact(self, flag: bool) -> None:
+        self._can_interact = flag
+
+
+    def set_points(self, points: int) -> None:
+        self._points = points
+
+
 
     # -------------------------------------------
     # Increase Velocity -------------------------
@@ -91,10 +116,6 @@ class Player():
         return ( self.__direction[0] * self.__velocity * dt , \
                  self.__direction[1] * self.__velocity * dt)
 
-    # ------------------------------------------
-    # Player Running ---------------------------
-    def running(self, running=True) -> bool:
-        return running
 
 
     # -------------------------------------------
@@ -130,10 +151,12 @@ class Player():
         self.move(dt)
 
         if self.__velocity - PLAYER_SPEED * dt > 0:
-            self.__velocity -= PLAYER_SPEED * dt
+            self.__velocity -= PLAYER_SPEED * dt * 5
 
         else:
             self.__velocity = 0
+
+
 
     def shoot(self) -> None:
         shot = Shot(self.get_position()[0],self.get_position()[1])

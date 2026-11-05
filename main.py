@@ -6,6 +6,7 @@ from constants import * # Import de constantes
 # Import de atores no jogo -----------------
 from Player import Player
 from Shot import Shot
+from Perks import Jugger_Nog
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
@@ -21,12 +22,21 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
 
     
-
+    # Player --------------------------
     player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
 
+
+    # Interactables -------------------------------
+
+    jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
+
+
+    # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
     inputHandler = InputHandler()
-    game_object = GameObject([player])
+    game_object = GameObject([player], [jugger_nog])
+
+
     
 
     while game_object.running():
@@ -40,7 +50,7 @@ def main():
 
         # Render Game --------------------------
 
-        render.update([player], player.get_shots())
+        render.update([player], player.get_shots(),[jugger_nog])
 
 
     render.quit()
