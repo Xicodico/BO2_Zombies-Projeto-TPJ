@@ -1,5 +1,5 @@
 import pygame
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED, \
+from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, NORMAL_PLAYER_SPEED, \
                         PLAYER_SHOOT_SPEED, PLAYER_SHOOT_COOLDOWN_SECONDS, SCREEN_HEIGHT, SCREEN_WIDTH
 from Shot import Shot
 
@@ -13,6 +13,7 @@ class Player():
 
         self.__direction: tuple[int,int] = (0,0)
         self.__velocity = 0.0
+        self._player_speed = NORMAL_PLAYER_SPEED # Speed normal que é mudado ao obtermos a upgrade Stamina-Up
         self.__is_sprinting = False
         self.__rotation = 0.0
 
@@ -63,8 +64,6 @@ class Player():
     def get_sprinting(self) -> bool:
         return self.__is_sprinting
 
-
-
     def get_points(self) -> int:
         return self._points
 
@@ -97,10 +96,13 @@ class Player():
 
     def set_direction(self, direction) -> None:
         self.__direction = direction
-        self.__velocity = 2*PLAYER_SPEED if self.__is_sprinting else PLAYER_SPEED
+        self.__velocity = 2*self._player_speed if self.__is_sprinting else self._player_speed
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
+
+    def set_player_speed(self, speed) -> None:
+        self._player_speed = speed
 
     def set_shooting(self, flag: bool) -> None:
         self.__shooting = flag
@@ -174,8 +176,8 @@ class Player():
 
         self.move(dt)
 
-        if self.__velocity - PLAYER_SPEED * dt > 0:
-            self.__velocity -= PLAYER_SPEED * dt * 5
+        if self.__velocity - self._player_speed * dt > 0:
+            self.__velocity -= self._player_speed * dt * 5
 
         else:
             self.__velocity = 0

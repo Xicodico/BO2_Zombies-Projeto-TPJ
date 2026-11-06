@@ -17,7 +17,7 @@ class Render():
         pygame.display.set_caption('BO2 Zombies')
 
         pygame.font.init()
-        self.font = pygame.font.Font(pygame.font.get_default_font(), 36)
+        self.font = pygame.font.Font(pygame.font.get_default_font(), 18)
         text_surf = self.font.render('text',True,'red')
         self.display.blit(text_surf, (0,0))
 
@@ -73,7 +73,7 @@ class Render():
 
             if interactable.get_show_text():
                 text_surface = self.font.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
-                self.display.blit(text_surface, dest=(self.__scale*int_x,self.__scale *(int_y-10)))
+                self.display.blit(text_surface, dest=(self.__scale*int_x-2*int_w,self.__scale *(int_y+int_h)))
 
     # ------------------------------------
     # Update window ----------------------

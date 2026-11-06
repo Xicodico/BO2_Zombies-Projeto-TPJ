@@ -95,6 +95,8 @@ class GameObject():
 
             if player._interacted:
                 self.interaction(player)
+                player._can_interact = False
+                player._interacted = False
 
 
             for shot in player.get_shots():

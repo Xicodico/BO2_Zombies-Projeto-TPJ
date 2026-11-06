@@ -6,7 +6,7 @@ from constants import * # Import de constantes
 # Import de atores no jogo -----------------
 from Player import Player
 from Shot import Shot
-from Perks import Jugger_Nog
+from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
@@ -29,12 +29,13 @@ def main():
     # Interactables -------------------------------
 
     jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
+    stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,3*SCREEN_HEIGHT/4,0)
 
 
     # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
     inputHandler = InputHandler()
-    game_object = GameObject([player], [jugger_nog])
+    game_object = GameObject([player], [jugger_nog, stamina_up])
 
 
     
@@ -50,7 +51,7 @@ def main():
 
         # Render Game --------------------------
 
-        render.update([player], player.get_shots(),[jugger_nog])
+        render.update([player], player.get_shots(),[jugger_nog, stamina_up])
 
 
     render.quit()

@@ -1,6 +1,14 @@
 import pygame
 from constants import SHOT_RADIUS
 
+
+class Weapon():
+    def __init__(self):
+        pass
+
+
+
+
 class Shot():
     def __init__(self, x: float, y: float):
         self.__position = (x,y)

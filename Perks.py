@@ -1,6 +1,9 @@
 import pygame
+
+
 from Interactable import Interactable
 from Player import Player
+from constants import FASTER_PLAYER_SPEED
 
 
 class Perks(Interactable):
@@ -73,9 +76,8 @@ class Jugger_Nog(Perks):
 
 
 
-
 class Speed_Cola(Perks):
-    def __init__(self, x, y, rotation, width=10, height=40):
+    def __init__(self, x, y, rotation, width=40, height=80):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'darkgreen'
@@ -84,11 +86,11 @@ class Speed_Cola(Perks):
 
     def interact(self, player):
         super().interact(player)
-        player.set_velocity(250)
+        player.set_player_speed(FASTER_PLAYER_SPEED)
 
 
 class Quick_Revive(Perks):
-    def __init__(self, x, y, rotation, width=10, height=40):
+    def __init__(self, x, y, rotation, width=40, height=80):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'cyan3'
@@ -101,7 +103,7 @@ class Quick_Revive(Perks):
 
 
 class Double_Tap(Perks):
-    def __init__(self, x, y, rotation, width=10, height=40):
+    def __init__(self, x, y, rotation, width=40, height=80):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'gold'
@@ -114,7 +116,7 @@ class Double_Tap(Perks):
 
 
 class Stamina_Up(Perks):
-    def __init__(self, x, y, rotation, width=10, height=40):
+    def __init__(self, x, y, rotation, width=40, height=80):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'goldenrod4'
@@ -123,4 +125,4 @@ class Stamina_Up(Perks):
 
     def interact(self, player):
         super().interact(player)
-        player.set_health(250)
+        player.set_player_speed(FASTER_PLAYER_SPEED)

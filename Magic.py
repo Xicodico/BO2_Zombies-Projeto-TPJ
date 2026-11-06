@@ -7,7 +7,6 @@ class Magic(Interactable):
         self._radius = radius
 
 
-
     def get_radius(self) -> float:
         return self._radius
 
