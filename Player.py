@@ -28,7 +28,7 @@ class Player():
         self._can_interact = False
         self._interacted = False
         self._current_perks: set[str] = set([])
-        
+        self._current_perks_UI: set[pygame.Surface] = set([])        
 
 
     # -------------------------------------------
@@ -123,7 +123,6 @@ class Player():
         self._health = health
 
 
-
     # -------------------------------------------
     # Increase Velocity -------------------------
 
@@ -154,6 +153,9 @@ class Player():
     def add_perk(self, perk_name) -> None:
         self._current_perks.add(perk_name)
 
+
+    def add_perk_UI(self, perk_img) -> None:
+        self._current_perks_UI.add(perk_img)
 
     # ------------------------------------------
     # Update Player ----------------------------

@@ -5,7 +5,8 @@ from Player import Player
 from Interactable import Interactable
 
 
-from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH
+from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, PERK_RENDER_SIZE, \
+                      POINTS_POS_X, POINTS_POS_Y, PERK_POS_X, PERK_POS_Y
 
 class Render():
     def __init__(self, scale, width, height):
@@ -17,10 +18,9 @@ class Render():
         pygame.display.set_caption('BO2 Zombies')
 
         pygame.font.init()
-        self.font = pygame.font.Font(pygame.font.get_default_font(), 18)
-        text_surf = self.font.render('text',True,'red')
-        self.display.blit(text_surf, (0,0))
-
+        self.font_interactables = pygame.font.Font(pygame.font.get_default_font(), 18)
+        self.font_points = pygame.font.Font(pygame.font.get_default_font(), 26)
+        self.font_round = pygame.font.Font(pygame.font.get_default_font(), 32)
 
     # ------------------------------------
     # Quit function ----------------------
@@ -59,6 +59,23 @@ class Render():
             pygame.draw.polygon(self.display, "white",
                                 self.triangle(player.get_position(), PLAYER_RADIUS, player.get_rotation()), 0)
 
+            text_surface = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
+            self.display.blit(text_surface, dest=( POINTS_POS_X * self.__scale,
+                                                   POINTS_POS_Y * self.__scale))
+
+
+            for counter, perk in enumerate(player._current_perks_UI):
+
+                new_img = pygame.transform.scale(perk,
+                                                (self.__scale * PERK_RENDER_SIZE,
+                                                 self.__scale * PERK_RENDER_SIZE))
+                
+                self.display.blit(new_img, dest=(self.__scale * 
+                ( PERK_POS_X + (PERK_RENDER_SIZE * (counter-1) ) ),
+                                                 self.__scale * PERK_POS_Y))
+
+
+
     def draw_interactable(self, interactables: list[Interactable]):
         for interactable in interactables:
             int_x, int_y = interactable.get_position()
@@ -67,13 +84,15 @@ class Render():
             if interactable.get_radius():
                 pygame.draw.circle(self.display, interactable.get_color(),center=interactable.get_position(), radius=interactable.get_radius(), width=LINE_WIDTH)
             else:
-                pygame.draw.rect(self.display, interactable.get_color(), (self.__scale * int_x,
-                                        self.__scale * int_y,
-                                        self.__scale * int_w, self.__scale * int_h))
+                new_img = pygame.transform.scale(interactable.get_image(),
+                                                 (self.__scale * int_w, self.__scale * int_h))
+
+                self.display.blit(new_img, dest=(self.__scale * int_x,
+                                                self.__scale * int_y))
 
             if interactable.get_show_text():
-                text_surface = self.font.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
-                self.display.blit(text_surface, dest=(self.__scale*int_x-2*int_w,self.__scale *(int_y+int_h)))
+                text_surface = self.font_interactables.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
+                self.display.blit(text_surface, dest=(self.__scale*(int_x-int_w),self.__scale *(int_y+int_h)))
 
     # ------------------------------------
     # Update window ----------------------

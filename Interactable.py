@@ -52,6 +52,12 @@ class Interactable():
     def get_color(self) -> str:
         raise NotImplementedError()
 
+    def get_image(self) -> pygame.Surface:
+        raise NotImplementedError()
+
+    def get_player_perk_image(self) -> pygame.Surface:
+        raise NotImplementedError()
+
 
     # -------------------------------------------
     # Setters -----------------------------------
@@ -76,6 +82,12 @@ class Interactable():
 
     def set_text(self, text: str) -> None:
         self._text = text
+
+    def set_image(self, img: pygame.Surface) -> None:
+        raise NotImplementedError()
+
+    def set_player_perk_image(self, img: pygame.Surface) -> None:
+        raise NotImplementedError()
 
     # --------------------------------------------
     # Interact Function --------------------------

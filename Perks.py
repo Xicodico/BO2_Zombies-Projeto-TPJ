@@ -1,18 +1,20 @@
 import pygame
 
-
+from os.path import join
 from Interactable import Interactable
 from Player import Player
 from constants import FASTER_PLAYER_SPEED
 
 
 class Perks(Interactable):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._cost = None
         self._color = None
-        self._symbol = None
+        self._image = None
+        self._symbol = None # Corresponde ao Símbolo que aparece depois no player UI da perk
+                            # que acabou de apanhar
 
         self.set_text(f'Hold E to buy {self.__class__.__name__} (Cost: {self._cost})')
 
@@ -26,8 +28,10 @@ class Perks(Interactable):
     def get_color(self) -> str:
         return self._color
 
+    def get_image(self) -> pygame.Surface:
+        return self._image
 
-    def get_symbol(self) -> pygame.Surface:
+    def get_player_perk_image(self) -> pygame.Surface:
         return self._symbol
 
     # --------------------------------
@@ -40,8 +44,11 @@ class Perks(Interactable):
     def set_color(self, color) -> None:
         self._color = color
 
-    def set_symbol(self, symbol: pygame.Surface):
-        self._symbol = symbol
+    def set_image(self, image: pygame.Surface) -> None:
+        self._image = image
+
+    def set_player_perk_image(self, img: pygame.Surface) -> None:
+        self._symbol = img
 
 
 
@@ -54,6 +61,7 @@ class Perks(Interactable):
             print(f'Interacted with  {self.__class__.__name__}')
             
             player.add_perk(self.__class__.__name__)
+            player.add_perk_UI(self.get_player_perk_image())
             print('Current perks: ', player.get_perks())
 
             self._is_interactable = False
@@ -63,12 +71,17 @@ class Perks(Interactable):
 
 
 class Jugger_Nog(Perks):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'red'
         self.set_cost(2500)
-        self._symbol = None
+
+        path = join('PerkImages','Machines','JuggerNog_Machine.png')
+        self._image = pygame.image.load(path)
+
+        path = join('PerkImages','UI','JuggerNog_UI.png')
+        self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)
@@ -77,12 +90,17 @@ class Jugger_Nog(Perks):
 
 
 class Speed_Cola(Perks):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'darkgreen'
         self.set_cost(3000)
-        self._symbol = None
+
+        path = join('PerkImages','Machines','SpeedCola_Machine.png')
+        self._image = pygame.image.load(path)
+
+        path = join('PerkImages','UI','SpeedCola_UI.png')
+        self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)
@@ -90,12 +108,17 @@ class Speed_Cola(Perks):
 
 
 class Quick_Revive(Perks):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'cyan3'
         self.set_cost(1500)
-        self._symbol = None
+
+        path = join('PerkImages','Machines','QuickRevive_Machine.png')
+        self._image = pygame.image.load(path)
+
+        path = join('PerkImages','UI','QuickRevive_UI.png')
+        self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)
@@ -103,12 +126,17 @@ class Quick_Revive(Perks):
 
 
 class Double_Tap(Perks):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'gold'
         self.set_cost(2000)
-        self._symbol = None
+
+        path = join('PerkImages','Machines','DoubleTap_Machine.png')
+        self._image = pygame.image.load(path)
+
+        path = join('PerkImages','UI','DoubleTap_UI.png')
+        self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)
@@ -116,12 +144,17 @@ class Double_Tap(Perks):
 
 
 class Stamina_Up(Perks):
-    def __init__(self, x, y, rotation, width=40, height=80):
+    def __init__(self, x, y, rotation, width=100, height=180):
         super().__init__(x, y, rotation, width, height)
 
         self._color = 'goldenrod4'
         self.set_cost(2000)
-        self._symbol = None
+
+        path = join('PerkImages','Machines','StaminaUp_Machine.png')
+        self._image = pygame.image.load(path)
+
+        path = join('PerkImages','UI','StaminaUp_UI.png')
+        self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)

@@ -29,7 +29,7 @@ def main():
     # Interactables -------------------------------
 
     jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
-    stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,3*SCREEN_HEIGHT/4,0)
+    stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,2*SCREEN_HEIGHT/4,0)
 
 
     # Game ----------------------------------------------
