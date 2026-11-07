@@ -1,19 +1,125 @@
 import pygame
-from constants import SHOT_RADIUS
+from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED
 
 
 class Weapon():
-    def __init__(self):
-        pass
+    def __init__(self, x: float, y:float, ):
 
+        self._position = (x, y)
+
+        self._magazine_size = 0
+        self._current_magazine_bullets = 0
+        self._rest_of_ammo = 0
+
+        self._reload_time = 0.0
+
+        self._bullets: list[Shot] = []
+        self._firemode: str = ''
+
+        self._img: pygame.Surface = None
+        self._sound: pygame.mixer.Sound = None
+
+
+    # ----------------------------------------
+    # Getters --------------------------------
+
+    def get_position(self) -> tuple[float, float]:
+        return self._position
+
+    def get_magazine(self) -> int:
+        return self._magazine_size
+
+    def get_curr_magazine(self) -> int:
+        return self._current_magazine_bullets
+
+    def get_rest_ammo(self) -> int:
+        return self._rest_of_ammo
+
+    def get_reload_time(self) -> float:
+        return self._reload_time
+
+    def get_bullets(self) -> list['Shot']:
+        return self._bullets
+
+    def get_img(self) -> pygame.Surface:
+        return self._img
+
+    def get_sound(self) -> pygame.mixer.Sound:
+        return self._sound
+    
+
+
+    # ----------------------------------------
+    # Setters --------------------------------
+
+    def set_position(self, pos: tuple[float, float]) -> None:
+        self._position = pos
+
+    def set_magazine(self, magazine: int) -> None:
+        self._magazine_size = magazine
+
+    def set_rest_ammo(self, rest_ammo: int) -> None:
+        self._rest_of_ammo = rest_ammo
+
+    def set_img(self, img: pygame.Surface):
+        self._img = img
+
+    def set_sound(self, sound: pygame.mixer.Sound):
+        self._sound = sound
+
+
+
+    # ----------------------------------------
+    # Shoot Sound ----------------------------
+
+    def shoot_sound(self):
+        print('Play shot sound')
+
+
+    # ----------------------------------------
+    # Shoot ----------------------------------
+
+    def shoot(self, player_pos: tuple[float, float], player_rot: float):
+        shot = Shot(player_pos[0], player_pos[1], color='white', dmg=10, penetration=1 )
+        shot_vector = pygame.Vector2(0,1)
+        vector_rotated = shot_vector.rotate(player_rot)
+        shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
+        self._bullets.append(shot)
+
+        self._current_magazine_bullets -= 1
+        self.shoot_sound()
+
+
+    # ----------------------------------------
+    # Reload ---------------------------------
+
+    def reload(self):
+        if self._rest_of_ammo >= self._magazine_size:
+            self._rest_of_ammo += self._current_magazine_bullets - self._magazine_size
+            self._current_magazine_bullets = self._magazine_size
+
+        elif self._rest_of_ammo <= 0:
+            self._rest_of_ammo = 0
+            print('Cannot reload')
+
+        else:
+            self._current_magazine_bullets += self._rest_of_ammo              
+            self._rest_of_ammo = 0
+                
 
 
 
 class Shot():
-    def __init__(self, x: float, y: float):
+    def __init__(self, x: float, y: float, color: str, dmg: int, penetration: int):
         self.__position = (x,y)
-        self.__radius = SHOT_RADIUS
         self.__velocity = (0,0)
+
+        self.__damage = dmg
+        self._penetration = penetration # Quantos zombies a arma deve penetrar
+        self.__radius = SHOT_RADIUS
+
+        self.__render_radius = SHOT_RADIUS
+        self.__color = color
 
 
     # ------------------------------------
@@ -28,10 +134,25 @@ class Shot():
     def get_radius(self) -> float:
         return self.__radius
 
+    def get_render_radius(self) -> float:
+        return self.__render_radius
+
+    def get_dmg(self) -> float:
+        return self.__damage
+
+    def get_color(self) -> str:
+        return self.__color
+
     # ----------------------------------
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
+
+    def set_dmg(self, dmg) -> None:
+        self.__damage = dmg
+
+    def set_color(self, color) -> None:
+        self.__color = color
 
 
 
