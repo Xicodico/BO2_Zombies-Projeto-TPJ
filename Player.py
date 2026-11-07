@@ -187,7 +187,7 @@ class Player():
 
 
     def shoot(self) -> None:
-        shot = Shot(self.get_position()[0],self.get_position()[1])
+        shot = Shot(self.get_position()[0],self.get_position()[1], 'white', 10, 1)
         shot_vector = pygame.Vector2(0,1)
         vector_rotated = shot_vector.rotate(self.get_rotation())
         shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
