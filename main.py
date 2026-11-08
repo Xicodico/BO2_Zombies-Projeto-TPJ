@@ -1,11 +1,10 @@
 import pygame
-import sys
 
-from constants import * # Import de constantes
+
 
 # Import de atores no jogo -----------------
 from Player import Player
-from Shot import Shot
+from ShotSystem import Shot
 from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
 
 # Import de funcionalidades do jogo ---------------
@@ -13,6 +12,8 @@ from GameObject import GameObject
 from commands import InputHandler
 from Render import Render
 
+# Import de constantes ----------------------
+from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT 
 
 
 def main():
@@ -51,7 +52,7 @@ def main():
 
         # Render Game --------------------------
 
-        render.update([player], player.get_shots(),[jugger_nog, stamina_up])
+        render.update([player], [],[jugger_nog, stamina_up])
 
 
     render.quit()

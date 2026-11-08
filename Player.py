@@ -1,7 +1,10 @@
 import pygame
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, NORMAL_PLAYER_SPEED, \
-                        PLAYER_SHOOT_SPEED, PLAYER_SHOOT_COOLDOWN_SECONDS, SCREEN_HEIGHT, SCREEN_WIDTH
-from Shot import Shot
+
+from ShotSystem import Weapon
+from WeaponsList import M1911
+
+from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED
+
 
 class Player():
     def __init__(self, x: int, y: int) -> None:
@@ -17,9 +20,7 @@ class Player():
         self.__is_sprinting = False
         self.__rotation = 0.0
 
-        self._weapon = ''
-        self.__shot_cooldown = 0.0
-        self.__shots: list[Shot] = []
+        self._weapon = M1911(x, y)
         self.__shooting = False
 
 
@@ -42,9 +43,6 @@ class Player():
 
     def get_rotation(self) -> float:
         return self.__rotation
-
-    def get_shots(self) -> list[Shot]:
-        return self.__shots
 
     def get_position(self) -> tuple[float,float]:
         return self.__position
@@ -78,6 +76,9 @@ class Player():
 
     def get_health(self) -> int:
         return self._health
+
+    def get_weapon(self) -> Weapon:
+        return self._weapon
 
     # -------------------------------------------
     # Setters ----------------------------------
@@ -162,20 +163,7 @@ class Player():
 
 
     def update(self, dt: float) -> None:
-        self.__shot_cooldown -= dt
-
-        if (self.__shot_cooldown <= 0) and self.__shooting:
-                self.shoot()
-                self.__shot_cooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
-
-        for shot in self.__shots:
-            if ( shot.get_position()[0] >= SCREEN_WIDTH ) \
-                or ( shot.get_position()[1] >= SCREEN_HEIGHT ) \
-                or (shot.get_position()[0] < 0) \
-                or (shot.get_position()[1] < 0):
-                self.__shots.remove(shot)
-
-
+        
         self.move(dt)
 
         if self.__velocity - self._player_speed * dt > 0:
@@ -183,13 +171,4 @@ class Player():
 
         else:
             self.__velocity = 0
-
-
-
-    def shoot(self) -> None:
-        shot = Shot(self.get_position()[0],self.get_position()[1], 'white', 10, 1)
-        shot_vector = pygame.Vector2(0,1)
-        vector_rotated = shot_vector.rotate(self.get_rotation())
-        shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
-        self.__shots.append(shot)
         

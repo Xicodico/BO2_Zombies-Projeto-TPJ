@@ -1,7 +1,6 @@
 import pygame
 
 from Player import Player
-from Shot import Shot
 from Interactable import Interactable
 
 from constants import PLAYER_INTERACT_DISTANCE
@@ -99,7 +98,9 @@ class GameObject():
                 player._interacted = False
 
 
-            for shot in player.get_shots():
+            player._weapon.update(self.__dt, player.get_position(), player.get_rotation(), player.get_shooting())
+
+            for shot in player._weapon._bullets:
                 shot.update(self.__dt)
 
 

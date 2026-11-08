@@ -115,6 +115,11 @@ class InputHandler():
         )
 
 
+        if (pygame.K_r in self.__pressed_keys ) and \
+            player.get_weapon().get_curr_magazine() != player.get_weapon().get_magazine():
+            player.get_weapon().set_reloading(True)
+
+
         if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
             self._hold_counter += 1
 

@@ -1,8 +1,12 @@
+# Game related constants -------------------------
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 SCREEN_SCALE = 1
 
 LINE_WIDTH = 2
+
+# Player related constants -------------------------
 
 PLAYER_RADIUS = 20
 PLAYER_TURN_SPEED = 300
@@ -13,21 +17,46 @@ PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3
 PLAYER_INTERACT_DISTANCE = PLAYER_RADIUS * 6
 PLAYER_HOLD_NUMBER = 20
 
+
+# Perk related constants ----------------------
+
 PERK_RENDER_SIZE = 50
 PERK_POS_X = 75
-PERK_POS_Y = SCREEN_HEIGHT - 100
+PERK_POS_Y = SCREEN_HEIGHT - 150
 
-POINTS_POS_X = SCREEN_WIDTH - 150
-POINTS_POS_Y = SCREEN_HEIGHT - 100
+# Point Position constants ----------------
 
+POINTS_POS_X = SCREEN_WIDTH - 125
+POINTS_POS_Y = SCREEN_HEIGHT - 150
 
+# Shot related constants ---------------------
 
 SHOT_WIDTH = 2
 SHOT_RADIUS = 5
 
+# Bullet count position constants -----------------
+
+BULLET_COUNT_POS_X = POINTS_POS_X - 40
+BULLET_COUNT_POS_Y = POINTS_POS_Y + 50
+
+
+# Weapon position constants ---------
+
+WEAPON_POS_X = BULLET_COUNT_POS_X
+WEAPON_POS_Y = BULLET_COUNT_POS_Y - 15
+
+
+# Font related constants ------------------
+
+FONT_INTERACTABLE_SIZE = 18
+FONT_POINTS_SIZE = 24
+FONT_BULLET_COUNT_SIZE = 32
+FONT_WEAPON_NAME_SIZE = 18
+FONT_ROUND_SIZE = 32
 
 
 
 
+# Random constants ---------------------
 PI = 3.141592653589793
 

@@ -1,5 +1,5 @@
 import pygame
-from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED
+from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
 
 
 class Weapon():
@@ -12,9 +12,16 @@ class Weapon():
         self._rest_of_ammo = 0
 
         self._reload_time = 0.0
+        self._reloading = False
+        self._weapon_shoot_cooldown = 0.3
+        self._reload_cooldown = self._reload_time
+        self.__shot_cooldown = 0.0
+
 
         self._bullets: list[Shot] = []
         self._firemode: str = ''
+        self._damage = 0
+        self._penetration = 1  # Quantos zombies a arma deve penetrar
 
         self._img: pygame.Surface = None
         self._sound: pygame.mixer.Sound = None
@@ -46,6 +53,18 @@ class Weapon():
 
     def get_sound(self) -> pygame.mixer.Sound:
         return self._sound
+
+    def get_dmg(self) -> int:
+        return self._damage
+
+    def get_penetration(self) -> int:
+        return self._penetration
+
+    def get_firemode(self) -> str:
+        return self._firemode
+
+    def get_reloading(self) -> bool:
+        return self._reloading
     
 
 
@@ -67,6 +86,17 @@ class Weapon():
     def set_sound(self, sound: pygame.mixer.Sound):
         self._sound = sound
 
+    def set_dmg(self, dmg) -> None:
+        self._damage = dmg
+
+    def set_penetration(self, penetration) -> None:
+        self._penetration = penetration
+
+    def set_reloading(self, flag: bool) -> None:
+        self._reloading = flag
+
+
+
 
 
     # ----------------------------------------
@@ -80,32 +110,61 @@ class Weapon():
     # Shoot ----------------------------------
 
     def shoot(self, player_pos: tuple[float, float], player_rot: float):
-        shot = Shot(player_pos[0], player_pos[1], color='white', dmg=10, penetration=1 )
-        shot_vector = pygame.Vector2(0,1)
-        vector_rotated = shot_vector.rotate(player_rot)
-        shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
-        self._bullets.append(shot)
 
-        self._current_magazine_bullets -= 1
-        self.shoot_sound()
+        if self._current_magazine_bullets > 0:
+            shot = Shot(player_pos[0], player_pos[1], color='white', dmg=10, penetration=1 )
+            shot_vector = pygame.Vector2(0,1)
+            vector_rotated = shot_vector.rotate(player_rot)
+            shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
+            self._bullets.append(shot)
+
+            self._current_magazine_bullets -= 1
+            #self.shoot_sound()
+
 
 
     # ----------------------------------------
     # Reload ---------------------------------
 
     def reload(self):
-        if self._rest_of_ammo >= self._magazine_size:
+        if self._rest_of_ammo >= self._magazine_size or \
+            (self._current_magazine_bullets + self._magazine_size) > self._magazine_size:
+
             self._rest_of_ammo += self._current_magazine_bullets - self._magazine_size
             self._current_magazine_bullets = self._magazine_size
-
-        elif self._rest_of_ammo <= 0:
-            self._rest_of_ammo = 0
-            print('Cannot reload')
 
         else:
             self._current_magazine_bullets += self._rest_of_ammo              
             self._rest_of_ammo = 0
-                
+
+        self._reloading = False
+        self._reload_cooldown = self._reload_time
+
+    # ----------------------------------------
+    # Update ---------------------------------
+
+    def update(self, dt: float, player_pos: tuple[float, float], player_rot: float, is_shooting: bool):
+        self.__shot_cooldown -= dt
+        
+        if (self.__shot_cooldown <= 0) and is_shooting and not self._reloading:
+                self.shoot(player_pos, player_rot)
+                self.__shot_cooldown = self._weapon_shoot_cooldown
+
+
+        # Reloading ---------------------------
+        if self._current_magazine_bullets == 0 and self._rest_of_ammo > 0:
+            self._reloading = True
+
+        if self._reloading:
+            
+            self._reload_cooldown -= dt
+
+            if self._rest_of_ammo > 0:
+                if (self._reload_cooldown <= 0):
+                    self.reload()
+
+            else:
+                self._reloading = False
 
 
 
@@ -159,6 +218,13 @@ class Shot():
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt) -> None:
+    def update(self, dt: float) -> None:
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
+
+        if ( self.__position[0] >= SCREEN_WIDTH ) \
+            or ( self.__position[1] >= SCREEN_HEIGHT ) \
+            or (self.__position[0] < 0) \
+            or (self.__position[1] < 0):
+
+            del self
