@@ -7,6 +7,7 @@ if TYPE_CHECKING:
 import pygame
 from math import atan, atan2
 from constants import PI, PLAYER_HOLD_NUMBER
+from Camera import Camera
 
 class Command():
     def execute() -> None:
@@ -23,7 +24,8 @@ class LeftClick_Up(Command):
 
 
 class Mouse(Command):
-    def execute(self, player: Player, mouse_pos: tuple[int,int]):
+    def execute(self, player: Player, mouse_pos: tuple[int,int], camera: Camera):
+        mouse_pos = (mouse_pos[0] + camera.x, mouse_pos[1] + camera.y)
         p_pos = player.get_position()
 
         if ( p_pos[1] - mouse_pos[1] ) != 0:
@@ -75,7 +77,7 @@ class InputHandler():
     # -------------------------------------
     # Event handler ----------------------
 
-    def handleEvents(self, player: Player):
+    def handleEvents(self, player: Player, camera: Camera):
 
 
         for event in self.__events:
@@ -107,7 +109,7 @@ class InputHandler():
 
             elif event.type == pygame.MOUSEMOTION:
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
-                    command.execute(player, event.dict.get('pos'))
+                    command.execute(player, event.dict.get('pos'), camera)
 
         direction = (
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),

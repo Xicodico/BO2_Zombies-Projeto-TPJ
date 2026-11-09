@@ -1,4 +1,7 @@
 import pygame
+import pytmx
+
+from os.path import join
 
 
 
@@ -11,6 +14,7 @@ from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
 from GameObject import GameObject
 from commands import InputHandler
 from Render import Render
+from Camera import Camera
 
 # Import de constantes ----------------------
 from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT 
@@ -35,9 +39,13 @@ def main():
 
     # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
+
+    # Mapa (Tiled .tmx)
+    town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
+
     inputHandler = InputHandler()
     game_object = GameObject([player], [jugger_nog, stamina_up])
-
+    camera = Camera()
 
     
 
@@ -45,14 +53,14 @@ def main():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player)
+        inputHandler.handleEvents(player, camera)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
-
-        render.update([player], [],[jugger_nog, stamina_up])
+        camera.follow(player.get_position())
+        render.update([player], [],[jugger_nog, stamina_up], town_map, camera)
 
 
     render.quit()
