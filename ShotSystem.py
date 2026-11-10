@@ -16,6 +16,7 @@ class Weapon():
         self._weapon_shoot_cooldown = 0.3
         self._reload_cooldown = self._reload_time
         self.__shot_cooldown = 0.0
+        self.__shot = False
 
 
         self._bullets: list[Shot] = []
@@ -95,7 +96,8 @@ class Weapon():
     def set_reloading(self, flag: bool) -> None:
         self._reloading = flag
 
-
+    def set_did_shoot(self, flag: bool) -> None:
+        self.__shot = flag
 
 
 
@@ -147,8 +149,17 @@ class Weapon():
         self.__shot_cooldown -= dt
         
         if (self.__shot_cooldown <= 0) and is_shooting and not self._reloading:
+            if self._firemode == 'Semi-automatic':
+                if not self.__shot:
+                    self.shoot(player_pos, player_rot)
+                    self.__shot_cooldown = self._weapon_shoot_cooldown
+                    self.__shot = True
+
+            else:
                 self.shoot(player_pos, player_rot)
                 self.__shot_cooldown = self._weapon_shoot_cooldown
+
+        
 
 
         # Reloading ---------------------------

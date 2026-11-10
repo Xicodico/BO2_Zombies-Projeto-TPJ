@@ -6,10 +6,11 @@ import pygame
 from Player import Player
 from ShotSystem import Shot
 from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
+from MysteryBox import Mystery_Box
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
-from commands import InputHandler
+from EventHandler import EventHandler
 from Render import Render
 
 # Import de constantes ----------------------
@@ -32,10 +33,12 @@ def main():
     jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
     stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,2*SCREEN_HEIGHT/4,0)
 
+    mystery_box = Mystery_Box(1*SCREEN_WIDTH/4,1*SCREEN_HEIGHT/4,0)
+
 
     # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
-    inputHandler = InputHandler()
+    inputHandler = EventHandler()
     game_object = GameObject([player], [jugger_nog, stamina_up])
 
 
@@ -45,14 +48,14 @@ def main():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player)
+        inputHandler.handleEvents(player, mystery_box)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
 
-        render.update([player], [],[jugger_nog, stamina_up])
+        render.update([player], [],[jugger_nog, stamina_up, mystery_box])
 
 
     render.quit()

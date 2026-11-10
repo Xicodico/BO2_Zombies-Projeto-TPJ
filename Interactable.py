@@ -1,5 +1,7 @@
 import pygame
 
+from Player import Player
+
 class Interactable():
     def __init__(self, x:float, y:float, rotation:float, width:int, height:int):
 
@@ -9,9 +11,8 @@ class Interactable():
 
         self._width = width
         self._height = height
-        self._radius = None
 
-        self._color = ''
+        self._cost = None
         self._text = ''
 
         self._is_interactable = True
@@ -31,14 +32,8 @@ class Interactable():
     def get_draw_size(self) -> tuple[int,int]:
         return (self._width, self._height)
 
-    def get_color(self) -> str:
-        return self._color
-
     def get_text(self) -> str:
         return self._text
-    
-    def get_radius(self):
-        return self._radius
 
     def get_show_text(self) -> bool:
         return self._show_text
@@ -47,10 +42,7 @@ class Interactable():
         return self._is_interactable
 
     def get_cost(self) -> int:
-        return NotImplementedError()
-
-    def get_color(self) -> str:
-        raise NotImplementedError()
+        return self._cost
 
     def get_image(self) -> pygame.Surface:
         raise NotImplementedError()
@@ -71,9 +63,6 @@ class Interactable():
     def set_draw_size(self, width, height) -> None:
         self._width, self._height = width, height
 
-    def set_color(self, color) -> None:
-        self._color = color
-
     def set_is_interactable(self, is_interactable) -> None:
         self._is_interactable = is_interactable
 
@@ -82,6 +71,10 @@ class Interactable():
 
     def set_text(self, text: str) -> None:
         self._text = text
+
+    def set_cost(self, cost) -> None:
+        self._cost = cost
+        self.set_text(f'Hold E to buy {self.__class__.__name__} (Cost: {self._cost})')
 
     def set_image(self, img: pygame.Surface) -> None:
         raise NotImplementedError()
@@ -92,5 +85,6 @@ class Interactable():
     # --------------------------------------------
     # Interact Function --------------------------
 
-    def interact(self, player):
-        raise NotImplementedError()
+    def interact(self, player: Player) -> None:
+        player.set_points(player.get_points() - self._cost)
+        print(f'Interacted with  {self.__class__.__name__}')

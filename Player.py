@@ -7,7 +7,7 @@ from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED
 
 
 class Player():
-    def __init__(self, x: int, y: int) -> None:
+    def __init__(self, x: float, y: float) -> None:
 
         self.__player_running = True
 
@@ -104,6 +104,9 @@ class Player():
 
     def set_player_speed(self, speed) -> None:
         self._player_speed = speed
+
+    def set_weapon(self, weapon: Weapon) -> None:
+        self._weapon = weapon
 
     def set_shooting(self, flag: bool) -> None:
         self.__shooting = flag

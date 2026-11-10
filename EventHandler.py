@@ -3,10 +3,13 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from Player import Player
+    from MysteryBox import Mystery_Box
 
 import pygame
 from math import atan, atan2
 from constants import PI, PLAYER_HOLD_NUMBER
+
+MYSTERYBOX = pygame.USEREVENT + 1
 
 class Command():
     def execute() -> None:
@@ -19,7 +22,8 @@ class LeftClick_Down(Command):
 
 class LeftClick_Up(Command):
     def execute(self, player: Player):
-        player.set_shooting(False)   
+        player.set_shooting(False) 
+        player.get_weapon().set_did_shoot(False)  
 
 
 class Mouse(Command):
@@ -33,7 +37,9 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-
+class MysteryBox(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        mystery_box.give_weapon()
 
 
 class No_op(Command):
@@ -41,12 +47,13 @@ class No_op(Command):
         pass
 
 
-class InputHandler():
+class EventHandler():
     def __init__(self):
         self.command = {
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
+            MYSTERYBOX: MysteryBox,
             0 : No_op
         }
 
@@ -75,7 +82,7 @@ class InputHandler():
     # -------------------------------------
     # Event handler ----------------------
 
-    def handleEvents(self, player: Player):
+    def handleEvents(self, player: Player, mystery_box: Mystery_Box):
 
 
         for event in self.__events:
@@ -106,8 +113,11 @@ class InputHandler():
             # Rotating player --------------------------------
 
             elif event.type == pygame.MOUSEMOTION:
-                    command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
-                    command.execute(player, event.dict.get('pos'))
+                command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
+                command.execute(player, event.dict.get('pos'))
+
+            elif event.type == MYSTERYBOX:
+                command.execute(mystery_box)
 
         direction = (
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
