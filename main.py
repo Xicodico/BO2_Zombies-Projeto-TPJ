@@ -26,10 +26,6 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    
-    # Player --------------------------
-    player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
-
 
     # Interactables -------------------------------
 
@@ -43,8 +39,17 @@ def main():
     # Mapa (Tiled .tmx)
     town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
 
+    # Player --------------------------
+    #spawns
+    player_spawns = []
+    for obj in town_map.objects:
+        if obj.type == "player_spawn":
+            player_spawns.append((obj.x, obj.y))
+
+    player = Player(player_spawns[0][0], player_spawns[0][1])
+
     inputHandler = InputHandler()
-    game_object = GameObject([player], [jugger_nog, stamina_up])
+    game_object = GameObject([player], [jugger_nog, stamina_up], [], [], [], town_map)
     camera = Camera()
 
     

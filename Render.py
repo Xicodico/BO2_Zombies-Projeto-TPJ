@@ -114,12 +114,6 @@ class Render():
                 self.display.blit(new_img, dest=(self.__scale * 
                 ( PERK_POS_X + (PERK_RENDER_SIZE * (counter-1) ) ),
                                                  self.__scale * PERK_POS_Y))
-
-    def draw_interactable(self, interactables):
-        for interactable in interactables:
-            int_x, int_y = interactable.x, interactable.y
-            int_w, int_h = interactable.width, interactable.height
-
             
 
     """ def draw_interactable(self, interactables: list[Interactable]):
@@ -160,11 +154,12 @@ class Render():
                 for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
         doors = list(town_map.get_layer_by_name('Doors'))
         perks = list(town_map.get_layer_by_name('Machines'))
-        interactables = None
-        interactables = doors + perks
+        
+        """ interactables = None
+        interactables = doors + perks """
 
         self.draw_players(players, camera)
         self.draw_shot(shots)
-        self.draw_interactable(interactables) #process interactables.. 
+        #self.draw_interactable(interactables) #process interactables.. 
 
         pygame.display.flip()

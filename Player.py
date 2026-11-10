@@ -140,13 +140,22 @@ class Player():
 
     # -------------------------------------------
     # Movement actions --------------------------
+    def _checkCollision(self, pos, walls):
+
+        rad = self.__radius
+        rect = pygame.Rect(pos[0] - rad, pos[1] - rad, 2 * rad, 2 * rad)
+        return rect.collidelist(walls) != -1
 
 
-    def move(self, dt) -> None:
+    def move(self, dt, walls) -> None:
         direction = self.mul_velocity(dt)
-        self.__position = (self.__position[0] + direction[0], \
-                            self.__position[1] + direction[1] )
+        x, y = self.__position
+        if(not self._checkCollision((x + direction[0], y), walls)):
+            x += direction[0]
+        if(not self._checkCollision((x, y + direction[1]), walls)):
+            y += direction[1]    
 
+        self.__position = (x, y)
 
     # ------------------------------------------
     # Add Perks --------------------------------
@@ -162,9 +171,8 @@ class Player():
     # Update Player ----------------------------
 
 
-    def update(self, dt: float) -> None:
-        
-        self.move(dt)
+    def update(self, dt: float, walls) -> None:
+        self.move(dt, walls)
 
         if self.__velocity - self._player_speed * dt > 0:
             self.__velocity -= self._player_speed * dt * 5
