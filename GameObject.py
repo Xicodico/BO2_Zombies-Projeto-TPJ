@@ -18,6 +18,7 @@ class GameObject():
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
 
+
         
     # -----------------------------------------
     # Getters ---------------------------------
@@ -93,7 +94,7 @@ class GameObject():
         for player in self.__players:
             player.update(self.__dt, self._walls)
             self.distance_to_interactable(player)
-
+            
             if player._interacted:
                 self.interaction(player)
                 player._can_interact = False

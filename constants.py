@@ -24,6 +24,7 @@ PERK_RENDER_SIZE = 50
 PERK_POS_X = 75
 PERK_POS_Y = SCREEN_HEIGHT - 150
 
+
 # Point Position constants ----------------
 
 POINTS_POS_X = SCREEN_WIDTH - 125

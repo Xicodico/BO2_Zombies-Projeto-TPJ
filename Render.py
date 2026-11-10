@@ -121,14 +121,12 @@ class Render():
             int_x, int_y = interactable.get_position()
             int_w, int_h = interactable.get_draw_size()
 
-            if interactable.get_radius():
-                pygame.draw.circle(self.display, interactable.get_color(),center=interactable.get_position(), radius=interactable.get_radius(), width=LINE_WIDTH)
-            else:
-                new_img = pygame.transform.scale(interactable.get_image(),
-                                                 (self.__scale * int_w, self.__scale * int_h))
 
-                self.display.blit(new_img, dest=(self.__scale * int_x,
-                                                self.__scale * int_y))
+            new_img = pygame.transform.scale(interactable.get_image(),
+                                                (self.__scale * int_w, self.__scale * int_h))
+
+            self.display.blit(new_img, dest=(self.__scale * int_x,
+                                            self.__scale * int_y))
 
             if interactable.get_show_text():
                 text_surface = self.font_interactables.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')

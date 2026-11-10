@@ -9,6 +9,7 @@ from os.path import join
 from Player import Player
 from ShotSystem import Shot
 from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
+from MysteryBox import Mystery_Box
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
@@ -31,6 +32,8 @@ def main():
 
     jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
     stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,2*SCREEN_HEIGHT/4,0)
+
+    mystery_box = Mystery_Box(1*SCREEN_WIDTH/4,1*SCREEN_HEIGHT/4,0)
 
 
     # Game ----------------------------------------------

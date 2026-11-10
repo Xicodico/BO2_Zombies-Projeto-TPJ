@@ -3,11 +3,14 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from Player import Player
+    from MysteryBox import Mystery_Box
 
 import pygame
 from math import atan, atan2
 from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
+
+MYSTERYBOX = pygame.USEREVENT + 1
 
 class Command():
     def execute() -> None:
@@ -20,7 +23,8 @@ class LeftClick_Down(Command):
 
 class LeftClick_Up(Command):
     def execute(self, player: Player):
-        player.set_shooting(False)   
+        player.set_shooting(False) 
+        player.get_weapon().set_did_shoot(False)  
 
 
 class Mouse(Command):
@@ -35,7 +39,9 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-
+class MysteryBox(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        mystery_box.give_weapon()
 
 
 class No_op(Command):
@@ -49,6 +55,7 @@ class InputHandler():
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
+            MYSTERYBOX: MysteryBox,
             0 : No_op
         }
 
