@@ -9,8 +9,10 @@ from math import sqrt, pow
 class GameObject():
 
     def __init__(self, players: list[Player], interactables: list[Interactable] ,shots= [],
-                  zombies=[], Non_Interactable=[]) -> None:
-        
+                  zombies=[], Non_Interactable=[], town_map = None) -> None:
+
+        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
+                for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
         self.__players: list[Player] = players
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
@@ -90,7 +92,7 @@ class GameObject():
 
     def update(self) -> None:
         for player in self.__players:
-            player.update(self.__dt)
+            player.update(self.__dt, self._walls)
             self.distance_to_interactable(player)
             
             if player._interacted:

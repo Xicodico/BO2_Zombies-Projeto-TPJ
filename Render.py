@@ -1,16 +1,20 @@
 import pygame
+import pytmx
 
 from ShotSystem import Shot, Weapon
 from Player import Player
 from Interactable import Interactable
+from Camera import Camera
 
 
-from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, PERK_RENDER_SIZE, SHOT_RADIUS, \
+from constants import *
+
+""" from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, PERK_RENDER_SIZE, SHOT_RADIUS, \
                       POINTS_POS_X, POINTS_POS_Y, PERK_POS_X, PERK_POS_Y, \
                       FONT_BULLET_COUNT_SIZE, FONT_INTERACTABLE_SIZE, FONT_POINTS_SIZE, \
                       FONT_ROUND_SIZE, FONT_WEAPON_NAME_SIZE, \
                       WEAPON_POS_X, WEAPON_POS_Y, \
-                      BULLET_COUNT_POS_X, BULLET_COUNT_POS_Y
+                      BULLET_COUNT_POS_X, BULLET_COUNT_POS_Y """
 
 class Render():
     def __init__(self, scale, width, height):
@@ -80,10 +84,12 @@ class Render():
 
 
 
-    def draw_players(self, players: list[Player]) -> None:
+    def draw_players(self, players: list[Player], camera: Camera) -> None:
         for player in players:
+            px, py = player.get_position()
+            screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
             pygame.draw.polygon(self.display, "white",
-                                self.triangle(player.get_position(), PLAYER_RADIUS, player.get_rotation()), 0)
+                                self.triangle(screen_pos, PLAYER_RADIUS, player.get_rotation()), 0)
 
             text_surface = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
             self.display.blit(text_surface, dest=( POINTS_POS_X * self.__scale,
@@ -108,10 +114,9 @@ class Render():
                 self.display.blit(new_img, dest=(self.__scale * 
                 ( PERK_POS_X + (PERK_RENDER_SIZE * (counter-1) ) ),
                                                  self.__scale * PERK_POS_Y))
+            
 
-
-
-    def draw_interactable(self, interactables: list[Interactable]):
+    """ def draw_interactable(self, interactables: list[Interactable]):
         for interactable in interactables:
             int_x, int_y = interactable.get_position()
             int_w, int_h = interactable.get_draw_size()
@@ -125,17 +130,34 @@ class Render():
 
             if interactable.get_show_text():
                 text_surface = self.font_interactables.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
-                self.display.blit(text_surface, dest=(self.__scale*(int_x-int_w),self.__scale *(int_y+int_h)))
+                self.display.blit(text_surface, dest=(self.__scale*(int_x-int_w),self.__scale *(int_y+int_h))) """
 
     # ------------------------------------
     # Update window ----------------------
 
-    def update(self, players: list[Player], shots: list[Shot], interactables: list[Interactable]) -> None:
+    def update(self, players: list[Player], shots: list[Shot], interactables: list[Interactable], town_map, camera: Camera) -> None:
 
         self.display.fill("gray20")
 
-        self.draw_players(players)
+        for layer in town_map.visible_layers:
+            if isinstance(layer, pytmx.TiledTileLayer):
+                for x, y, image in layer.tiles():
+                    self.display.blit(image, (x * town_map.tilewidth - camera.x, y * town_map.tileheight - camera.y))
+            elif isinstance(layer, pytmx.TiledObjectGroup):
+                for obj in layer:
+                    if obj.image:                      
+                        self.display.blit(obj.image, (obj.x - camera.x, obj.y - camera.y))
+        
+        walls = [pygame.Rect(o.x, o.y, o.width, o.height)
+                for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
+        doors = list(town_map.get_layer_by_name('Doors'))
+        perks = list(town_map.get_layer_by_name('Machines'))
+        
+        """ interactables = None
+        interactables = doors + perks """
+
+        self.draw_players(players, camera)
         self.draw_shot(shots)
-        self.draw_interactable(interactables)
+        #self.draw_interactable(interactables) #process interactables.. 
 
         pygame.display.flip()

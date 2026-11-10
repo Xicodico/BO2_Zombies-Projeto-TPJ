@@ -1,4 +1,7 @@
 import pygame
+import pytmx
+
+from os.path import join
 
 
 
@@ -12,6 +15,7 @@ from MysteryBox import Mystery_Box
 from GameObject import GameObject
 from commands import InputHandler
 from Render import Render
+from Camera import Camera
 
 # Import de constantes ----------------------
 from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT 
@@ -22,10 +26,6 @@ def main():
 
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-
-    
-    # Player --------------------------
-    player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
 
 
     # Interactables -------------------------------
@@ -38,9 +38,22 @@ def main():
 
     # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
-    inputHandler = InputHandler()
-    game_object = GameObject([player], [jugger_nog, stamina_up])
 
+    # Mapa (Tiled .tmx)
+    town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
+
+    # Player --------------------------
+    #spawns
+    player_spawns = []
+    for obj in town_map.objects:
+        if obj.type == "player_spawn":
+            player_spawns.append((obj.x, obj.y))
+
+    player = Player(player_spawns[0][0], player_spawns[0][1])
+
+    inputHandler = InputHandler()
+    game_object = GameObject([player], [jugger_nog, stamina_up], [], [], [], town_map)
+    camera = Camera()
 
     
 
@@ -48,14 +61,14 @@ def main():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player, mystery_box)
+        inputHandler.handleEvents(player, camera)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
-
-        render.update([player], [],[jugger_nog, stamina_up, mystery_box])
+        camera.follow(player.get_position())
+        render.update([player], [],[jugger_nog, stamina_up], town_map, camera)
 
 
     render.quit()
