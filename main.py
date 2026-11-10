@@ -10,7 +10,7 @@ from MysteryBox import Mystery_Box
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
-from EventHandler import EventHandler
+from commands import InputHandler
 from Render import Render
 
 # Import de constantes ----------------------
@@ -38,7 +38,7 @@ def main():
 
     # Game ----------------------------------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
-    inputHandler = EventHandler()
+    inputHandler = InputHandler()
     game_object = GameObject([player], [jugger_nog, stamina_up])
 
 

@@ -47,7 +47,7 @@ class No_op(Command):
         pass
 
 
-class EventHandler():
+class InputHandler():
     def __init__(self):
         self.command = {
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
