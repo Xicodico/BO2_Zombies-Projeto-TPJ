@@ -27,48 +27,72 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    # ------------------------------------------
+    # Load Map (Tiled .tmx) --------------------
+    render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
+    town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
+
+
+
+
+    # ---------------------------------------
+    # Extrair objetos do tilemap para realizarmos as computações em python
+
+    player_spawns = []
+    perks = []
+    for obj in town_map.objects:
+        if obj.type == "player_spawn":
+            player_spawns.append((obj.x, obj.y))
+
+        elif obj.type == "perk":
+            match obj.properties.get('perk'):
+                case 'Jugger_Nog':
+                    jugger_nog = Jugger_Nog(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    perks.append(jugger_nog)
+                case 'Speed_Cola':
+                    speed_cola = Speed_Cola(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    perks.append(speed_cola)
+                case 'Quick_Revive':
+                    quick_revive = Quick_Revive(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    perks.append(quick_revive)
+                case 'Stamina_Up':
+                    stamina_up = Stamina_Up(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    perks.append(stamina_up)
+
+            #print((obj.properties.keys()))
+            #print('\n')
+
 
     # Interactables -------------------------------
-
-    jugger_nog = Jugger_Nog(SCREEN_WIDTH/4,SCREEN_HEIGHT/4,0)
-    stamina_up = Stamina_Up(3*SCREEN_WIDTH/4,2*SCREEN_HEIGHT/4,0)
 
     mystery_box = Mystery_Box(1*SCREEN_WIDTH/4,1*SCREEN_HEIGHT/4,0)
 
 
     # Game ----------------------------------------------
-    render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
 
-    # Mapa (Tiled .tmx)
-    town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
-
-    # Player --------------------------
-    #spawns
-    player_spawns = []
-    for obj in town_map.objects:
-        if obj.type == "player_spawn":
-            player_spawns.append((obj.x, obj.y))
-
-    player = Player(player_spawns[0][0], player_spawns[0][1])
 
     inputHandler = InputHandler()
-    game_object = GameObject([player], [jugger_nog, stamina_up], [], [], [], town_map)
     camera = Camera()
-
+    player = Player(player_spawns[0][0], player_spawns[0][1], camera)
+    game_object = GameObject([player], perks, [], [], town_map)
     
+    #print((town_map.get_layer_by_name('Collision')[0].x))
+    #for o in town_map.get_layer_by_name('Collision'):
+     #   if hasattr(o, 'points'):
+            #print(o)
 
     while game_object.running():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player, camera)
+        inputHandler.handleEvents(player)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
         camera.follow(player.get_position())
-        render.update([player], [],[jugger_nog, stamina_up], town_map, camera)
+        render.update([player], [], perks, town_map)
 
 
     render.quit()

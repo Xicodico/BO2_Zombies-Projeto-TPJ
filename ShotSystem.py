@@ -226,16 +226,27 @@ class Shot():
 
 
 
+    # ----------------------------------------------
+    # Check collisions ------------------------------
+
+    def _checkCollision(self, walls):
+
+        rad = self.__radius
+        pos = self.__position
+
+        rect = pygame.Rect(pos[0] - rad, pos[1] - rad, 2 * rad, 2 * rad)
+        return rect.collidelist(walls) != -1
+
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt: float) -> None:
+    def update(self, dt: float, walls: list[pygame.Rect]) -> None:
+       
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        if ( self.__position[0] >= SCREEN_WIDTH ) \
-            or ( self.__position[1] >= SCREEN_HEIGHT ) \
-            or (self.__position[0] < 0) \
-            or (self.__position[1] < 0):
+        collided = self._checkCollision(walls)
+       
+        
+        return not collided
 
-            del self

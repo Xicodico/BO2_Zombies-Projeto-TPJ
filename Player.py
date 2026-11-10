@@ -2,12 +2,13 @@ import pygame
 
 from ShotSystem import Weapon
 from WeaponsList import M1911
+from Camera import Camera
 
 from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED
 
 
 class Player():
-    def __init__(self, x: float, y: float) -> None:
+    def __init__(self, x: float, y: float, own_camera: Camera) -> None:
 
         self.__player_running = True
 
@@ -19,6 +20,7 @@ class Player():
         self._player_speed = NORMAL_PLAYER_SPEED # Speed normal que é mudado ao obtermos a upgrade Stamina-Up
         self.__is_sprinting = False
         self.__rotation = 0.0
+        self.__camera = own_camera
 
         self._weapon = M1911(x, y)
         self.__shooting = False
@@ -79,6 +81,9 @@ class Player():
 
     def get_weapon(self) -> Weapon:
         return self._weapon
+
+    def get_camera(self) -> Camera:
+        return self.__camera
 
     # -------------------------------------------
     # Setters ----------------------------------
