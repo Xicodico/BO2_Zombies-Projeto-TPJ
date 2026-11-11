@@ -17,6 +17,11 @@ PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3
 PLAYER_INTERACT_DISTANCE = PLAYER_RADIUS * 6
 PLAYER_HOLD_NUMBER = 20
 
+PLAYER_SPRITES = ["PlayerImages/CDC_Agent_Blue.png",
+    "PlayerImages/CDC_Agent_Orange.png",
+    "PlayerImages/CDC_Agent_White.png",
+    "PlayerImages/CDC_Agent_Yellow.png"]
+PLAYER_SPRITE_FRAME = 64 
 
 # Perk related constants ----------------------
 

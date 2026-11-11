@@ -1,6 +1,6 @@
 import pygame
 from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
-
+from os.path import join
 
 class Weapon():
     def __init__(self, x: float, y:float, ):
@@ -24,6 +24,7 @@ class Weapon():
         self._damage = 0
         self._penetration = 1  # Quantos zombies a arma deve penetrar
 
+        self._img_path = None
         self._img: pygame.Surface = None
         self._sound: pygame.mixer.Sound = None
 
@@ -100,6 +101,14 @@ class Weapon():
         self.__shot = flag
 
 
+    def load_sprites(self, name: str) -> None:
+        sheet = pygame.image.load(f"WeaponImages/InHand/{name}.png").convert_alpha()
+        self._frames = [sheet.subsurface((i * 64, 0, 64, 64)) for i in range(7)]
+        self._img = self._frames[0]
+        ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
+
+    def get_frame(self, index: int) -> pygame.Surface:
+        return self._frames[index]
 
     # ----------------------------------------
     # Shoot Sound ----------------------------
@@ -119,9 +128,11 @@ class Weapon():
             vector_rotated = shot_vector.rotate(player_rot)
             shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
             self._bullets.append(shot)
-
             self._current_magazine_bullets -= 1
             #self.shoot_sound()
+            return True
+        return False
+
 
 
 
@@ -146,17 +157,18 @@ class Weapon():
     # Update ---------------------------------
 
     def update(self, dt: float, player_pos: tuple[float, float], player_rot: float, is_shooting: bool):
+        fired = False
         self.__shot_cooldown -= dt
         
         if (self.__shot_cooldown <= 0) and is_shooting and not self._reloading:
             if self._firemode == 'Semi-automatic':
                 if not self.__shot:
-                    self.shoot(player_pos, player_rot)
+                    fired = self.shoot(player_pos, player_rot)
                     self.__shot_cooldown = self._weapon_shoot_cooldown
                     self.__shot = True
 
             else:
-                self.shoot(player_pos, player_rot)
+                fired = self.shoot(player_pos, player_rot)
                 self.__shot_cooldown = self._weapon_shoot_cooldown
 
         
@@ -176,6 +188,8 @@ class Weapon():
 
             else:
                 self._reloading = False
+
+        return fired        
 
 
 

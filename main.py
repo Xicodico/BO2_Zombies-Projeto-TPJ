@@ -18,7 +18,7 @@ from Render import Render
 from Camera import Camera
 
 # Import de constantes ----------------------
-from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT 
+from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_SPRITES 
 
 
 def main():
@@ -62,7 +62,8 @@ def main():
             #print((obj.properties.keys()))
             #print('\n')
 
-
+    player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0])
+            
     # Interactables -------------------------------
 
     mystery_box = Mystery_Box(1*SCREEN_WIDTH/4,1*SCREEN_HEIGHT/4,0)
