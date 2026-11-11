@@ -44,9 +44,6 @@ class Interactable():
     def get_cost(self) -> int:
         return self._cost
 
-    def get_image(self) -> pygame.Surface:
-        raise NotImplementedError()
-
     def get_player_perk_image(self) -> pygame.Surface:
         raise NotImplementedError()
 
@@ -76,8 +73,6 @@ class Interactable():
         self._cost = cost
         self.set_text(f'Hold E to buy {self.__class__.__name__} (Cost: {self._cost})')
 
-    def set_image(self, img: pygame.Surface) -> None:
-        raise NotImplementedError()
 
     def set_player_perk_image(self, img: pygame.Surface) -> None:
         raise NotImplementedError()

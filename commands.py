@@ -84,7 +84,7 @@ class InputHandler():
     # -------------------------------------
     # Event handler ----------------------
 
-    def handleEvents(self, player: Player, camera: Camera):
+    def handleEvents(self, player: Player):
 
 
         for event in self.__events:
@@ -116,7 +116,7 @@ class InputHandler():
 
             elif event.type == pygame.MOUSEMOTION:
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
-                    command.execute(player, event.dict.get('pos'), camera)
+                    command.execute(player, event.dict.get('pos'), player.get_camera())
 
         direction = (
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),

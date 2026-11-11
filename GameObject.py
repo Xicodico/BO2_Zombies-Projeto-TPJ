@@ -8,7 +8,7 @@ from math import sqrt, pow
 
 class GameObject():
 
-    def __init__(self, players: list[Player], interactables: list[Interactable] ,shots= [],
+    def __init__(self, players: list[Player], interactables: list[Interactable],
                   zombies=[], Non_Interactable=[], town_map = None) -> None:
 
         self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
@@ -93,6 +93,7 @@ class GameObject():
 
 
     def update(self) -> None:
+
         for player in self.__players:
             player.update(self.__dt, self._walls)
             self.distance_to_interactable(player)
@@ -109,8 +110,8 @@ class GameObject():
                                   player.get_shooting()):
                 player.shoot_anim(self.__dt)
 
-            for shot in player._weapon._bullets:
-                shot.update(self.__dt)
+            bullets = player._weapon._bullets
+            bullets[:] = [shot for shot in bullets if shot.update(self.__dt, self._walls)]
 
 
         self.__dt = self.__clock.tick(60) / 1000
