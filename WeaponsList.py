@@ -25,7 +25,7 @@ class M1911(Weapon):
         self._sound: pygame.mixer.Sound = None
 
 
-class Remington_870_MCS(Weapon):
+class Remington(Weapon):
     def __init__(self, x, y):
         super().__init__(x, y)
 
@@ -43,7 +43,7 @@ class Remington_870_MCS(Weapon):
         self._firemode = 'Semi-automatic'
 
 
-        self._img: pygame.Surface = None
+        self._img = self.load_sprites('Remington')
         self._sound: pygame.mixer.Sound = None
 
 
@@ -65,5 +65,49 @@ class AN_94(Weapon):
         self._firemode = 'Automatic'
 
 
-        self._img: pygame.Surface = None
+        self._img = self.load_sprites('AN94')
+        self._sound: pygame.mixer.Sound = None
+
+
+class MP40(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 30
+        self._rest_of_ammo = 300
+        self._current_magazine_bullets = self._magazine_size
+
+
+        self._damage = 97
+        self._penetration = 3
+        
+        self._weapon_shoot_cooldown = 0.3
+        self._reload_time = 2.39
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Automatic'
+
+
+        self._img = self.load_sprites('MP40')
+        self._sound: pygame.mixer.Sound = None
+
+
+class Ray_Gun(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 30
+        self._rest_of_ammo = 300
+        self._current_magazine_bullets = self._magazine_size
+
+
+        self._damage = 97
+        self._penetration = 3
+        
+        self._weapon_shoot_cooldown = 0.3
+        self._reload_time = 2.39
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Automatic'
+
+
+        self._img = self.load_sprites('RayGun')
         self._sound: pygame.mixer.Sound = None

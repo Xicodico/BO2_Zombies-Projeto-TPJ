@@ -39,7 +39,7 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-class MysteryBox(Command):
+class MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
         mystery_box.give_weapon()
 
@@ -55,7 +55,7 @@ class InputHandler():
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
-            MYSTERYBOX: MysteryBox,
+            MYSTERYBOX: MysteryBox_Event,
             0 : No_op
         }
 
@@ -84,7 +84,7 @@ class InputHandler():
     # -------------------------------------
     # Event handler ----------------------
 
-    def handleEvents(self, player: Player):
+    def handleEvents(self, player: Player, mystery_box: Mystery_Box):
 
 
         for event in self.__events:
@@ -115,8 +115,12 @@ class InputHandler():
             # Rotating player --------------------------------
 
             elif event.type == pygame.MOUSEMOTION:
-                    command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
-                    command.execute(player, event.dict.get('pos'), player.get_camera())
+                command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
+                command.execute(player, event.dict.get('pos'), player.get_camera())
+
+            elif event.type == MYSTERYBOX:
+                command: Command = MysteryBox_Event()
+                command.execute(mystery_box)
 
         direction = (
             int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),

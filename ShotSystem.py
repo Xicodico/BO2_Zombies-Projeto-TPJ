@@ -107,14 +107,13 @@ class Weapon():
         self._img = self._frames[0]
         ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
 
+    
+    def load_sound(self, name: str) -> None:
+        self._sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Shot/{name}.ogg')
+    
     def get_frame(self, index: int) -> pygame.Surface:
         return self._frames[index]
 
-    # ----------------------------------------
-    # Shoot Sound ----------------------------
-
-    def shoot_sound(self):
-        print('Play shot sound')
 
 
     # ----------------------------------------
@@ -129,8 +128,11 @@ class Weapon():
             shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
             self._bullets.append(shot)
             self._current_magazine_bullets -= 1
-            #self.shoot_sound()
+            
+            if self._sound: self._sound.play()
+
             return True
+        
         return False
 
 
