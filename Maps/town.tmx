@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="84" height="88" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#141012" nextlayerid="18" nextobjectid="329">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="84" height="88" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#141012" nextlayerid="18" nextobjectid="342">
  <properties>
   <property name="description" value="BO2 Town inspired survival map (top-down, Boxhead style)"/>
   <property name="name" value="Town"/>
@@ -1242,38 +1242,6 @@
     <property name="blocks_zombies" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="54" name="car_bar_corner" type="car" x="944" y="1552">
-   <properties>
-    <property name="blocks_bullets" type="bool" value="true"/>
-    <property name="blocks_players" type="bool" value="true"/>
-    <property name="blocks_zombies" type="bool" value="true"/>
-   </properties>
-   <polygon points="12.2,-61 53.2,-32.4 -12.2,61 -53.2,32.4"/>
-  </object>
-  <object id="56" name="car_pap_burning" type="car" x="1446.4" y="1510.4">
-   <properties>
-    <property name="blocks_bullets" type="bool" value="true"/>
-    <property name="blocks_players" type="bool" value="true"/>
-    <property name="blocks_zombies" type="bool" value="true"/>
-   </properties>
-   <polygon points="-61,-12.2 -32.4,-53.2 61,12.2 32.4,53.2"/>
-  </object>
-  <object id="58" name="car_east_crack" type="car" x="1734.4" y="1401.6">
-   <properties>
-    <property name="blocks_bullets" type="bool" value="true"/>
-    <property name="blocks_players" type="bool" value="true"/>
-    <property name="blocks_zombies" type="bool" value="true"/>
-   </properties>
-   <polygon points="1.4,-62.2 46.7,-41.1 -1.4,62.2 -46.7,41.1"/>
-  </object>
-  <object id="60" name="car_parking" type="car" x="560" y="2278.4">
-   <properties>
-    <property name="blocks_bullets" type="bool" value="true"/>
-    <property name="blocks_players" type="bool" value="true"/>
-    <property name="blocks_zombies" type="bool" value="true"/>
-   </properties>
-   <polygon points="27.6,-55.8 59.7,-17.5 -27.6,55.8 -59.7,17.5"/>
-  </object>
   <object id="62" name="bar_shelf" type="prop" x="416" y="1728" width="22" height="192">
    <properties>
     <property name="blocks_bullets" type="bool" value="false"/>
@@ -2024,6 +1992,76 @@
    </properties>
   </object>
   <object id="301" name="out_of_bounds" type="bounds" x="1024" y="2400" width="640" height="416">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="true"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="330" name="window_bank" type="window" x="1664.68" y="1855.51" width="31.5" height="64.1667">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="332" name="window_bank" type="window" x="1920" y="1665" width="31.5" height="64.1667" rotation="-90">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="333" name="window_jugger" type="window" x="1633.25" y="927.917" width="31.5" height="64.1667">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="334" name="window_jugger" type="window" x="1633.25" y="737.917" width="31.5" height="64.1667">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="335" name="window_bar" type="window" x="736.25" y="1664.92" width="31.5" height="64.1667" rotation="90">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="336" name="window_bar" type="window" x="641.25" y="2017.92" width="31.5" height="64.1667" rotation="90">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="false"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="false"/>
+   </properties>
+  </object>
+  <object id="337" name="car_bar_corner" type="car" x="892.333" y="1587" width="114" height="50" rotation="-56.5">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="true"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="338" name="car_east_crack" type="car" x="1687" y="1444.33" width="114" height="50" rotation="-66.5">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="true"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="339" name="car_parking" type="car" x="499" y="2297.67" width="114" height="50" rotation="-40.5">
+   <properties>
+    <property name="blocks_bullets" type="bool" value="true"/>
+    <property name="blocks_players" type="bool" value="true"/>
+    <property name="blocks_zombies" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="341" name="car_pap_burning" type="car" x="1477.67" y="1565.67" width="114" height="50" rotation="-144.5">
    <properties>
     <property name="blocks_bullets" type="bool" value="true"/>
     <property name="blocks_players" type="bool" value="true"/>

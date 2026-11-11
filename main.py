@@ -61,8 +61,6 @@ def main():
 
             #print((obj.properties.keys()))
             #print('\n')
-
-    player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0])
             
     # Interactables -------------------------------
 
@@ -74,7 +72,7 @@ def main():
 
     inputHandler = InputHandler()
     camera = Camera()
-    player = Player(player_spawns[0][0], player_spawns[0][1], camera)
+    player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
     game_object = GameObject([player], perks, [], [], town_map)
     
     #print((town_map.get_layer_by_name('Collision')[0].x))

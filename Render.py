@@ -81,9 +81,10 @@ class Render():
         if shots:
             self.draw_shot(shots, camera)
 
-    def draw_players(self, players: list[Player], camera: Camera) -> None:
+    def draw_players(self, players: list[Player]) -> None:
         for player in players:
             px, py = player.get_position()
+            camera = player.get_camera()
             screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
 
             frame = player._animation.image().copy()
