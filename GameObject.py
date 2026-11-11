@@ -13,6 +13,8 @@ class GameObject():
 
         self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
                 for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
+        self.doors = list(town_map.get_layer_by_name('Doors'))
+        self.perks = list(town_map.get_layer_by_name('Machines'))
         self.__players: list[Player] = players
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
@@ -102,9 +104,11 @@ class GameObject():
                 player._interacted = False
 
 
-            player._weapon.update(self.__dt, player.get_position(),
-                                  player.get_rotation(), player.get_shooting())
-
+            if player._weapon.update(self.__dt,
+                                  player.get_position(),
+                                  player.get_rotation(),
+                                  player.get_shooting()):
+                player.shoot_anim(self.__dt)
 
             bullets = player._weapon._bullets
             bullets[:] = [shot for shot in bullets if shot.update(self.__dt, self._walls)]
