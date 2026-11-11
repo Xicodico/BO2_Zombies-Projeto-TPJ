@@ -11,8 +11,11 @@ class GameObject():
     def __init__(self, players: list[Player], interactables: list[Interactable],
                   zombies=[], Non_Interactable=[], town_map = None) -> None:
 
+        collision = town_map.get_layer_by_name('Collision')
+        
         self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
-                for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
+                for o in collision if not o.rotation and not hasattr(o, 'points')]
+        self._angled = [(o.x, o.y, o.width, o.height, o.rotation) for o in collision if o.rotation or hasattr(o, 'points')]
         self.doors = list(town_map.get_layer_by_name('Doors'))
         self.perks = list(town_map.get_layer_by_name('Machines'))
         self.__players: list[Player] = players
@@ -95,7 +98,7 @@ class GameObject():
     def update(self) -> None:
 
         for player in self.__players:
-            player.update(self.__dt, self._walls)
+            player.update(self.__dt, self._walls, self._angled)
             self.distance_to_interactable(player)
             
             if player._interacted:

@@ -159,8 +159,6 @@ class Player():
         return ( self.__direction[0] * self.__velocity * dt , \
                  self.__direction[1] * self.__velocity * dt)
 
-
-
     def shoot_anim(self, dt):
         self._shoot_animation.reset()
         self._shoot_timer = 0.15
@@ -171,19 +169,32 @@ class Player():
         return self._animation.image()
     # -------------------------------------------
     # Movement actions --------------------------
-    def _checkCollision(self, pos, walls):
+    def _checkCollision(self, pos, walls, angled):
 
         rad = self.__radius
         rect = pygame.Rect(pos[0] - rad, pos[1] - rad, 2 * rad, 2 * rad)
-        return rect.collidelist(walls) != -1
+        if rect.collidelist(walls) != -1:
+            return True
 
 
-    def move(self, dt, walls) -> None:
+        for(x, y, w, h, rot) in angled:
+            #moves origin to the cars corner , and checks
+            #relative player position, and undoes the car's rotation
+            local = (pygame.Vector2(pos) - (x, y)).rotate(-rot)
+
+            #check collision against the simulated unrotated car
+            if -rad < local.x < w + rad and -rad < local.y < h + rad:
+                return True
+
+        return False
+
+
+    def move(self, dt, walls, angled) -> None:
         direction = self.mul_velocity(dt)
         x, y = self.__position
-        if(not self._checkCollision((x + direction[0], y), walls)):
+        if(not self._checkCollision((x + direction[0], y), walls, angled)):
             x += direction[0]
-        if(not self._checkCollision((x, y + direction[1]), walls)):
+        if(not self._checkCollision((x, y + direction[1]), walls, angled)):
             y += direction[1]    
 
         if((x != self.__position[0]) or (y != self.__position[1])):
@@ -206,8 +217,8 @@ class Player():
     # Update Player ----------------------------
 
 
-    def update(self, dt: float, walls) -> None:
-        self.move(dt, walls)
+    def update(self, dt: float, walls, angled) -> None:
+        self.move(dt, walls, angled)
 
         if self._moving:
             self._animation.update(dt)
