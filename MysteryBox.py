@@ -59,8 +59,6 @@ class Mystery_Box(Interactable):
         self.set_draw_size(spawn.width, spawn.height)
 
     def get_spawn_image(self, spawn) -> pygame.Surface:
-        if not any(spawn is spawn_point for spawn_point in self.__spawn_points):
-            raise ValueError("Spawn point does not belong to this Mystery Box.")
         return self.__box_image if spawn is self.__active_spawn else self.__teddy_image
 
 
@@ -84,13 +82,14 @@ class Mystery_Box(Interactable):
             self.set_cost(0)
             self.load_UI([self._chosen_weapon])
             self.set_text(f'Hold E for {self._chosen_weapon.__class__.__name__.replace('_',' ')}')
+            self.__randomize_weapon = False
 
         else:
             self.change_position()
 
         self._is_interactable = True
         self._show_text = True
-        self.__randomize_weapon = True
+
 
     # -----------------------------------------
     # Change box spot -------------------------
@@ -112,14 +111,12 @@ class Mystery_Box(Interactable):
             super().interact(player)
             self._channel = self._sound.play(fade_ms=1000)
             pygame.time.set_timer(MYSTERYBOX, int(round(self._sound.get_length()*1000*0.8)), loops=1)
-            self.__list_of_weapons = []
             self._chosen_weapon = random.choice(self.__list_of_weapons + ['Teddy'])
-            print(self._chosen_weapon)
             self._is_interactable = False
             self._show_text = False
 
         else:
             player.set_weapon(self._chosen_weapon)
             self.set_cost(950)
-            self.__randomize_weapon = True
             self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
+            self.__randomize_weapon = True
