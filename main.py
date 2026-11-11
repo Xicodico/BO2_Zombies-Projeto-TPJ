@@ -83,7 +83,7 @@ def main():
     camera = Camera()
     interactables = perks + [mystery_box]
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
-    game_object = GameObject([player], interactables, [], town_map)
+    game_object = GameObject([player], interactables, [], [], town_map)
     
     while game_object.running():
 
