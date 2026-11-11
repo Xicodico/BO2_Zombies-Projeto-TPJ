@@ -13,7 +13,7 @@ from MysteryBox import Mystery_Box
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
-from commands import InputHandler
+from EventHandler import InputHandler
 from Render import Render
 from Camera import Camera
 
@@ -38,60 +38,65 @@ def main():
     # ---------------------------------------
     # Extrair objetos do tilemap para realizarmos as computações em python
 
-    player_spawns = []
-    perks = []
-    for obj in town_map.objects:
-        if obj.type == "player_spawn":
-            player_spawns.append((obj.x, obj.y))
+    player_spawns = []    
+    for obj_spawns in town_map.get_layer_by_name('Spawns'):
+        if obj_spawns.type == "player_spawn":
+            player_spawns.append((obj_spawns.x, obj_spawns.y))
 
-        elif obj.type == "perk":
-            match obj.properties.get('perk'):
+
+
+    perks = []
+    for obj_machines in town_map.get_layer_by_name('Machines'):
+        if obj_machines.type == "perk":
+            match obj_machines.properties.get('perk'):
                 case 'Jugger_Nog':
-                    jugger_nog = Jugger_Nog(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    jugger_nog = Jugger_Nog(obj_machines.x, obj_machines.y, obj_machines.rotation,
+                                            obj_machines.width, obj_machines.height)
                     perks.append(jugger_nog)
+
                 case 'Speed_Cola':
-                    speed_cola = Speed_Cola(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    speed_cola = Speed_Cola(obj_machines.x, obj_machines.y, obj_machines.rotation,
+                                            obj_machines.width, obj_machines.height)
                     perks.append(speed_cola)
+
                 case 'Quick_Revive':
-                    quick_revive = Quick_Revive(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    quick_revive = Quick_Revive(obj_machines.x, obj_machines.y, obj_machines.rotation,
+                                                obj_machines.width, obj_machines.height)
                     perks.append(quick_revive)
+
                 case 'Stamina_Up':
-                    stamina_up = Stamina_Up(obj.x, obj.y, obj.rotation, obj.width, obj.height)
+                    stamina_up = Stamina_Up(obj_machines.x, obj_machines.y, obj_machines.rotation,
+                                            obj_machines.width, obj_machines.height)
                     perks.append(stamina_up)
 
-            #print((obj.properties.keys()))
-            #print('\n')
-            
-    # Interactables -------------------------------
+    mystery_box_spawns = list(town_map.get_layer_by_name('Mystery Box'))
+    mystery_box = Mystery_Box(mystery_box_spawns)
 
-    mystery_box = Mystery_Box(1*SCREEN_WIDTH/4,1*SCREEN_HEIGHT/4,0)
+     
 
+    
 
     # Game ----------------------------------------------
 
 
     inputHandler = InputHandler()
     camera = Camera()
+    interactables = perks + [mystery_box]
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
-    game_object = GameObject([player], perks, [], [], town_map)
+    game_object = GameObject([player], interactables, [], town_map)
     
-    #print((town_map.get_layer_by_name('Collision')[0].x))
-    #for o in town_map.get_layer_by_name('Collision'):
-     #   if hasattr(o, 'points'):
-            #print(o)
-
     while game_object.running():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player)
+        inputHandler.handleEvents(player, mystery_box)
 
         # Update game ---------------------------
         game_object.update()
 
         # Render Game --------------------------
         camera.follow(player.get_position())
-        render.update([player], [], perks, town_map)
+        render.update([player], interactables, town_map, mystery_box)
 
 
     render.quit()
