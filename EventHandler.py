@@ -41,6 +41,7 @@ class Mouse(Command):
 
 class MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
+        print('Give')
         mystery_box.give_weapon()
 
 

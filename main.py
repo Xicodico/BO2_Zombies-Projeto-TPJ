@@ -69,18 +69,8 @@ def main():
                                             obj_machines.width, obj_machines.height)
                     perks.append(stamina_up)
 
-    mystery_box_spawns = []
-    for obj_mystery_box in town_map.get_layer_by_name('Mystery Box'):
-        mystery_box_spawns.append((obj_mystery_box.x, obj_mystery_box.y))
-
-        if obj_mystery_box.properties.get('start_active'):
-            mystery_box_spawn = obj_mystery_box
-
-
-
-    mystery_box = Mystery_Box(mystery_box_spawn.x, mystery_box_spawn.y, mystery_box_spawn.rotation,
-                              mystery_box_spawn.width, mystery_box_spawn.height,
-                              mystery_box_spawns)
+    mystery_box_spawns = list(town_map.get_layer_by_name('Mystery Box'))
+    mystery_box = Mystery_Box(mystery_box_spawns)
 
      
 
@@ -93,13 +83,8 @@ def main():
     camera = Camera()
     interactables = perks + [mystery_box]
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
-    game_object = GameObject([player], interactables, [], [], town_map)
+    game_object = GameObject([player], interactables, [], town_map)
     
-    #print((town_map.get_layer_by_name('Collision')[0].x))
-    #for o in town_map.get_layer_by_name('Collision'):
-     #   if hasattr(o, 'points'):
-            #print(o)
-
     while game_object.running():
 
         # Handle the inputs -------------
@@ -111,7 +96,7 @@ def main():
 
         # Render Game --------------------------
         camera.follow(player.get_position())
-        render.update([player], [], interactables, town_map)
+        render.update([player], interactables, town_map, mystery_box)
 
 
     render.quit()

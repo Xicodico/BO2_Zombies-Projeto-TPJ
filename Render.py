@@ -1,3 +1,7 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import pygame
 import pytmx
 
@@ -5,6 +9,9 @@ from ShotSystem import Shot, Weapon
 from Player import Player
 from Interactable import Interactable
 from Camera import Camera
+
+if TYPE_CHECKING:
+    from MysteryBox import Mystery_Box
 
 
 from constants import *
@@ -138,9 +145,16 @@ class Render():
     # ------------------------------------
     # Update window ----------------------
 
-    def update(self, players: list[Player], shots: list[Shot], interactables: list[Interactable], town_map) -> None:
+    def update(
+        self,
+        players: list[Player],
+        interactables: list[Interactable],
+        town_map,
+        mystery_box: Mystery_Box,
+    ) -> None:
 
         self.display.fill("gray20")
+
 
         for player in players:
             for layer in town_map.visible_layers:
@@ -149,8 +163,11 @@ class Render():
                         self.display.blit(image, (x * town_map.tilewidth - player.get_camera().x, y * town_map.tileheight - player.get_camera().y))
                 elif isinstance(layer, pytmx.TiledObjectGroup):
                     for obj in layer:
-                        if obj.image:                      
-                            self.display.blit(obj.image, (obj.x - player.get_camera().x, obj.y - player.get_camera().y))
+                        image = obj.image
+                        if layer.name == 'Mystery Box':
+                            image = mystery_box.get_spawn_image(obj)
+                        if image:
+                            self.display.blit(image, (obj.x - player.get_camera().x, obj.y - player.get_camera().y))
         
         walls = [pygame.Rect(o.x, o.y, o.width, o.height)
                 for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]

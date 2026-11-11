@@ -9,10 +9,11 @@ from math import sqrt, pow
 class GameObject():
 
     def __init__(self, players: list[Player], interactables: list[Interactable],
-                  zombies=[], Non_Interactable=[], town_map = None) -> None:
+                  zombies=[], town_map = None) -> None:
 
         self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
                 for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
+        self._town_map = town_map
         self.doors = list(town_map.get_layer_by_name('Doors'))
         self.perks = list(town_map.get_layer_by_name('Machines'))
         self.__players: list[Player] = players
@@ -55,6 +56,7 @@ class GameObject():
 
 
         for interactable in self._interactables:
+
             if interactable.get_is_interactable():
                 ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
                         interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
@@ -93,6 +95,8 @@ class GameObject():
 
 
     def update(self) -> None:
+
+        
 
         for player in self.__players:
             player.update(self.__dt, self._walls)
