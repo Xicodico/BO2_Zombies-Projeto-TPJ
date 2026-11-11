@@ -82,14 +82,22 @@ class Render():
         if shots:
             self.draw_shot(shots)
 
-
-
     def draw_players(self, players: list[Player], camera: Camera) -> None:
         for player in players:
             px, py = player.get_position()
             screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
-            pygame.draw.polygon(self.display, "white",
-                                self.triangle(screen_pos, PLAYER_RADIUS, player.get_rotation()), 0)
+
+            frame = player._animation.image().copy()
+            wep = player.get_weapon()
+            gun_index = 5 if player._shoot_timer > 0 else 0
+            frame.blit(wep.get_frame(gun_index), (0, 0))
+            rotate = pygame.transform.rotate(frame, -player.get_rotation())
+
+            rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
+            self.display.blit(rotate, rect)
+
+            """ pygame.draw.polygon(self.display, "white",
+                                self.triangle(screen_pos, PLAYER_RADIUS, player.get_rotation()), 0) """
 
             text_surface = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
             self.display.blit(text_surface, dest=( POINTS_POS_X * self.__scale,

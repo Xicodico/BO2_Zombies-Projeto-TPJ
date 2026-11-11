@@ -21,7 +21,7 @@ class M1911(Weapon):
         self._firemode = 'Semi-automatic'
 
 
-        self._img: pygame.Surface = None
+        self._img = self.load_sprites('M1911')
         self._sound: pygame.mixer.Sound = None
 
 

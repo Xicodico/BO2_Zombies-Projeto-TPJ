@@ -2,18 +2,31 @@ import pygame
 
 from ShotSystem import Weapon
 from WeaponsList import M1911
+from Animation import Animation, PlayerAnimation
 
-from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED
+from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME
 
 
 class Player():
-    def __init__(self, x: float, y: float) -> None:
+    def __init__(self, x: float, y: float, sprite) -> None:
 
         self.__player_running = True
 
         self.__position = (x,y)
         self.__radius = PLAYER_RADIUS
 
+        self._spriteSheet = pygame.image.load(sprite).convert_alpha()
+
+        frames = [self._spriteSheet.subsurface((i + 1) * PLAYER_SPRITE_FRAME, # i + 1 , index 0 is idle , 1 - 4 is walk
+                                                0,
+                                                PLAYER_SPRITE_FRAME,
+                                                PLAYER_SPRITE_FRAME) for i in range(4)]
+        self._animation = PlayerAnimation(frames)
+        self._shoot_animation = PlayerAnimation([self._spriteSheet.subsurface((5 * PLAYER_SPRITE_FRAME),
+                                                                        0,
+                                                                        PLAYER_SPRITE_FRAME,
+                                                                        PLAYER_SPRITE_FRAME)])
+        self._shoot_timer = 0.0
         self.__direction: tuple[int,int] = (0,0)
         self.__velocity = 0.0
         self._player_speed = NORMAL_PLAYER_SPEED # Speed normal que é mudado ao obtermos a upgrade Stamina-Up
@@ -21,7 +34,9 @@ class Player():
         self.__rotation = 0.0
 
         self._weapon = M1911(x, y)
+        self._weapon.load_sprites("M1911")
         self.__shooting = False
+        self._moving = False
 
 
         self._points = 5000
@@ -141,6 +156,14 @@ class Player():
 
 
 
+    def shoot_anim(self, dt):
+        self._shoot_animation.reset()
+        self._shoot_timer = 0.15
+
+    def get_image(self):
+        if self._shoot_timer > 0:
+            return self._shoot_animation.image()
+        return self._animation.image()
     # -------------------------------------------
     # Movement actions --------------------------
     def _checkCollision(self, pos, walls):
@@ -158,6 +181,10 @@ class Player():
         if(not self._checkCollision((x, y + direction[1]), walls)):
             y += direction[1]    
 
+        if((x != self.__position[0]) or (y != self.__position[1])):
+           self._moving = True
+        else:
+            self._moving = False
         self.__position = (x, y)
 
     # ------------------------------------------
@@ -176,6 +203,15 @@ class Player():
 
     def update(self, dt: float, walls) -> None:
         self.move(dt, walls)
+
+        if self._moving:
+            self._animation.update(dt)
+        else:
+            self._animation.reset()
+
+        if self._shoot_timer > 0:
+            self._shoot_timer -= dt
+            self._shoot_animation.update(dt)
 
         if self.__velocity - self._player_speed * dt > 0:
             self.__velocity -= self._player_speed * dt * 5

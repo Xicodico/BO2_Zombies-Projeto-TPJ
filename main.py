@@ -18,7 +18,7 @@ from Render import Render
 from Camera import Camera
 
 # Import de constantes ----------------------
-from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT 
+from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_SPRITES 
 
 
 def main():
@@ -49,7 +49,7 @@ def main():
         if obj.type == "player_spawn":
             player_spawns.append((obj.x, obj.y))
 
-    player = Player(player_spawns[0][0], player_spawns[0][1])
+    player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0])
 
     inputHandler = InputHandler()
     game_object = GameObject([player], [jugger_nog, stamina_up], [], [], [], town_map)
