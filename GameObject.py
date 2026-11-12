@@ -1,15 +1,28 @@
 import pygame
 
 from Player import Player
+from Zombie import Zombie
 from Interactable import Interactable
 
 from constants import PLAYER_INTERACT_DISTANCE
 from math import sqrt, pow
+from States import GameState, Paused, Playing, Finish
 
 class GameObject():
 
     def __init__(self, players: list[Player], interactables: list[Interactable],
                   zombies=[], Non_Interactable=[], town_map = None) -> None:
+
+        #waves
+        self._round = 1
+        self._zombies: list[Zombie] = []
+        self._zombies_to_spawn = 6
+
+        #get zombie spawns from tilemap
+        self._zombie_spawns = []
+        for obj_spawns in town_map.get_layer_by_name('Spawns'):
+            if obj_spawns.type == "zombie_spawn":
+                self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
 
         collision = town_map.get_layer_by_name('Collision')
         
@@ -22,6 +35,7 @@ class GameObject():
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
+        self._state = Playing()
 
 
         
@@ -34,13 +48,31 @@ class GameObject():
     def get_clock(self) -> pygame.time.Clock:
         return self.__clock
 
+    def get_state(self) -> GameState:
+        return self._state 
 
+    def get_players(self) -> list[Player]:
+        return self.__players
+
+    def get_zombies(self) -> list[Zombie]:
+        return self._zombies
+
+    def get_zombies_to_spawn(self) -> int:
+        return self._zombies_to_spawn
     # -----------------------------------------
     # Seters ----------------------------------
 
     def set_dt(self, dt) -> None:
          self.__dt = dt
 
+    def set_state(self, state) -> None:
+        self._state = state
+
+    def set_zombies_to_spawn(self, num) -> None:
+        self._zombies_to_spawn = num
+
+    def set_zombies(self, zmb : list[Zombie]) -> None:
+        self._zombies = zmb
     # ------------------------------------------
     # Game Running -----------------------------
 
@@ -97,24 +129,10 @@ class GameObject():
 
     def update(self) -> None:
 
-        for player in self.__players:
-            player.update(self.__dt, self._walls, self._angled)
-            self.distance_to_interactable(player)
-            
-            if player._interacted:
-                self.interaction(player)
-                player._can_interact = False
-                player._interacted = False
+        self.get_state().update(self)
 
-
-            if player._weapon.update(self.__dt,
-                                  player.get_position(),
-                                  player.get_rotation(),
-                                  player.get_shooting()):
-                player.shoot_anim(self.__dt)
-
-            bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(self.__dt, self._walls)]
+        if isinstance(self.get_state(), Playing):
+            pass
 
 
         self.__dt = self.__clock.tick(60) / 1000

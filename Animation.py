@@ -36,4 +36,23 @@ class PlayerAnimation(Animation):
     def image(self):
         return self._frames[self._frame_index]
 
+class ZombieAnimation(Animation):
+    def __init__(self, frames, row=0, fps=15):
+        super().__init__(frames, fps)
+        self._row = row
+        self._shotTime = None
+
+    def update(self, dt):
+        self._frame_timer += dt
+        if self._frame_timer >= self._frame_time:
+            self._frame_timer -= self._frame_time
+            self._frame_index = (self._frame_index + 1) % len(self._frames)
+
+    def set_frame(self, index):
+        self._frame_index = index
+
+    def image(self):
+        return self._frames[self._frame_index]
+    
+
     
