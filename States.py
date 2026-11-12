@@ -1,6 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import random
 from Zombie import Zombie
 from constants import *
+
+
+if TYPE_CHECKING:
+    from GameObject import GameObject
+
 
 class State:
     def __init__(self):
@@ -34,7 +43,7 @@ class Playing(GameState):
     def __init__(self):
         pass
     
-    def update(self, gameObj):
+    def update(self, gameObj: GameObject):
         #player
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
@@ -53,7 +62,7 @@ class Playing(GameState):
                 player.shoot_anim(gameObj.get_dt())
 
             bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls)]
+            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)]
 
         #zombie
         for zombie in gameObj._zombies:

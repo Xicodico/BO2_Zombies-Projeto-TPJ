@@ -89,7 +89,7 @@ class Render():
         if shots:
             self.draw_shot(shots, camera)
 
-    def draw_zombies(self, zombies: list[Zombie], gameObject, camera) -> None:
+    def draw_zombies(self, zombies: list[Zombie], gameObject, camera: Camera) -> None:
         for zombie in zombies:
             px, py = zombie.get_position()
             screen_pos = pygame.Vector2(px - camera.x, py - camera.y)

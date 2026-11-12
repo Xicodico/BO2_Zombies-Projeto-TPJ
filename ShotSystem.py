@@ -245,23 +245,32 @@ class Shot():
     # ----------------------------------------------
     # Check collisions ------------------------------
 
-    def _checkCollision(self, walls):
+    def _checkCollision(self, walls, angled):
 
         rad = self.__radius
         pos = self.__position
 
         rect = pygame.Rect(pos[0] - rad, pos[1] - rad, 2 * rad, 2 * rad)
-        return rect.collidelist(walls) != -1
+        if rect.collidelist(walls) != -1:
+            return True
+
+
+        for(x, y, w, h, rot) in angled:
+            local = (pygame.Vector2(pos) - (x, y)).rotate(-rot)
+            if -rad < local.x < w + rad and -rad < local.y < h + rad:
+                return True
+
+        return False
 
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt: float, walls: list[pygame.Rect]) -> None:
+    def update(self, dt: float, walls: list[pygame.Rect], angled) -> None:
        
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        collided = self._checkCollision(walls)
+        collided = self._checkCollision(walls, angled)
        
         
         return not collided
