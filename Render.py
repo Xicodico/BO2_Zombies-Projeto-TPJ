@@ -7,6 +7,7 @@ import pytmx
 
 from ShotSystem import Shot, Weapon
 from Player import Player
+from Zombie import Zombie
 from Interactable import Interactable
 from Camera import Camera
 
@@ -88,7 +89,17 @@ class Render():
         if shots:
             self.draw_shot(shots, camera)
 
-    def draw_players(self, players: list[Player]) -> None:
+    def draw_zombies(self, zombies: list[Zombie], gameObject, camera) -> None:
+        for zombie in zombies:
+            px, py = zombie.get_position()
+            screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
+            #anim
+            frame = zombie._anim.image().copy()
+            rotate = pygame.transform.rotate(frame, -zombie.get_rotation())
+            rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
+            self.display.blit(rotate, rect)
+
+    def draw_players(self, players: list[Player], gameObject) -> None:
         for player in players:
             px, py = player.get_position()
             camera = player.get_camera()
@@ -130,6 +141,11 @@ class Render():
                 self.display.blit(new_img, dest=(self.__scale * 
                 ( PERK_POS_X + (PERK_RENDER_SIZE * (counter-1) ) ),
                                                  self.__scale * PERK_POS_Y))
+
+            #draw wave - shouldnt be here : ) but the hud is so.............
+            text_surface = self.font_interactables.render(f'Wave : {gameObject._round}' , True, 'lightgoldenrod1')
+            self.display.blit(text_surface, dest=(SCREEN_WIDTH-200,
+                                                  SCREEN_HEIGHT-300))
             
 
     def draw_interactable(self, interactables: list[Interactable], camera: Camera):
@@ -151,6 +167,7 @@ class Render():
         interactables: list[Interactable],
         town_map,
         mystery_box: Mystery_Box,
+        game_object
     ) -> None:
 
         self.display.fill("gray20")
@@ -174,8 +191,8 @@ class Render():
         doors = list(town_map.get_layer_by_name('Doors'))
         perks = list(town_map.get_layer_by_name('Machines'))
         
-
-        self.draw_players(players)
+        self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
+        self.draw_players(players, game_object)
         if players:
             self.draw_weapon(players[0].get_weapon(), players[0].get_camera())
 

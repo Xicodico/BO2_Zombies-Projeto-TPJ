@@ -32,12 +32,15 @@ class Perks(Interactable):
 
     def interact(self, player: Player) -> None:
 
-        super().interact(player)
-
-        player.add_perk(self.__class__.__name__)
-        player.add_perk_UI(self.get_player_perk_image())
-        print('Current perks: ', player.get_perks())
-
+        if(not(player.get_points() - self.get_cost()) <= 0):
+            super().interact(player)
+            player.add_perk(self.__class__.__name__)
+            player.add_perk_UI(self.get_player_perk_image())
+            print('Current perks: ', player.get_perks())
+        else:
+            #play sound - no points
+            pass
+        
         self._is_interactable = False
         self._show_text = False
 

@@ -18,10 +18,27 @@ PLAYER_INTERACT_DISTANCE = PLAYER_RADIUS * 6
 PLAYER_HOLD_NUMBER = 20
 
 PLAYER_SPRITES = ["PlayerImages/CDC_Agent_Blue.png",
-    "PlayerImages/CDC_Agent_Orange.png",
-    "PlayerImages/CDC_Agent_White.png",
-    "PlayerImages/CDC_Agent_Yellow.png"]
+                  "PlayerImages/CDC_Agent_Orange.png",
+                  "PlayerImages/CDC_Agent_White.png",
+                  "PlayerImages/CDC_Agent_Yellow.png"]
+PLAYER_SPRITE_STATES = {"IDLE" : [0],
+                         "WALK" : [1, 2, 3, 4],
+                         "SHOOT": [5],
+                         "DEAD" : [6]
+                         }
 PLAYER_SPRITE_FRAME = 64 
+
+# Zombie related constants
+ZOMBIE_SPRITES = ["ZombieImages/Zombie_Walker_1.png",
+                  "ZombieImages/Zombie_Walker_2.png",
+                  "ZombieImages/Zombie_Walker_3.png",
+                  "ZombieImages/Zombie_Brute.png",
+                  "ZombieImages/Zombie_Burned.png"]
+ZOMBIE_SPRITE_STATES = {"WALK" : [0, 1, 2],
+                        "ATTACK" : [4, 5],
+                        "DEAD" : [6]
+                        }
+ZOMBIE_SPRITE_FRAME = 64
 
 # Perk related constants ----------------------
 

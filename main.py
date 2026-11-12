@@ -44,7 +44,6 @@ def main():
             player_spawns.append((obj_spawns.x, obj_spawns.y))
 
 
-
     perks = []
     for obj_machines in town_map.get_layer_by_name('Machines'):
         if obj_machines.type == "perk":
@@ -72,12 +71,9 @@ def main():
     mystery_box_spawns = list(town_map.get_layer_by_name('Mystery Box'))
     mystery_box = Mystery_Box(mystery_box_spawns)
 
-     
-
     
 
     # Game ----------------------------------------------
-
 
     inputHandler = InputHandler()
     camera = Camera()
@@ -96,7 +92,7 @@ def main():
 
         # Render Game --------------------------
         camera.follow(player.get_position())
-        render.update([player], interactables, town_map, mystery_box)
+        render.update([player], interactables, town_map, mystery_box, game_object)
 
 
     render.quit()
