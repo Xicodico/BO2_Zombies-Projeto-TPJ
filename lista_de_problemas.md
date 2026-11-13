@@ -56,3 +56,22 @@
   Alternativa ainda mais rápida: desenhar as camadas de chão **uma vez** para uma `Surface` grande no arranque e, em cada frame, fazer só um `blit` da parte visível.
 
 - [ ] **`walls`, `doors` e `perks` são recriados em cada frame** (linhas 189–192). `walls` nunca é usado aqui, e `doors`/`perks` só servem para o `if perks or doors:` antes de `draw_interactable`. Já existem no `GameObject` (`self._walls`, `self.doors`, `self.perks`), por isso devem vir de lá em vez de serem reconstruídos 60 vezes por segundo.
+
+- [ ] **`draw_weapon` é chamado duas vezes por frame.** Uma vez dentro de `draw_players` (linha 130) e outra em `Render.update` (linha 201). O texto da arma e as balas são desenhados a dobrar.
+
+- [ ] **Trabalho repetido em cada frame que podia ser guardado em cache.**
+  - `pygame.transform.scale` dos ícones dos perks (linha 141), apesar de terem sempre o mesmo tamanho.
+  - `.copy()` mais `pygame.transform.rotate` das sprites dos zombies (linha 101) e do jogador (linha 112).
+  - `font.render` dos textos do HUD (pontos, munição, wave), mesmo quando o valor não mudou.
+
+## 3. Zombies e waves (`Zombie.py`, `States.py`)
+
+- [ ] **Cada zombie novo carrega a imagem do disco.** `Zombie.py:10` faz `pygame.image.load(...)` no `__init__`, e `Playing.update` (`States.py:~100`) cria um zombie por frame durante a wave. Isto dá pequenos engasgos. A imagem devia ser carregada uma vez por sprite e partilhada pelos zombies.
+
+## 4. Tiros (`ShotSystem.py`)
+
+- [ ] **A colisão das balas com os carros rodados cria um `Vector2` por bala, por carro, por frame** (`ShotSystem.py:~248-262`). O custo é pequeno, mas cresce com o número de balas no ecrã.
+
+## 5. Estados e menus (`States.py`, `UI/UI.py`)
+
+- [ ] **Cada pausa cria um `PauseMenu` novo e volta a carregar as fontes.** `Paused.enter` (`States.py:53`) chama `PauseMenu()`, que faz dois `pygame.font.Font(...)`. O problema é pequeno, porque só acontece ao pausar. Mesmo assim, o menu podia ser criado uma só vez e reutilizado.
