@@ -153,42 +153,44 @@ class InputHandler():
                     command: Command = MysteryBox_Event()
                     command.execute(mystery_box)
 
-                direction = (
-                    int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
-                    int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
-                )
-
-                if (pygame.K_r in self.__pressed_keys ) and \
-                    player.get_weapon().get_curr_magazine() != player.get_weapon().get_magazine():
-                    player.get_weapon().set_reloading(True)
-
-
-                if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
-                    self._hold_counter += 1
-
-                    if self._hold_counter >= PLAYER_HOLD_NUMBER:
-                        print('Player interacted!')
-                        player.set_interacted(True)
-                        self._hold_counter = 0
-
-                else:
-                    self._hold_counter = 0
-
-
-                if direction != (0,0):
-                    if pygame.K_LSHIFT in self.__pressed_keys:
-                        player.set_sprint(True)
-
-                    else:
-                        player.set_sprint(False)
-
-                    player.set_direction(direction)
             elif isinstance(gameObj.get_state(), Paused):
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if event.button == 1:
                         name = gameObj.get_state().pauseMenu.click(event.pos)
                         command: Command = self.menu_commands.get(name, No_op())
                         command.execute(gameObj)
+
+        if(isinstance(gameObj.get_state(), Playing)):
+            direction = (
+                int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
+                int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
+            )
+
+            if (pygame.K_r in self.__pressed_keys ) and \
+                player.get_weapon().get_curr_magazine() != player.get_weapon().get_magazine():
+                player.get_weapon().set_reloading(True)
+
+
+            if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
+                self._hold_counter += 1
+
+                if self._hold_counter >= PLAYER_HOLD_NUMBER:
+                    print('Player interacted!')
+                    player.set_interacted(True)
+                    self._hold_counter = 0
+
+            else:
+                self._hold_counter = 0
+
+
+            if direction != (0,0):
+                if pygame.K_LSHIFT in self.__pressed_keys:
+                    player.set_sprint(True)
+
+                else:
+                    player.set_sprint(False)
+
+                player.set_direction(direction)
 
             
      
