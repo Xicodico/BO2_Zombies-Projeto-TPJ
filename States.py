@@ -3,44 +3,69 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import random
-from Zombie import Zombie
 from constants import *
+from Zombie import Zombie
+from UI.UI import PauseMenu
 
 
 if TYPE_CHECKING:
     from GameObject import GameObject
+    
 
 
 class State:
     def __init__(self):
         pass
     
-    def enter(self):
-        pass
+    def enter(self, gameObj:GameObject):
+        raise NotImplementedError
 
-    def update(self, entity):
-        pass
+    def update(self, gameObj:GameObject):
+        raise NotImplementedError
 
-    def exit(self):
-        pass
+    def exit(self, gameObj:GameObject):
+        raise NotImplementedError
 
 #game states
 class GameState(State):
     def __init__(self):
         pass
 
-    def update(self):
+    def enter(self, gameObj:GameObject):
+        raise NotImplementedError
+
+    def exit(self, gameObj:GameObject):
+        raise NotImplementedError
+
+    def update(self, gameObj: GameObject):
         raise NotImplementedError
 
 class Paused(GameState):
     def __init__(self):
+        self.pauseMenu : PauseMenu = None    
+
+    def enter(self, gameObj:GameObject):
+        player  = gameObj.get_players()[0]
+        player.set_rotation(player.get_rotation())
+        player.set_direction((0,0))
+        player.set_shooting(False)
+
+        self.pauseMenu = PauseMenu()
+    
+    def exit(self, gameObj:GameObject):
         pass
 
-    def update(self):
+    def update(self, gameObj: GameObject):
         pass
 
 class Playing(GameState):
     def __init__(self):
+        pass
+
+    def enter(self, gameObj:GameObject):
+        pass
+    
+    def exit(self, gameObj:GameObject):
         pass
     
     def update(self, gameObj: GameObject):
@@ -85,5 +110,5 @@ class Finish(GameState):
     def __init__(self):
             pass
     
-    def update(self):
+    def update(self, gameObj):
         pass

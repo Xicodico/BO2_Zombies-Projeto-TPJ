@@ -11,7 +11,6 @@ from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME
 class Player():
     def __init__(self, x: float, y: float, sprite, own_camera: Camera) -> None:
         self.__player_running = True
-
         self.__position = (x,y)
         self.__radius = PLAYER_RADIUS
 
@@ -217,6 +216,7 @@ class Player():
 
 
     def update(self, dt: float, walls, angled) -> None:
+        
         self.move(dt, walls, angled)
 
         if self._moving:

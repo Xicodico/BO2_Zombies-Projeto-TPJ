@@ -13,6 +13,9 @@ from Camera import Camera
 
 if TYPE_CHECKING:
     from MysteryBox import Mystery_Box
+    from GameObject import GameObject
+
+from States import Paused
 
 
 from constants import *
@@ -22,7 +25,8 @@ from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, PERK_RENDER_SIZE, S
                       FONT_BULLET_COUNT_SIZE, FONT_INTERACTABLE_SIZE, FONT_POINTS_SIZE, \
                       FONT_ROUND_SIZE, FONT_WEAPON_NAME_SIZE, \
                       WEAPON_POS_X, WEAPON_POS_Y, \
-                      BULLET_COUNT_POS_X, BULLET_COUNT_POS_Y
+                      BULLET_COUNT_POS_X, BULLET_COUNT_POS_Y, \
+                      FONT_PAUSED_SIZE, FONT_PAUSED_OPTIONS_SIZE
 
 class Render():
     def __init__(self, scale, width, height):
@@ -38,7 +42,7 @@ class Render():
         self.font_points = pygame.font.Font(pygame.font.get_default_font(), FONT_POINTS_SIZE)
         self.font_round = pygame.font.Font(pygame.font.get_default_font(), FONT_ROUND_SIZE)
         self.font_bullet_count = pygame.font.Font(pygame.font.get_default_font(), FONT_BULLET_COUNT_SIZE)
-        self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE)
+        self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE) 
 
     # ------------------------------------
     # Quit function ----------------------
@@ -167,12 +171,12 @@ class Render():
         interactables: list[Interactable],
         town_map,
         mystery_box: Mystery_Box,
-        game_object
+        game_object: GameObject
     ) -> None:
 
         self.display.fill("gray20")
 
-
+        #isto da render do mapa todo de frame a frame - problema a resolver
         for player in players:
             for layer in town_map.visible_layers:
                 if isinstance(layer, pytmx.TiledTileLayer):
@@ -198,5 +202,9 @@ class Render():
 
         if perks or doors:
             self.draw_interactable(interactables, players[0].get_camera())
+
+        # render pause screen
+        if isinstance(game_object.get_state(), Paused):
+            game_object.get_state().pauseMenu.draw(self.display)
 
         pygame.display.flip()

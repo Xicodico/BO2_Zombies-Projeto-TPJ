@@ -85,7 +85,7 @@ def main():
 
         # Handle the inputs -------------
         inputHandler.gather_events()
-        inputHandler.handleEvents(player, mystery_box)
+        inputHandler.handleEvents(player, mystery_box, game_object)
 
         # Update game ---------------------------
         game_object.update()

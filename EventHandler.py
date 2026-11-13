@@ -4,11 +4,14 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from Player import Player
     from MysteryBox import Mystery_Box
+    from GameObject import GameObject
+    
 
 import pygame
 from math import atan, atan2
 from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
+from States import Playing, Paused
 
 MYSTERYBOX = pygame.USEREVENT + 1
 
@@ -48,6 +51,20 @@ class No_op(Command):
     def execute(self, player: Player):
         pass
 
+#menu options
+class Resume(Command):
+    def execute(self, gameObj: GameObject):
+        gameObj.set_state(Playing())
+
+class Settings(Command):
+    def execute(self, gameObj):
+        pass
+
+class Quit(Command):
+    def execute(self, gameObj):
+        for p in gameObj.get_players():
+            p.set_player_running(False)
+        #pygame.quit()
 
 class InputHandler():
     def __init__(self):
@@ -57,6 +74,12 @@ class InputHandler():
             pygame.MOUSEMOTION: Mouse,
             MYSTERYBOX: MysteryBox_Event,
             0 : No_op
+        }
+
+        self.menu_commands = {
+            'resume': Resume(),
+            'settings': Settings(),
+            'quit': Quit()
         }
 
         self.__events = []
@@ -84,75 +107,89 @@ class InputHandler():
     # -------------------------------------
     # Event handler ----------------------
 
-    def handleEvents(self, player: Player, mystery_box: Mystery_Box):
+    def handleEvents(self, player: Player, mystery_box: Mystery_Box, gameObj: GameObject):
 
 
         for event in self.__events:
             if event.type == pygame.QUIT:
                 player.set_player_running(False)
 
-            # Player Movement -----------------------------
-
-            elif event.type == pygame.KEYDOWN:
+            if event.type == pygame.KEYDOWN:
                 self.__pressed_keys.add(event.key)
 
             elif event.type == pygame.KEYUP:
                 self.__pressed_keys.discard(event.key)
 
+            if(pygame.K_ESCAPE in self.__pressed_keys):
+                if isinstance(gameObj.get_state(), Playing):
+                    self.__pressed_keys.clear()
+                    gameObj.set_state(Paused())
+                else:
+                    self.__pressed_keys.clear()
+                    gameObj.set_state(Playing())
 
-            # Shooting Action ------------------------------
+            if(isinstance(gameObj.get_state(), Playing)):
 
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                if event.dict.get('button') == 1:
-                    command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONDOWN)
-                    command.execute(player)
+                #commands while in playing state    
+                # Shooting Action ------------------------------
 
-            elif event.type == pygame.MOUSEBUTTONUP:
-                if event.dict.get('button') == 1:
-                    command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONUP)
-                    command.execute(player)
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONDOWN)
+                        command.execute(player)
 
-            # Rotating player --------------------------------
+                elif event.type == pygame.MOUSEBUTTONUP:
+                    if event.button == 1:
+                        command: Command = self.handleInput(event_key=pygame.MOUSEBUTTONUP)
+                        command.execute(player)
 
-            elif event.type == pygame.MOUSEMOTION:
-                command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
-                command.execute(player, event.dict.get('pos'), player.get_camera())
+                # Rotating player --------------------------------
 
-            elif event.type == MYSTERYBOX:
-                command: Command = MysteryBox_Event()
-                command.execute(mystery_box)
+                elif event.type == pygame.MOUSEMOTION:
+                    command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
+                    command.execute(player, event.dict.get('pos'), player.get_camera())
 
-        direction = (
-            int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
-            int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
-        )
+                elif event.type == MYSTERYBOX:
+                    command: Command = MysteryBox_Event()
+                    command.execute(mystery_box)
 
+                direction = (
+                    int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
+                    int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
+                )
 
-        if (pygame.K_r in self.__pressed_keys ) and \
-            player.get_weapon().get_curr_magazine() != player.get_weapon().get_magazine():
-            player.get_weapon().set_reloading(True)
-
-
-        if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
-            self._hold_counter += 1
-
-            if self._hold_counter >= PLAYER_HOLD_NUMBER:
-                print('Player interacted!')
-                player.set_interacted(True)
-                self._hold_counter = 0
-
-        else:
-            self._hold_counter = 0
+                if (pygame.K_r in self.__pressed_keys ) and \
+                    player.get_weapon().get_curr_magazine() != player.get_weapon().get_magazine():
+                    player.get_weapon().set_reloading(True)
 
 
-        if direction != (0,0):
-            if pygame.K_LSHIFT in self.__pressed_keys:
-                player.set_sprint(True)
+                if ( pygame.K_e in self.__pressed_keys ) and player.get_can_interact():
+                    self._hold_counter += 1
 
-            else:
-                player.set_sprint(False)
+                    if self._hold_counter >= PLAYER_HOLD_NUMBER:
+                        print('Player interacted!')
+                        player.set_interacted(True)
+                        self._hold_counter = 0
 
-            player.set_direction(direction)
+                else:
+                    self._hold_counter = 0
+
+
+                if direction != (0,0):
+                    if pygame.K_LSHIFT in self.__pressed_keys:
+                        player.set_sprint(True)
+
+                    else:
+                        player.set_sprint(False)
+
+                    player.set_direction(direction)
+            elif isinstance(gameObj.get_state(), Paused):
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        name = gameObj.get_state().pauseMenu.click(event.pos)
+                        command: Command = self.menu_commands.get(name, No_op())
+                        command.execute(gameObj)
+
             
      
     

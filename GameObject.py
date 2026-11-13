@@ -36,8 +36,6 @@ class GameObject():
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
         self._state = Playing()
-
-
         
     # -----------------------------------------
     # Getters ---------------------------------
@@ -66,7 +64,9 @@ class GameObject():
          self.__dt = dt
 
     def set_state(self, state) -> None:
+        self._state.exit(self)
         self._state = state
+        self._state.enter(self)
 
     def set_zombies_to_spawn(self, num) -> None:
         self._zombies_to_spawn = num
@@ -130,9 +130,5 @@ class GameObject():
     def update(self) -> None:
 
         self.get_state().update(self)
-
-        if isinstance(self.get_state(), Playing):
-            pass
-
 
         self.__dt = self.__clock.tick(60) / 1000
