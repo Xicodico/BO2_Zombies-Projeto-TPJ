@@ -933,28 +933,28 @@
   <object id="195" name="barrel_fire" type="prop" gid="565" x="896" y="2752" width="32" height="32"/>
  </objectgroup>
  <objectgroup color="#ffaa00" id="11" name="Doors">
-  <object id="197" name="bar_north_door" type="door" gid="579" x="416" y="1696" width="96" height="32">
+  <object id="197" name="bar" type="door" gid="579" x="416" y="1696" width="96" height="32">
    <properties>
     <property name="cost" type="int" value="750"/>
     <property name="open" type="bool" value="false"/>
     <property name="opens_zone" value="bar"/>
    </properties>
   </object>
-  <object id="198" name="bar_east_door" type="door" gid="580" x="896" y="1824" width="32" height="96">
+  <object id="198" name="bar" type="door" gid="580" x="896" y="1824" width="32" height="96">
    <properties>
     <property name="cost" type="int" value="750"/>
     <property name="open" type="bool" value="false"/>
     <property name="opens_zone" value="bar"/>
    </properties>
   </object>
-  <object id="199" name="bank_door" type="door" gid="580" x="1664" y="1760" width="32" height="96">
+  <object id="199" name="bank" type="door" gid="580" x="1664" y="1760" width="32" height="96">
    <properties>
     <property name="cost" type="int" value="1000"/>
     <property name="open" type="bool" value="false"/>
     <property name="opens_zone" value="bank"/>
    </properties>
   </object>
-  <object id="200" name="jugger_door" type="door" gid="579" x="1728" y="1120" width="96" height="32">
+  <object id="200" name="jugger_room" type="door" gid="579" x="1728" y="1120" width="96" height="32">
    <properties>
     <property name="cost" type="int" value="1000"/>
     <property name="open" type="bool" value="false"/>

@@ -46,10 +46,7 @@ class Mystery_Box(Interactable):
 
         self._sound = pygame.mixer.Sound(path)
         self._channel = None
-
-        path = join('PerkImages','MysteryBox_Image.png')
-        self._image = pygame.image.load(path)
-
+        
         self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
 
     def _set_active_spawn(self, spawn) -> None:
@@ -60,10 +57,6 @@ class Mystery_Box(Interactable):
 
     def get_spawn_image(self, spawn) -> pygame.Surface:
         return self.__box_image if spawn is self.__active_spawn else self.__teddy_image
-
-
-    def get_image(self) -> pygame.Surface:
-        return self._image
 
 
     # ----------------------------------------

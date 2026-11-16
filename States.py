@@ -97,8 +97,7 @@ class Playing(GameState):
         #in-wave logic
         if gameObj._zombies_to_spawn > 0:
             x, y = random.choice(gameObj._zombie_spawns)
-            gameObj._zombies.append(Zombie(x, y, 
-                                           random.choice(ZOMBIE_SPRITES)))
+            gameObj._zombies.append(Zombie(x, y, random.choice(ZOMBIE_SPRITES)))
             gameObj._zombies_to_spawn -= 1
 
         #next wave

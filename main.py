@@ -76,17 +76,14 @@ def main():
     doors: list[Door] = []
     for obj_door in town_map.get_layer_by_name('Doors'):
         doors.append(Door(obj_door.x, obj_door.y, obj_door.rotation, obj_door.width, obj_door.height,
-                          obj_door.properties.get('cost'), obj_door.properties.get('opens_zone'),
-                          obj_door.image))
+                          obj_door.properties.get('cost'), obj_door.properties.get('opens_zone')))
 
-    
-    print(doors)
 
     # Game ----------------------------------------------
 
     inputHandler = InputHandler()
     camera = Camera()
-    interactables = perks + [mystery_box]
+    interactables = perks + [mystery_box] + doors
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
     game_object = GameObject([player], interactables, [], [], town_map)
     
