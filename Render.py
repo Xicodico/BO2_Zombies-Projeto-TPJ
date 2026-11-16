@@ -52,22 +52,6 @@ class Render():
         pygame.quit()
 
 
-    # ------------------------------------
-    # Render function --------------------
-
-    # ------------------------------------
-    # Triangle shape ---------------------
-    def triangle(self, position, length, rotation, size=1) -> list[pygame.Vector2]:
-        forward = pygame.Vector2(0,size).rotate(rotation)
-        right = pygame.Vector2(0,size).rotate(rotation+90) * length / 1.5
-
-        a = position + forward * length
-        b = position - forward * length - right
-        c = position - forward * length + right
-        return [a, b, c]
-
-
-
     # -------------------------------------
     # Render Shots ------------------------
 
@@ -97,7 +81,6 @@ class Render():
         for zombie in zombies:
             px, py = zombie.get_position()
             screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
-            #anim
             frame = zombie._anim.image().copy()
             rotate = pygame.transform.rotate(frame, -zombie.get_rotation())
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))

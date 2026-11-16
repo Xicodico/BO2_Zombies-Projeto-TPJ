@@ -29,8 +29,10 @@ class GameObject():
         self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
                 for o in collision if not o.rotation and not hasattr(o, 'points')]
         self._angled = [(o.x, o.y, o.width, o.height, o.rotation) for o in collision if o.rotation or hasattr(o, 'points')]
+        
         self.doors = list(town_map.get_layer_by_name('Doors'))
         self.perks = list(town_map.get_layer_by_name('Machines'))
+        
         self.__players: list[Player] = players
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
