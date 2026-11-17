@@ -91,7 +91,6 @@ class Mystery_Box(Interactable):
 
         if self._chosen_weapon != 'Teddy':
             self.set_cost(0)
-            print(self._chosen_weapon)
             self.load_UI([self._chosen_weapon])
             self.set_text(f'Hold E for {self._chosen_weapon.__name__.replace('_',' ')}')
             self._randomize_weapon = False
@@ -135,7 +134,6 @@ class Mystery_Box(Interactable):
                 self._teddy_counter = -1
             elif number <= 90:
                 self._chosen_weapon = random.choice(self._list_of_weapons[:-1])
-                print(self._chosen_weapon)
             else:
                 self._chosen_weapon = Ray_Gun
 
@@ -144,7 +142,14 @@ class Mystery_Box(Interactable):
             self._show_text = False
             self._render_random_weapons = True
 
-            print(self._teddy_chance)
+            if self._teddy_counter <= 3:
+                self._teddy_chance = 15
+            elif self._teddy_counter <= 5:
+                self._teddy_chance = 30
+            else:
+                self._teddy_chance = 50
+
+
 
         else:
             self._render_random_weapons = False
