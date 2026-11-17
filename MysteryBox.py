@@ -36,11 +36,13 @@ class Mystery_Box(Interactable):
         self.set_cost(950)
 
         x, y = self.get_position()
-        self._list_of_weapons = [AN_94(x, y), Remington(x, y), Ray_Gun(x, y), MP40(x, y)]
+        self._list_of_weapons: list[type[Weapon]] = [AN_94, Remington, MP40, Ray_Gun]
 
         self._randomize_weapon = True
-        self._chosen_weapon = None
+        self._chosen_weapon: type[Weapon] | str | None = None
         self._render_random_weapons = False
+        self._teddy_chance = 15 # Chance in percentage
+        self._teddy_counter = 0
 
 
         path = join('SoundEffects','MysteryBox.mp3')
@@ -77,7 +79,7 @@ class Mystery_Box(Interactable):
         if not list_of_weapons:
             list_of_weapons = self._list_of_weapons
 
-        name = random.choice(list_of_weapons).__class__.__name__.replace('_','')
+        name = random.choice(list_of_weapons).__name__.replace('_','')
         ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
         ui = pygame.transform.scale_by(ui, 0.4)
         return ui
@@ -89,8 +91,9 @@ class Mystery_Box(Interactable):
 
         if self._chosen_weapon != 'Teddy':
             self.set_cost(0)
+            print(self._chosen_weapon)
             self.load_UI([self._chosen_weapon])
-            self.set_text(f'Hold E for {self._chosen_weapon.__class__.__name__.replace('_',' ')}')
+            self.set_text(f'Hold E for {self._chosen_weapon.__name__.replace('_',' ')}')
             self._randomize_weapon = False
 
         else:
@@ -124,14 +127,30 @@ class Mystery_Box(Interactable):
 
             self._channel = self._sound_box.play(fade_ms=1000)
             pygame.time.set_timer(MYSTERYBOX_END, int(round(self._sound_box.get_length()*1000*0.8)), loops=1)
-            self._chosen_weapon = random.choice(self._list_of_weapons + ['Teddy'])
+
+            number = random.randrange(0,100)
+
+            if number <= self._teddy_chance:
+                self._chosen_weapon = 'Teddy'
+                self._teddy_counter = -1
+            elif number <= 90:
+                self._chosen_weapon = random.choice(self._list_of_weapons[:-1])
+                print(self._chosen_weapon)
+            else:
+                self._chosen_weapon = Ray_Gun
+
+            self._teddy_counter += 1
             self._is_interactable = False
             self._show_text = False
             self._render_random_weapons = True
 
+            print(self._teddy_chance)
+
         else:
             self._render_random_weapons = False
-            player.set_weapon(self._chosen_weapon)
+            if not isinstance(self._chosen_weapon, type) or not issubclass(self._chosen_weapon, Weapon):
+                raise RuntimeError('Mystery Box reward is not a weapon class')
+            player.set_weapon(self._chosen_weapon(*player.get_position()))
             self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
             self._randomize_weapon = True
             self._channel = self._sound_buy.play(fade_ms=1000)
