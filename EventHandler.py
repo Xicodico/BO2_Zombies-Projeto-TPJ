@@ -13,8 +13,7 @@ from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
 from States import Playing, Paused
 
-MYSTERYBOX_END = pygame.USEREVENT + 1
-MYSTERYBOX_RANDOMIZE = pygame.USEREVENT + 2
+MYSTERYBOX = pygame.USEREVENT + 1
 
 class Command():
     def execute() -> None:
@@ -73,7 +72,7 @@ class InputHandler():
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
-            MYSTERYBOX_END: MysteryBox_End_Event,
+            MYSTERYBOX: MysteryBox_Event,
             0 : No_op
         }
 
@@ -150,7 +149,7 @@ class InputHandler():
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
                     command.execute(player, event.dict.get('pos'), player.get_camera())
 
-                elif event.type == MYSTERYBOX_END:
+                elif event.type == MYSTERYBOX:
                     command: Command = MysteryBox_Event()
                     command.execute(mystery_box)
 
