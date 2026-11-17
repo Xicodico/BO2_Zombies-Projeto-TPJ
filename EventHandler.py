@@ -13,7 +13,8 @@ from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
 from States import Playing, Paused
 
-MYSTERYBOX = pygame.USEREVENT + 1
+MYSTERYBOX_END = pygame.USEREVENT + 1
+MYSTERYBOX_RANDOMIZE = pygame.USEREVENT + 2
 
 class Command():
     def execute() -> None:
@@ -42,9 +43,15 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-class MysteryBox_Event(Command):
+class MysteryBox_End_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
         mystery_box.give_weapon()
+
+
+class MysteryBox_Randomize(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        print('Randomize weapon')
+
 
 class No_op(Command):
     def execute(self, player: Player):
@@ -71,7 +78,7 @@ class InputHandler():
             pygame.MOUSEBUTTONDOWN: LeftClick_Down,
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
-            MYSTERYBOX: MysteryBox_Event,
+            MYSTERYBOX_END: MysteryBox_End_Event,
             0 : No_op
         }
 
@@ -148,8 +155,12 @@ class InputHandler():
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
                     command.execute(player, event.dict.get('pos'), player.get_camera())
 
-                elif event.type == MYSTERYBOX:
-                    command: Command = MysteryBox_Event()
+                elif event.type == MYSTERYBOX_END:
+                    command: Command = MysteryBox_End_Event()
+                    command.execute(mystery_box)
+
+                elif event.type == MYSTERYBOX_RANDOMIZE:
+                    command: Command = Mystery_Box_Randomize()
                     command.execute(mystery_box)
 
             elif isinstance(gameObj.get_state(), Paused):
