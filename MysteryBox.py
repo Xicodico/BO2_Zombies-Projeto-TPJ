@@ -43,13 +43,19 @@ class Mystery_Box(Interactable):
 
         path = join('SoundEffects','MysteryBox.mp3')
         pygame.mixer.init()
+        self._sound_box = pygame.mixer.Sound(path)
 
-        self._sound = pygame.mixer.Sound(path)
+        path = join('SoundEffects','BuySound.mp3')
+        pygame.mixer.init()
+        self._sound_buy = pygame.mixer.Sound(path)
+
+        path = join('SoundEffects','TeddySound.mp3')
+        pygame.mixer.init()
+        self._sound_teddy= pygame.mixer.Sound(path)
+        self._sound_teddy.set_volume(0.7)
+
         self._channel = None
-
-        path = join('PerkImages','MysteryBox_Image.png')
-        self._image = pygame.image.load(path)
-
+        
         self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
 
     def _set_active_spawn(self, spawn) -> None:
@@ -60,10 +66,6 @@ class Mystery_Box(Interactable):
 
     def get_spawn_image(self, spawn) -> pygame.Surface:
         return self.__box_image if spawn is self.__active_spawn else self.__teddy_image
-
-
-    def get_image(self) -> pygame.Surface:
-        return self._image
 
 
     # ----------------------------------------
@@ -78,8 +80,8 @@ class Mystery_Box(Interactable):
     # -----------------------------------------
     # Give random weapon ----------------------
     def give_weapon(self) -> None:
+        self.set_cost(0)
         if self._chosen_weapon != 'Teddy':
-            self.set_cost(0)
             self.load_UI([self._chosen_weapon])
             self.set_text(f'Hold E for {self._chosen_weapon.__class__.__name__.replace('_',' ')}')
             self.__randomize_weapon = False
@@ -99,6 +101,7 @@ class Mystery_Box(Interactable):
             spawn for spawn in self.__spawn_points
             if spawn is not self.__active_spawn
         ]
+        self._channel = self._sound_teddy.play(fade_ms=1000)
         self._set_active_spawn(random.choice(available_spawns))
 
 
@@ -109,14 +112,15 @@ class Mystery_Box(Interactable):
 
         if self.__randomize_weapon:
             super().interact(player)
-            self._channel = self._sound.play(fade_ms=1000)
-            pygame.time.set_timer(MYSTERYBOX, int(round(self._sound.get_length()*1000*0.8)), loops=1)
+            self._channel = self._sound_box.play(fade_ms=1000)
+            pygame.time.set_timer(MYSTERYBOX, int(round(self._sound_box.get_length()*1000*0.8)), loops=1)
             self._chosen_weapon = random.choice(self.__list_of_weapons + ['Teddy'])
             self._is_interactable = False
             self._show_text = False
 
         else:
             player.set_weapon(self._chosen_weapon)
-            self.set_cost(950)
             self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
             self.__randomize_weapon = True
+            self._channel = self._sound_buy.play(fade_ms=1000)
+            self.set_cost(950)

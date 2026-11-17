@@ -10,6 +10,7 @@ from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
 from Camera import Camera
+from Door import Door
 
 if TYPE_CHECKING:
     from MysteryBox import Mystery_Box
@@ -166,24 +167,29 @@ class Render():
                     for x, y, image in layer.tiles():
                         self.display.blit(image, (x * town_map.tilewidth - player.get_camera().x, y * town_map.tileheight - player.get_camera().y))
                 elif isinstance(layer, pytmx.TiledObjectGroup):
+                    
                     for obj in layer:
-                        image = obj.image
                         if layer.name == 'Mystery Box':
                             image = mystery_box.get_spawn_image(obj)
+                        elif layer.name == 'Doors':
+                            if obj.name not in game_object._opened_zones:
+                                image = obj.image
+                            else:
+                                image = None
+                        else:
+                            image = obj.image
+
                         if image:
                             self.display.blit(image, (obj.x - player.get_camera().x, obj.y - player.get_camera().y))
         
-        walls = [pygame.Rect(o.x, o.y, o.width, o.height)
-                for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
-        doors = list(town_map.get_layer_by_name('Doors'))
-        perks = list(town_map.get_layer_by_name('Machines'))
+
         
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
         self.draw_players(players, game_object)
         if players:
             self.draw_weapon(players[0].get_weapon(), players[0].get_camera())
 
-        if perks or doors:
+        if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
 
         # render pause screen

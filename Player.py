@@ -39,7 +39,7 @@ class Player():
         self._moving = False
 
 
-        self._points = 5000
+        self._points = 9999
         self._health = 100
         self._can_interact = False
         self._interacted = False
