@@ -46,7 +46,6 @@ class MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
         mystery_box.give_weapon()
 
-
 class No_op(Command):
     def execute(self, player: Player):
         pass
@@ -175,7 +174,6 @@ class InputHandler():
                 self._hold_counter += 1
 
                 if self._hold_counter >= PLAYER_HOLD_NUMBER:
-                    print('Player interacted!')
                     player.set_interacted(True)
                     self._hold_counter = 0
 
