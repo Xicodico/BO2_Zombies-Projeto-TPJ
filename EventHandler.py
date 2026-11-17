@@ -43,14 +43,9 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-class MysteryBox_End_Event(Command):
+class MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
         mystery_box.give_weapon()
-
-
-class MysteryBox_Randomize(Command):
-    def execute(self, mystery_box: Mystery_Box):
-        print('Randomize weapon')
 
 
 class No_op(Command):
@@ -156,11 +151,7 @@ class InputHandler():
                     command.execute(player, event.dict.get('pos'), player.get_camera())
 
                 elif event.type == MYSTERYBOX_END:
-                    command: Command = MysteryBox_End_Event()
-                    command.execute(mystery_box)
-
-                elif event.type == MYSTERYBOX_RANDOMIZE:
-                    command: Command = Mystery_Box_Randomize()
+                    command: Command = MysteryBox_Event()
                     command.execute(mystery_box)
 
             elif isinstance(gameObj.get_state(), Paused):
