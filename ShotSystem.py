@@ -67,8 +67,9 @@ class Weapon():
 
     def get_reloading(self) -> bool:
         return self._reloading
-    
 
+    def get_new_weapon(self) -> 'Weapon':
+        return Weapon(self._position[0], self._position[1])
 
     # ----------------------------------------
     # Setters --------------------------------
@@ -110,9 +111,10 @@ class Weapon():
     
     def load_sound(self, name: str) -> None:
         self._sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Shot/{name}.ogg')
-    
+        
     def get_frame(self, index: int) -> pygame.Surface:
         return self._frames[index]
+
 
 
 
@@ -274,4 +276,3 @@ class Shot():
        
         
         return not collided
-

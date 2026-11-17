@@ -12,8 +12,10 @@ from Interactable import Interactable
 from Camera import Camera
 from Door import Door
 
+
+from MysteryBox import Mystery_Box
+
 if TYPE_CHECKING:
-    from MysteryBox import Mystery_Box
     from GameObject import GameObject
 
 from States import Paused
@@ -143,9 +145,22 @@ class Render():
                 int_w, int_h = interactable.get_draw_size()
 
                 text_surface = self.font_interactables.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
-                self.display.blit(text_surface, dest=(self.__scale*(int_x-int_w-camera.x),
-                                                      self.__scale *(int_y+int_h-camera.y)))
+                self.display.blit(text_surface, dest=(self.__scale * (int_x-int_w-camera.x),
+                                                      self.__scale * (int_y+int_h-camera.y)))
 
+            if isinstance(interactable, Mystery_Box) and interactable._render_random_weapons:
+                int_x, int_y = interactable.get_position()
+                int_w, int_h = interactable.get_draw_size()
+
+                if interactable._randomize_weapon:
+                    self.display.blit(interactable.load_UI(interactable._list_of_weapons),
+                                      dest=(self.__scale * (int_x-camera.x),
+                                            self.__scale * (int_y-int_h-camera.y)))
+
+                else: 
+                     self.display.blit(interactable.load_UI([interactable._chosen_weapon]),
+                                       dest=(self.__scale * (int_x-camera.x),
+                                             self.__scale * (int_y-int_h-camera.y)))
     # ------------------------------------
     # Update window ----------------------
 
