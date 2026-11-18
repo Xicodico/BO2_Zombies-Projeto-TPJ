@@ -57,7 +57,7 @@
 
 - [ ] **`walls`, `doors` e `perks` são recriados em cada frame** (linhas 189–192). `walls` nunca é usado aqui, e `doors`/`perks` só servem para o `if perks or doors:` antes de `draw_interactable`. Já existem no `GameObject` (`self._walls`, `self.doors`, `self.perks`), por isso devem vir de lá em vez de serem reconstruídos 60 vezes por segundo.
 
-- [ ] **`draw_weapon` é chamado duas vezes por frame.** Uma vez dentro de `draw_players` (linha 130) e outra em `Render.update` (linha 201). O texto da arma e as balas são desenhados a dobrar.
+- [ check ] **`draw_weapon` é chamado duas vezes por frame.** Uma vez dentro de `draw_players` (linha 130) e outra em `Render.update` (linha 201). O texto da arma e as balas são desenhados a dobrar.
 
 - [ ] **Trabalho repetido em cada frame que podia ser guardado em cache.**
   - `pygame.transform.scale` dos ícones dos perks (linha 141), apesar de terem sempre o mesmo tamanho.

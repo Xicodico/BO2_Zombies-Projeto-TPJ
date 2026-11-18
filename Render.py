@@ -201,8 +201,6 @@ class Render():
         
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
         self.draw_players(players, game_object)
-        if players:
-            self.draw_weapon(players[0].get_weapon(), players[0].get_camera())
 
         if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
