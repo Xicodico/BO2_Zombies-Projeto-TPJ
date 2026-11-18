@@ -142,9 +142,11 @@ class Mystery_Box(Interactable):
             self._show_text = False
             self._render_random_weapons = True
 
-            if self._teddy_counter <= 3:
+            if self._teddy_counter <= 4:
+                self._teddy_chance = 0               
+            elif self._teddy_counter <= 8:
                 self._teddy_chance = 15
-            elif self._teddy_counter <= 5:
+            elif self._teddy_counter <= 13:
                 self._teddy_chance = 30
             else:
                 self._teddy_chance = 50
