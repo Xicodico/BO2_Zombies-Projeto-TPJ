@@ -36,7 +36,6 @@ class Perks(Interactable):
             super().interact(player)
             player.add_perk(self.__class__.__name__)
             player.add_perk_UI(self.get_player_perk_image())
-            print('Current perks: ', player.get_perks())
         else:
             #play sound - no points
             pass

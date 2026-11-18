@@ -27,5 +27,3 @@ class Door(Interactable):
         self._opened = True
 
         self._channel = self._sound_buy.play(fade_ms=1000)
-
-        print(f'Door opened at zone {self._opens_zone}')
