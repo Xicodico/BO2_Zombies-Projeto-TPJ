@@ -159,7 +159,7 @@ class Player():
 
     def shoot_anim(self, dt):
         self._shoot_animation.reset()
-        self._shoot_timer = 0.15
+        self._shoot_timer = self._weapon.get_RPM()
 
     def get_image(self):
         if self._shoot_timer > 0:

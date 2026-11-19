@@ -34,27 +34,23 @@ class Mystery_Box(Interactable):
         self._set_active_spawn(self.__active_spawn)
 
         self.set_cost(950)
-
-        x, y = self.get_position()
         self._list_of_weapons: list[type[Weapon]] = [AN_94, Remington, MP40, Ray_Gun]
 
         self._randomize_weapon = True
         self._chosen_weapon: type[Weapon] | str | None = None
         self._render_random_weapons = False
-        self._teddy_chance = 15 # Chance in percentage
+        self._teddy_chance = 0 # Chance in percentage
         self._teddy_counter = 0
 
 
-        path = join('SoundEffects','MysteryBox.mp3')
         pygame.mixer.init()
+        path = join('SoundEffects','MysteryBox.mp3')
         self._sound_box = pygame.mixer.Sound(path)
 
         path = join('SoundEffects','BuySound.mp3')
-        pygame.mixer.init()
         self._sound_buy = pygame.mixer.Sound(path)
 
         path = join('SoundEffects','TeddySound.mp3')
-        pygame.mixer.init()
         self._sound_teddy= pygame.mixer.Sound(path)
         self._sound_teddy.set_volume(0.7)
 
@@ -113,6 +109,7 @@ class Mystery_Box(Interactable):
             if spawn is not self.__active_spawn
         ]
         self._channel = self._sound_teddy.play(fade_ms=1000)
+        self._sound_teddy.fadeout(int(self._sound_teddy.get_length()*1000))
         self._set_active_spawn(random.choice(available_spawns))
 
 
@@ -125,6 +122,7 @@ class Mystery_Box(Interactable):
             super().interact(player)
 
             self._channel = self._sound_box.play(fade_ms=1000)
+            self._sound_box.fadeout(int(self._sound_box.get_length()*1000))
             pygame.time.set_timer(MYSTERYBOX_END, int(round(self._sound_box.get_length()*1000*0.8)), loops=1)
 
             number = random.randrange(0,100)
@@ -155,10 +153,20 @@ class Mystery_Box(Interactable):
 
         else:
             self._render_random_weapons = False
+
             if not isinstance(self._chosen_weapon, type) or not issubclass(self._chosen_weapon, Weapon):
                 raise RuntimeError('Mystery Box reward is not a weapon class')
+            
             player.set_weapon(self._chosen_weapon(*player.get_position()))
-            self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
+            if 'Speed_Cola' in player.get_perks():
+                weapon = player.get_weapon()
+                weapon.set_reload_time(weapon.get_reload_time() * 0.5)
+                weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
+
+            
             self._randomize_weapon = True
             self._channel = self._sound_buy.play(fade_ms=1000)
+            self._sound_buy.fadeout(int(self._sound_buy.get_length()*1000))
+
+            self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
             self.set_cost(950)

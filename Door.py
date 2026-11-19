@@ -10,8 +10,8 @@ class Door(Interactable):
 
         self.set_cost(cost)
 
-        path = join('SoundEffects','BuySound.mp3')
         pygame.mixer.init()
+        path = join('SoundEffects','BuySound.mp3')
         self._sound_buy = pygame.mixer.Sound(path)
 
         self._opened = False
@@ -27,3 +27,4 @@ class Door(Interactable):
         self._opened = True
 
         self._channel = self._sound_buy.play(fade_ms=1000)
+        self._sound_buy.fadeout(int(self._sound_buy.get_length()*1000))

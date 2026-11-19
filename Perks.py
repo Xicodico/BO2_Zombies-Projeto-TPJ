@@ -13,6 +13,11 @@ class Perks(Interactable):
         self._symbol = None # Corresponde ao Símbolo que aparece depois no player UI da perk
                             # que acabou de apanhar
 
+        pygame.mixer.init()
+        path = join('SoundEffects','Machine_Jingle',self.__class__.__name__.replace('_','') + '_Jingle.mp3')
+        self._sound = pygame.mixer.Sound(path)
+        self._sound.set_volume(0.5)
+
     # --------------------------------
     # Getters ------------------------
 
@@ -36,12 +41,14 @@ class Perks(Interactable):
             super().interact(player)
             player.add_perk(self.__class__.__name__)
             player.add_perk_UI(self.get_player_perk_image())
-        else:
-            #play sound - no points
-            pass
+            self._sound.play(fade_ms=2000,maxtime=8000)
+            self._sound.fadeout(8000)
+
+
         
         self._is_interactable = False
         self._show_text = False
+
 
 
 
@@ -72,8 +79,9 @@ class Speed_Cola(Perks):
 
     def interact(self, player):
         super().interact(player)
-        player.set_player_speed(FASTER_PLAYER_SPEED)
-
+        weapon = player.get_weapon()
+        weapon.set_reload_time(weapon.get_reload_time() * 0.5)
+        weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
 
 class Quick_Revive(Perks):
     def __init__(self, x, y, rotation, width=100, height=180):
