@@ -7,7 +7,8 @@ from Player import Player
 from WeaponsList import *
 
 
-MYSTERYBOX = pygame.USEREVENT + 1
+MYSTERYBOX_END = pygame.USEREVENT + 1
+MYSTERYBOX_RANDOMIZE = pygame.USEREVENT + 2
 
 class Mystery_Box(Interactable):
     def __init__(self, spawn_points: list):
@@ -33,23 +34,28 @@ class Mystery_Box(Interactable):
         self._set_active_spawn(self.__active_spawn)
 
         self.set_cost(950)
+        self._list_of_weapons: list[type[Weapon]] = [AN_94, Remington, MP40, Ray_Gun]
 
-        x, y = self.get_position()
-        self.__list_of_weapons = [AN_94(x, y), Remington(x, y), Ray_Gun(x, y), MP40(x, y)]
+        self._randomize_weapon = True
+        self._chosen_weapon: type[Weapon] | str | None = None
+        self._render_random_weapons = False
+        self._teddy_chance = 0 # Chance in percentage
+        self._teddy_counter = 0
 
-        self.__randomize_weapon = True
-        self._chosen_weapon = None
 
-
-        path = join('SoundEffects','MysteryBox.mp3')
         pygame.mixer.init()
+        path = join('SoundEffects','MysteryBox.mp3')
+        self._sound_box = pygame.mixer.Sound(path)
 
-        self._sound = pygame.mixer.Sound(path)
+        path = join('SoundEffects','BuySound.mp3')
+        self._sound_buy = pygame.mixer.Sound(path)
+
+        path = join('SoundEffects','TeddySound.mp3')
+        self._sound_teddy= pygame.mixer.Sound(path)
+        self._sound_teddy.set_volume(0.7)
+
         self._channel = None
-
-        path = join('PerkImages','MysteryBox_Image.png')
-        self._image = pygame.image.load(path)
-
+        
         self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
 
     def _set_active_spawn(self, spawn) -> None:
@@ -62,33 +68,36 @@ class Mystery_Box(Interactable):
         return self.__box_image if spawn is self.__active_spawn else self.__teddy_image
 
 
-    def get_image(self) -> pygame.Surface:
-        return self._image
-
-
     # ----------------------------------------
     # Load Weapons UI ------------------------
 
-    def load_UI(self, weapon_list: list[Weapon]) -> None:
-        name = random.choice(weapon_list).__class__.__name__.replace('_','')
+    def load_UI(self, list_of_weapons) -> pygame.Surface:
+        if not list_of_weapons:
+            list_of_weapons = self._list_of_weapons
+
+        name = random.choice(list_of_weapons).__name__.replace('_','')
         ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
+        ui = pygame.transform.scale_by(ui, 0.4)
         return ui
 
 
     # -----------------------------------------
     # Give random weapon ----------------------
     def give_weapon(self) -> None:
+
         if self._chosen_weapon != 'Teddy':
             self.set_cost(0)
             self.load_UI([self._chosen_weapon])
-            self.set_text(f'Hold E for {self._chosen_weapon.__class__.__name__.replace('_',' ')}')
-            self.__randomize_weapon = False
+            self.set_text(f'Hold E for {self._chosen_weapon.__name__.replace('_',' ')}')
+            self._randomize_weapon = False
 
         else:
             self.change_position()
+            self._render_random_weapons = False
 
         self._is_interactable = True
         self._show_text = True
+
 
 
     # -----------------------------------------
@@ -99,6 +108,8 @@ class Mystery_Box(Interactable):
             spawn for spawn in self.__spawn_points
             if spawn is not self.__active_spawn
         ]
+        self._channel = self._sound_teddy.play(fade_ms=1000)
+        self._sound_teddy.fadeout(int(self._sound_teddy.get_length()*1000))
         self._set_active_spawn(random.choice(available_spawns))
 
 
@@ -107,16 +118,55 @@ class Mystery_Box(Interactable):
 
     def interact(self, player: Player) -> None:
 
-        if self.__randomize_weapon:
+        if self._randomize_weapon:
             super().interact(player)
-            self._channel = self._sound.play(fade_ms=1000)
-            pygame.time.set_timer(MYSTERYBOX, int(round(self._sound.get_length()*1000*0.8)), loops=1)
-            self._chosen_weapon = random.choice(self.__list_of_weapons + ['Teddy'])
+
+            self._channel = self._sound_box.play(fade_ms=1000)
+            self._sound_box.fadeout(int(self._sound_box.get_length()*1000))
+            pygame.time.set_timer(MYSTERYBOX_END, int(round(self._sound_box.get_length()*1000*0.8)), loops=1)
+
+            number = random.randrange(0,100)
+
+            if number <= self._teddy_chance:
+                self._chosen_weapon = 'Teddy'
+                self._teddy_counter = -1
+            elif number <= 90:
+                self._chosen_weapon = random.choice(self._list_of_weapons[:-1])
+            else:
+                self._chosen_weapon = Ray_Gun
+
+            self._teddy_counter += 1
             self._is_interactable = False
             self._show_text = False
+            self._render_random_weapons = True
+
+            if self._teddy_counter <= 4:
+                self._teddy_chance = 0               
+            elif self._teddy_counter <= 8:
+                self._teddy_chance = 15
+            elif self._teddy_counter <= 13:
+                self._teddy_chance = 30
+            else:
+                self._teddy_chance = 50
+
+
 
         else:
-            player.set_weapon(self._chosen_weapon)
-            self.set_cost(950)
+            self._render_random_weapons = False
+
+            if not isinstance(self._chosen_weapon, type) or not issubclass(self._chosen_weapon, Weapon):
+                raise RuntimeError('Mystery Box reward is not a weapon class')
+            
+            player.set_weapon(self._chosen_weapon(*player.get_position()))
+            if 'Speed_Cola' in player.get_perks():
+                weapon = player.get_weapon()
+                weapon.set_reload_time(weapon.get_reload_time() * 0.5)
+                weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
+
+            
+            self._randomize_weapon = True
+            self._channel = self._sound_buy.play(fade_ms=1000)
+            self._sound_buy.fadeout(int(self._sound_buy.get_length()*1000))
+
             self.set_text(f'Hold E for {self.__class__.__name__.replace('_',' ')} (Cost: {self._cost})')
-            self.__randomize_weapon = True
+            self.set_cost(950)

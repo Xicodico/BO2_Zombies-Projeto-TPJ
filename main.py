@@ -10,6 +10,7 @@ from Player import Player
 from ShotSystem import Shot
 from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
 from MysteryBox import Mystery_Box
+from Door import Door
 
 # Import de funcionalidades do jogo ---------------
 from GameObject import GameObject
@@ -76,13 +77,18 @@ def main():
     mystery_box_spawns = list(town_map.get_layer_by_name('Mystery Box'))
     mystery_box = Mystery_Box(mystery_box_spawns)
 
-    
+
+    doors: list[Door] = []
+    for obj_door in town_map.get_layer_by_name('Doors'):
+        doors.append(Door(obj_door.x, obj_door.y, obj_door.rotation, obj_door.width, obj_door.height,
+                          obj_door.properties.get('cost'), obj_door.properties.get('opens_zone')))
+
 
     # Game ----------------------------------------------
 
     inputHandler = InputHandler()
     camera = Camera()
-    interactables = perks + [mystery_box]
+    interactables = perks + [mystery_box] + doors
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
     game_object = GameObject([player], interactables, [], [], town_map)
     

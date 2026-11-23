@@ -175,7 +175,6 @@ class InputHandler():
                 self._hold_counter += 1
 
                 if self._hold_counter >= PLAYER_HOLD_NUMBER:
-                    print('Player interacted!')
                     player.set_interacted(True)
                     self._hold_counter = 0
 

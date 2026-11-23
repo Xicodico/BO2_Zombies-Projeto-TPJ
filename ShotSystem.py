@@ -49,6 +49,9 @@ class Weapon():
     def get_reload_time(self) -> float:
         return self._reload_time
 
+    def get_reload_cooldown(self) -> float:
+        return self._reload_cooldown
+
     def get_bullets(self) -> list['Shot']:
         return self._bullets
 
@@ -69,8 +72,15 @@ class Weapon():
 
     def get_reloading(self) -> bool:
         return self._reloading
-    
 
+    def get_new_weapon(self) -> 'Weapon':
+        return Weapon(self._position[0], self._position[1])
+
+    def get_RPM(self) -> float:
+        return self._weapon_shoot_cooldown
+
+    def get_reload_time(self) -> float:
+        return self._reload_time
 
     # ----------------------------------------
     # Setters --------------------------------
@@ -102,6 +112,12 @@ class Weapon():
     def set_did_shoot(self, flag: bool) -> None:
         self.__shot = flag
 
+    def set_reload_time(self, reload_time: float) -> None:
+        self._reload_time = reload_time
+
+    def set_reload_cooldown(self, reload_cooldown: float) -> None:
+        self._reload_cooldown = reload_cooldown
+
 
     def load_sprites(self, name: str) -> None:
         sheet = pygame.image.load(f"WeaponImages/InHand/{name}.png").convert_alpha()
@@ -116,8 +132,10 @@ class Weapon():
     def load_reload_sound(self, name: str) -> None:
         self._reload_sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Reload/{name}.ogg')
     
+        
     def get_frame(self, index: int) -> pygame.Surface:
         return self._frames[index]
+
 
 
 
@@ -127,7 +145,9 @@ class Weapon():
     def shoot(self, player_pos: tuple[float, float], player_rot: float):
 
         if self._current_magazine_bullets > 0:
-            shot = Shot(player_pos[0], player_pos[1], color='white', dmg=10, penetration=1 )
+            shot = Shot(player_pos[0], player_pos[1], color='white',
+                        dmg=self._damage, penetration=self._penetration )
+            
             shot_vector = pygame.Vector2(0,1)
             vector_rotated = shot_vector.rotate(player_rot)
             shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
@@ -286,4 +306,3 @@ class Shot():
        
         
         return not collided
-

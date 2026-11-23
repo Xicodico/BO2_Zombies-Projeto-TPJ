@@ -4,6 +4,7 @@ import random
 from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
+from Door import Door
 
 from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES
 from math import sqrt, pow
@@ -26,12 +27,18 @@ class GameObject():
                 self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
 
         collision = town_map.get_layer_by_name('Collision')
+        doors = town_map.get_layer_by_name('Doors')
         
-        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height)
-                for o in collision if not o.rotation and not hasattr(o, 'points')]
+        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
+                       for o in collision if not o.rotation and not hasattr(o, 'points')] + \
+                    [pygame.Rect(d.x, d.y, d.width, d.height)  for d in doors]
+
+        self._opened_zones: set[str] = set()
+        
         self._angled = [(o.x, o.y, o.width, o.height, o.rotation) for o in collision if o.rotation or hasattr(o, 'points')]
-        self.doors = list(town_map.get_layer_by_name('Doors'))
+        
         self.perks = list(town_map.get_layer_by_name('Machines'))
+
         self.__players: list[Player] = players
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
@@ -98,25 +105,24 @@ class GameObject():
 
     def distance_to_interactable(self, player: Player):
         px , py = player.get_position()
-        counter = 0
-
 
         for interactable in self._interactables:
             if interactable.get_is_interactable():
+  
                 ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
                         interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
                 if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
                     interactable.set_show_text(True)
-                    counter += 1
+
+                    if player.get_points() >= interactable.get_cost():
+                        player.set_can_interact(True)
+                    else:
+                        player.set_can_interact(False)
+
 
                 else:
                     interactable.set_show_text(False)
-
-        if (counter >= 1) and player.get_points() >= interactable.get_cost():
-            player.set_can_interact(True)
-        else:
-            player.set_can_interact(False)
 
 
     # ----------------------------------------
@@ -130,8 +136,23 @@ class GameObject():
                 ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
                         interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
+
                 if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
                     interactable.interact(player)
+
+                if isinstance(interactable, Door) and interactable._opened:
+                    self._opened_zones.add(interactable._opens_zone)
+
+
+        for d in self._interactables:
+            if isinstance(d, Door):
+                if d._opens_zone in self._opened_zones and \
+                    pygame.Rect(d._x, d._y, d._width, d._height) in self._walls:
+                    d._opened = True
+                    d._is_interactable = False
+                    self._walls.remove(pygame.Rect(d._x, d._y, d._width, d._height))
+        
+
 
                 
 

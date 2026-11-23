@@ -10,9 +10,12 @@ from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
 from Camera import Camera
+from Door import Door
+
+
+from MysteryBox import Mystery_Box
 
 if TYPE_CHECKING:
-    from MysteryBox import Mystery_Box
     from GameObject import GameObject
 
 from States import Paused
@@ -52,22 +55,6 @@ class Render():
         pygame.quit()
 
 
-    # ------------------------------------
-    # Render function --------------------
-
-    # ------------------------------------
-    # Triangle shape ---------------------
-    def triangle(self, position, length, rotation, size=1) -> list[pygame.Vector2]:
-        forward = pygame.Vector2(0,size).rotate(rotation)
-        right = pygame.Vector2(0,size).rotate(rotation+90) * length / 1.5
-
-        a = position + forward * length
-        b = position - forward * length - right
-        c = position - forward * length + right
-        return [a, b, c]
-
-
-
     # -------------------------------------
     # Render Shots ------------------------
 
@@ -97,7 +84,6 @@ class Render():
         for zombie in zombies:
             px, py = zombie.get_position()
             screen_pos = pygame.Vector2(px - camera.x, py - camera.y)
-            #anim
             frame = zombie._anim.image().copy()
             rotate = pygame.transform.rotate(frame, -zombie.get_rotation())
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
@@ -159,9 +145,22 @@ class Render():
                 int_w, int_h = interactable.get_draw_size()
 
                 text_surface = self.font_interactables.render(interactable.get_text().replace('_',''), True, 'lightgoldenrod1')
-                self.display.blit(text_surface, dest=(self.__scale*(int_x-int_w-camera.x),
-                                                      self.__scale *(int_y+int_h-camera.y)))
+                self.display.blit(text_surface, dest=(self.__scale * (int_x-int_w-camera.x),
+                                                      self.__scale * (int_y+int_h-camera.y)))
 
+            if isinstance(interactable, Mystery_Box) and interactable._render_random_weapons:
+                int_x, int_y = interactable.get_position()
+                int_w, int_h = interactable.get_draw_size()
+
+                if interactable._randomize_weapon:
+                    self.display.blit(interactable.load_UI(interactable._list_of_weapons),
+                                      dest=(self.__scale * (int_x-camera.x),
+                                            self.__scale * (int_y-int_h-camera.y)))
+
+                else: 
+                     self.display.blit(interactable.load_UI([interactable._chosen_weapon]),
+                                       dest=(self.__scale * (int_x-camera.x),
+                                             self.__scale * (int_y-int_h-camera.y)))
     # ------------------------------------
     # Update window ----------------------
 
@@ -183,24 +182,27 @@ class Render():
                     for x, y, image in layer.tiles():
                         self.display.blit(image, (x * town_map.tilewidth - player.get_camera().x, y * town_map.tileheight - player.get_camera().y))
                 elif isinstance(layer, pytmx.TiledObjectGroup):
+                    
                     for obj in layer:
-                        image = obj.image
                         if layer.name == 'Mystery Box':
                             image = mystery_box.get_spawn_image(obj)
+                        elif layer.name == 'Doors':
+                            if obj.name not in game_object._opened_zones:
+                                image = obj.image
+                            else:
+                                image = None
+                        else:
+                            image = obj.image
+
                         if image:
                             self.display.blit(image, (obj.x - player.get_camera().x, obj.y - player.get_camera().y))
         
-        walls = [pygame.Rect(o.x, o.y, o.width, o.height)
-                for o in town_map.get_layer_by_name('Collision') if not hasattr(o, 'points')]
-        doors = list(town_map.get_layer_by_name('Doors'))
-        perks = list(town_map.get_layer_by_name('Machines'))
+
         
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
         self.draw_players(players, game_object)
-        if players:
-            self.draw_weapon(players[0].get_weapon(), players[0].get_camera())
 
-        if perks or doors:
+        if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
 
         # render pause screen
