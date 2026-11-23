@@ -27,6 +27,8 @@ class Weapon():
         self._img_path = None
         self._img: pygame.Surface = None
         self._sound: pygame.mixer.Sound = None
+        self._reload_sound: pygame.mixer.Sound = None
+        self.__reload_sound_played = False
 
 
     # ----------------------------------------
@@ -126,6 +128,10 @@ class Weapon():
     
     def load_sound(self, name: str) -> None:
         self._sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Shot/{name}.ogg')
+
+    def load_reload_sound(self, name: str) -> None:
+        self._reload_sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Reload/{name}.ogg')
+    
         
     def get_frame(self, index: int) -> pygame.Surface:
         return self._frames[index]
@@ -173,6 +179,7 @@ class Weapon():
 
         self._reloading = False
         self._reload_cooldown = self._reload_time
+        self.__reload_sound_played = False
 
     # ----------------------------------------
     # Update ---------------------------------
@@ -200,6 +207,11 @@ class Weapon():
             self._reloading = True
 
         if self._reloading:
+
+            # Play the reload sound once, on the first frame of the reload
+            if not self.__reload_sound_played and self._rest_of_ammo > 0:
+                if self._reload_sound: self._reload_sound.play()
+                self.__reload_sound_played = True
             
             self._reload_cooldown -= dt
 
@@ -209,6 +221,7 @@ class Weapon():
 
             else:
                 self._reloading = False
+                self.__reload_sound_played = False
 
         return fired        
 
