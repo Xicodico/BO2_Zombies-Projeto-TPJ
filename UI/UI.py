@@ -9,6 +9,12 @@ class UI():
     def click(self, pos):
         pass
 
+
+class HUD(UI):
+    def __init__(self):
+        super().__init__()
+
+
 class PauseMenu(UI):
     def __init__(self):
         self.font_pause_title = pygame.font.Font(pygame.font.get_default_font(), FONT_PAUSED_SIZE)

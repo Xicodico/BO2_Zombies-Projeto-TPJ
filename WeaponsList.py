@@ -25,12 +25,12 @@ class M1911(Weapon):
         self._sound: pygame.mixer.Sound = None
 
 
-class Remington(Weapon):
+class Remington(Weapon): # Remington 870 MCS
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 8
-        self._rest_of_ammo = 80
+        self._magazine_size = 6
+        self._rest_of_ammo = 48
         self._current_magazine_bullets = self._magazine_size
 
 
@@ -45,6 +45,10 @@ class Remington(Weapon):
 
         self._img = self.load_sprites('Remington')
         self._sound: pygame.mixer.Sound = None
+
+
+    def shoot(self, player_pos, player_rot):
+        return super().shoot(player_pos, player_rot)
 
 
 class AN_94(Weapon):

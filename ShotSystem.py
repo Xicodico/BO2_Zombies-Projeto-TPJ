@@ -289,7 +289,4 @@ class Shot():
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        collided = self._checkCollision(walls, angled)
-       
-        
-        return not collided
+        return not self._checkCollision(walls, angled)

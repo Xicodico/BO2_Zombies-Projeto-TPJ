@@ -149,7 +149,5 @@ class GameObject():
 
 
     def update(self) -> None:
-
         self.get_state().update(self)
-
         self.__dt = self.__clock.tick(60) / 1000
