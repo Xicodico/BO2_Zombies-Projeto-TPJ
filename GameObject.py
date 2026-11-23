@@ -42,6 +42,7 @@ class GameObject():
         self.__players: list[Player] = players
         self._interactables: list[Interactable] = interactables
         self.__clock = pygame.time.Clock()
+
         self.__dt = 0.0
         self._state = Playing()
         
@@ -112,7 +113,9 @@ class GameObject():
                 ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
                         interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
-                if sqrt( pow( px-ix , 2) + pow( py-iy , 2) ) <= PLAYER_INTERACT_DISTANCE:
+                distance = sqrt( pow( px-ix , 2) + pow( py-iy , 2) )
+
+                if distance <= PLAYER_INTERACT_DISTANCE:
                     interactable.set_show_text(True)
 
                     if player.get_points() >= interactable.get_cost():
@@ -123,6 +126,10 @@ class GameObject():
 
                 else:
                     interactable.set_show_text(False)
+
+
+                if interactable.has_sound():
+                    interactable.change_volume(distance)
 
 
     # ----------------------------------------

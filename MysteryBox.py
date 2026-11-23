@@ -47,7 +47,6 @@ class Mystery_Box(Interactable):
         self._randomize_counter =  0    # Segundo entre frames das armas que são mostradas pela mystery box
                                         # Temos 60 frames por segundo aproximadamente por isso, demora 60 * x segundos
 
-        pygame.mixer.init()
         path = join('SoundEffects','MysteryBox.mp3')
         self._sound_box = pygame.mixer.Sound(path)
 
