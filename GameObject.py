@@ -1,11 +1,12 @@
 import pygame
+import random
 
 from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
 from Door import Door
 
-from constants import PLAYER_INTERACT_DISTANCE
+from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES
 from math import sqrt, pow
 from States import GameState, Paused, Playing, Finish
 
@@ -85,6 +86,17 @@ class GameObject():
 
     def running(self) -> bool:
         return all(player.get_player_running() for player in self.__players)
+    
+
+    def spawn_zombie(self) -> None:
+        x, y = random.choice(self._zombie_spawns)
+        health = 50
+        health += 50 * self._round
+        self._zombies.append(Zombie(x,
+                                    y,
+                                    random.choice(ZOMBIE_SPRITES),
+                                    health))
+        self._zombies_to_spawn -= 1
 
 
     # -----------------------------------------

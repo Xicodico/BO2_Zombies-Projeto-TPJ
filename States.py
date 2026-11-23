@@ -4,12 +4,12 @@ from typing import TYPE_CHECKING
 
 import random
 from constants import *
-from Zombie import Zombie
 from UI.UI import PauseMenu
 
 
 if TYPE_CHECKING:
     from GameObject import GameObject
+    from Zombie import Zombie
     
 
 
@@ -96,9 +96,7 @@ class Playing(GameState):
         #wave
         #in-wave logic
         if gameObj._zombies_to_spawn > 0:
-            x, y = random.choice(gameObj._zombie_spawns)
-            gameObj._zombies.append(Zombie(x, y, random.choice(ZOMBIE_SPRITES)))
-            gameObj._zombies_to_spawn -= 1
+            gameObj.spawn_zombie()
 
         #next wave
         if gameObj._zombies_to_spawn == 0 and not gameObj._zombies:
@@ -107,7 +105,122 @@ class Playing(GameState):
 
 class Finish(GameState):
     def __init__(self):
-            pass
+        pass
     
     def update(self, gameObj):
+        pass
+
+#zombie states
+
+#in black ops it works like
+# 1 - spawn 
+# 2 - run to barrier / window
+# 3 - enter 
+# 4 - chase 
+# 5 - attack
+# 6 - distracted (monkey bomb)
+# 7 - stunned - crawler
+# 8 - dead
+# 9 - wandering (when player dies)
+# for our game - 4, 5, (considerar 6), 8, 9 
+
+class ZombieState(State):
+    def __init__(self):
+        pass
+
+    def enter(self, gameObj):
+        raise NotImplementedError
+
+    def exit(self, gameObj):
+        raise NotImplementedError
+
+    def update(self, gameObj):
+        raise NotImplementedError
+
+class Chase(ZombieState):
+    def __init__(self):
+        pass
+    
+    def enter(self, zmb):
+        pass
+
+    def exit(self, zmb):
+        pass
+
+    def update(self, zmb: Zombie):
+        for p in zmb.get_players():
+            #make a function in the future to 
+            #figure out which player to latch to... but since only 1 for now
+            #this works fine
+
+            px, py = p.get_position()
+            zx, zy = zmb.get_position()
+
+            zdx = 0
+            zdy = 0
+
+            if(px < zx):
+                zdx = -1
+            else:
+                zdx = 1
+                
+            if(py < zy):
+                zdy = -1
+            else:
+                zdy = 1
+
+            zmb.set_direction((zdx, zdy))
+            zmb.move(zmb._dt)
+        
+
+class Attack(ZombieState):
+    def __init__(self):
+        pass
+    
+    def enter(self, zmb):
+        pass
+
+    def exit(self, zmb):
+        pass
+
+    def update(self, zmb):
+        pass
+
+class Dead(ZombieState):
+    def __init__(self):
+        pass
+    
+    def enter(self, zmb):
+        pass
+
+    def exit(self, zmb):
+        pass
+
+    def update(self, zmb):
+        pass
+
+class Wandering(ZombieState):
+    def __init__(self):
+        pass
+    
+    def enter(self, zmb):
+        pass
+
+    def exit(self, zmb):
+        pass
+
+    def update(self, zmb):
+        pass
+
+class Distracted(ZombieState):
+    def __init__(self):
+        pass
+    
+    def enter(self, zmb):
+        pass
+
+    def exit(self, zmb):
+        pass
+
+    def update(self, zmb):
         pass

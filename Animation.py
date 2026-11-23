@@ -37,7 +37,7 @@ class PlayerAnimation(Animation):
         return self._frames[self._frame_index]
 
 class ZombieAnimation(Animation):
-    def __init__(self, frames, row=0, fps=15):
+    def __init__(self, frames, row=0, fps=5):
         super().__init__(frames, fps)
         self._row = row
         self._shotTime = None
