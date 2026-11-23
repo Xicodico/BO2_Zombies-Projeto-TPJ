@@ -29,6 +29,8 @@ PLAYER_SPRITE_STATES = {"IDLE" : [0],
 PLAYER_SPRITE_FRAME = 64 
 
 # Zombie related constants
+NORMAL_ZOMBIE_SPEED = 60
+
 ZOMBIE_SPRITES = ["ZombieImages/Zombie_Walker_1.png",
                   "ZombieImages/Zombie_Walker_2.png",
                   "ZombieImages/Zombie_Walker_3.png",

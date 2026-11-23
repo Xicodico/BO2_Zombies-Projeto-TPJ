@@ -23,6 +23,11 @@ from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_SPRITES
 
 
 def main():
+
+    pygame.mixer.pre_init(44100, -16, 2, 512)
+    pygame.mixer.init()
+    pygame.mixer.set_num_channels(32)
+
     print(f"Starting BO2 with pygame version: {pygame.version.ver}")
 
     print(f"Screen width: {SCREEN_WIDTH}")

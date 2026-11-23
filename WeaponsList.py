@@ -22,7 +22,9 @@ class M1911(Weapon):
 
 
         self._img = self.load_sprites('M1911')
-        self._sound: pygame.mixer.Sound = None
+        self._sound = pygame.mixer.Sound('SoundEffects/Weapon_Shot/M1911.ogg')
+        self._sound.set_volume(1)
+        self.load_reload_sound('M1911')
 
 
 class Remington(Weapon):
@@ -44,7 +46,8 @@ class Remington(Weapon):
 
 
         self._img = self.load_sprites('Remington')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('Remington')
+        self.load_reload_sound('Remington')
 
 
 class AN_94(Weapon):
@@ -66,7 +69,8 @@ class AN_94(Weapon):
 
 
         self._img = self.load_sprites('AN94')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('AN94')
+        self.load_reload_sound('AN94')  # AK-47 reload, the zip has no AN-94 reload
 
 
 class MP40(Weapon):
