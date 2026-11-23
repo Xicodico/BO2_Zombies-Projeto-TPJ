@@ -42,6 +42,10 @@ class Mystery_Box(Interactable):
         self._teddy_chance = 0 # Chance in percentage
         self._teddy_counter = 0
 
+        self._random_ui = None
+        self._random_name = None
+        self._randomize_counter =  0    # Segundo entre frames das armas que são mostradas pela mystery box
+                                        # Temos 60 frames por segundo aproximadamente por isso, demora 60 * x segundos
 
         pygame.mixer.init()
         path = join('SoundEffects','MysteryBox.mp3')
@@ -74,11 +78,23 @@ class Mystery_Box(Interactable):
     def load_UI(self, list_of_weapons) -> pygame.Surface:
         if not list_of_weapons:
             list_of_weapons = self._list_of_weapons
+            
 
-        name = random.choice(list_of_weapons).__name__.replace('_','')
-        ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
-        ui = pygame.transform.scale_by(ui, 0.4)
-        return ui
+        if self._randomize_counter <= 0:
+
+            self._random_name = random.choice(list_of_weapons).__name__.replace('_','')
+            self._randomize_counter = 30
+
+        if len(list_of_weapons) > 1:
+            self._randomize_counter -= 1
+
+        else:
+            self._random_name = list_of_weapons[0].__name__.replace('_','')
+
+
+        self._random_ui = pygame.image.load(f"WeaponImages/UI/{self._random_name}_UI.png").convert_alpha()
+        self._random_ui = pygame.transform.scale_by(self._random_ui, 0.4)
+        return self._random_ui
 
 
     # -----------------------------------------
@@ -152,6 +168,7 @@ class Mystery_Box(Interactable):
 
 
         else:
+            self._randomize_counter = 0
             self._render_random_weapons = False
 
             if not isinstance(self._chosen_weapon, type) or not issubclass(self._chosen_weapon, Weapon):
