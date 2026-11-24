@@ -38,7 +38,7 @@ class Remington(Weapon): # Remington 870 MCS
         self._current_magazine_bullets = self._magazine_size
 
 
-        self._damage = 20
+        self._damage = 310
         self._penetration = 1
         self._bullet_lifetime = 0.5 # 0.5 segundos
         

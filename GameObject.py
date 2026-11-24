@@ -9,6 +9,7 @@ from Door import Door
 from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES
 from math import sqrt, pow
 from States import GameState, Paused, Playing, Finish
+from UI.UI import HUD
 
 class GameObject():
 
@@ -45,6 +46,7 @@ class GameObject():
 
         self.__dt = 0.0
         self._state = Playing()
+        self._hud = HUD()
         
     # -----------------------------------------
     # Getters ---------------------------------
@@ -165,7 +167,6 @@ class GameObject():
 
     # ------------------------------------------
     # Update Game Object -----------------------
-
 
     def update(self) -> None:
         self.get_state().update(self)
