@@ -10,7 +10,6 @@ class Door(Interactable):
 
         self.set_cost(cost)
 
-        pygame.mixer.init()
         path = join('SoundEffects','BuySound.mp3')
         self._sound_buy = pygame.mixer.Sound(path)
 

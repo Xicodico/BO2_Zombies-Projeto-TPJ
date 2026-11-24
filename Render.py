@@ -18,18 +18,13 @@ from MysteryBox import Mystery_Box
 if TYPE_CHECKING:
     from GameObject import GameObject
 
-from States import Paused
+from States import Paused, Playing
+from UI.UI import HUD
 
 
 from constants import *
 
-from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, PERK_RENDER_SIZE, SHOT_RADIUS, \
-                      POINTS_POS_X, POINTS_POS_Y, PERK_POS_X, PERK_POS_Y, \
-                      FONT_BULLET_COUNT_SIZE, FONT_INTERACTABLE_SIZE, FONT_POINTS_SIZE, \
-                      FONT_ROUND_SIZE, FONT_WEAPON_NAME_SIZE, \
-                      WEAPON_POS_X, WEAPON_POS_Y, \
-                      BULLET_COUNT_POS_X, BULLET_COUNT_POS_Y, \
-                      FONT_PAUSED_SIZE, FONT_PAUSED_OPTIONS_SIZE
+from constants import SHOT_WIDTH, PLAYER_RADIUS, LINE_WIDTH, SHOT_RADIUS, FONT_INTERACTABLE_SIZE
 
 class Render():
     def __init__(self, scale, width, height):
@@ -42,11 +37,6 @@ class Render():
 
         pygame.font.init()
         self.font_interactables = pygame.font.Font(pygame.font.get_default_font(), FONT_INTERACTABLE_SIZE)
-        self.font_points = pygame.font.Font(pygame.font.get_default_font(), FONT_POINTS_SIZE)
-        self.font_round = pygame.font.Font(pygame.font.get_default_font(), FONT_ROUND_SIZE)
-        self.font_bullet_count = pygame.font.Font(pygame.font.get_default_font(), FONT_BULLET_COUNT_SIZE)
-        self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE) 
-
     # ------------------------------------
     # Quit function ----------------------
 
@@ -65,17 +55,7 @@ class Render():
             pygame.draw.circle(self.display, "white", center=screen_pos,
                                radius=shot.get_radius(), width=SHOT_WIDTH)
 
-    def draw_weapon(self, weapon: Weapon, camera: Camera) -> None:
-        text_surface = self.font_weapon_name.render(weapon.__class__.__name__.replace('_',''),
-                                                      True, 'whitesmoke')
-        self.display.blit(text_surface, dest=(self.__scale * WEAPON_POS_X, self.__scale * WEAPON_POS_Y))
-
-
-        text_surface = self.font_bullet_count.render(f'{weapon.get_curr_magazine()} / {weapon.get_rest_ammo()}',
-                                                        True, 'whitesmoke')
-        self.display.blit(text_surface, dest=(self.__scale * BULLET_COUNT_POS_X,
-                                              self.__scale * BULLET_COUNT_POS_Y))
-
+    def draw_weapon_shots(self, weapon: Weapon, camera: Camera) -> None:
         shots = weapon.get_bullets()
         if shots:
             self.draw_shot(shots, camera)
@@ -89,7 +69,7 @@ class Render():
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
             self.display.blit(rotate, rect)
 
-    def draw_players(self, players: list[Player], gameObject) -> None:
+    def draw_players(self, players: list[Player]) -> None:
         for player in players:
             px, py = player.get_position()
             camera = player.get_camera()
@@ -107,36 +87,13 @@ class Render():
             """ pygame.draw.polygon(self.display, "white",
                                 self.triangle(screen_pos, PLAYER_RADIUS, player.get_rotation()), 0) """
 
-            text_surface = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
-            self.display.blit(text_surface, dest=( POINTS_POS_X * self.__scale,
-                                                   POINTS_POS_Y * self.__scale))
-
-
-            camera = player.get_camera()
-            self.draw_weapon(player._weapon, camera)
+            self.draw_weapon_shots(player.get_weapon(), camera)
 
             if player._weapon.get_reloading():
                 pygame.draw.circle(self.display, 'darkolivegreen2',
                                  center=(screen_pos.x - PLAYER_RADIUS - 10, \
                                  screen_pos.y - PLAYER_RADIUS - 10)
                                  , radius=SHOT_RADIUS*2, width=LINE_WIDTH)
-
-
-            for counter, perk in enumerate(player._current_perks_UI):
-
-                new_img = pygame.transform.scale(perk,
-                                                (self.__scale * PERK_RENDER_SIZE,
-                                                 self.__scale * PERK_RENDER_SIZE))
-                
-                self.display.blit(new_img, dest=(self.__scale * 
-                ( PERK_POS_X + (PERK_RENDER_SIZE * (counter-1) ) ),
-                                                 self.__scale * PERK_POS_Y))
-
-            #draw wave - shouldnt be here : ) but the hud is so.............
-            text_surface = self.font_interactables.render(f'Wave : {gameObject._round}' , True, 'lightgoldenrod1')
-            self.display.blit(text_surface, dest=(SCREEN_WIDTH-200,
-                                                  SCREEN_HEIGHT-300))
-            
 
     def draw_interactable(self, interactables: list[Interactable], camera: Camera):
         for interactable in interactables:
@@ -200,7 +157,7 @@ class Render():
 
         
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
-        self.draw_players(players, game_object)
+        self.draw_players(players)
 
         if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
@@ -208,5 +165,13 @@ class Render():
         # render pause screen
         if isinstance(game_object.get_state(), Paused):
             game_object.get_state().pauseMenu.draw(self.display)
+
+        if isinstance(game_object.get_state(), Playing):
+            game_object._hud.draw(
+                self.display,
+                players[0],
+                game_object._round,
+                self.__scale,
+            )
 
         pygame.display.flip()

@@ -1,4 +1,5 @@
 import pygame
+import random
 
 from ShotSystem import *
 
@@ -15,6 +16,7 @@ class M1911(Weapon):
         self._damage = 20
         self._penetration = 1
         
+        
         self._weapon_shoot_cooldown = 0.096 # 625 RPM
         self._reload_time = 1.63
         self._reload_cooldown = self._reload_time
@@ -27,17 +29,18 @@ class M1911(Weapon):
         self.load_reload_sound('M1911')
 
 
-class Remington(Weapon):
+class Remington(Weapon): # Remington 870 MCS
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 8
-        self._rest_of_ammo = 80
+        self._magazine_size = 6
+        self._rest_of_ammo = 48
         self._current_magazine_bullets = self._magazine_size
 
 
-        self._damage = 20
+        self._damage = 310
         self._penetration = 1
+        self._bullet_lifetime = 0.5 # 0.5 segundos
         
         self._weapon_shoot_cooldown = 0.75 # 80 RPM
         self._reload_time = 1.63
@@ -48,6 +51,28 @@ class Remington(Weapon):
         self._img = self.load_sprites('Remington')
         self.load_sound('Remington')
         self.load_reload_sound('Remington')
+
+
+    def shoot(self, player_pos, player_rot):
+
+        if self._current_magazine_bullets > 0:
+            for _ in range(0,5):
+                shot = Shot(player_pos[0], player_pos[1], color='white',
+                            dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime )
+                
+                shot_vector = pygame.Vector2(0,1)
+                random_rotation = random.randrange(-10,10)
+                vector_rotated = shot_vector.rotate(player_rot+random_rotation)
+                shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
+                self._bullets.append(shot)
+
+                
+                if self._sound: self._sound.play()
+
+            self._current_magazine_bullets -= 1
+            return True
+        
+        return False
 
 
 class AN_94(Weapon):

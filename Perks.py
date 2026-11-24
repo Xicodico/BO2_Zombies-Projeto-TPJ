@@ -3,7 +3,7 @@ import pygame
 from os.path import join
 from Interactable import Interactable
 from Player import Player
-from constants import FASTER_PLAYER_SPEED
+from constants import FASTER_PLAYER_SPEED, PERK_HEARABLE_DISTANCE, PERK_CONSTANT_HEARING_DISTANCE
 
 
 class Perks(Interactable):
@@ -13,10 +13,13 @@ class Perks(Interactable):
         self._symbol = None # Corresponde ao Símbolo que aparece depois no player UI da perk
                             # que acabou de apanhar
 
-        pygame.mixer.init()
+
         path = join('SoundEffects','Machine_Jingle',self.__class__.__name__.replace('_','') + '_Jingle.mp3')
         self._sound = pygame.mixer.Sound(path)
-        self._sound.set_volume(0.5)
+
+        self._channel = self._sound.play(loops=-1)
+        if self._channel is not None:
+            self._channel.set_volume(0.0)
 
     # --------------------------------
     # Getters ------------------------
@@ -31,6 +34,28 @@ class Perks(Interactable):
         self._symbol = img
 
 
+    # -------------------------------
+    # Sound related fuctions --------
+
+    def has_sound(self) -> bool:
+        return True
+          
+
+    def change_volume(self, distance) -> None:
+        if distance > PERK_HEARABLE_DISTANCE:
+            self._channel.set_volume(0.0)
+            return
+
+        volume = (PERK_HEARABLE_DISTANCE - distance) / (
+            PERK_HEARABLE_DISTANCE - PERK_CONSTANT_HEARING_DISTANCE
+        )
+        volume = max(0.0, min(1.0, volume))
+        self._channel.set_volume(volume)
+
+
+    def stop_sound(self) -> None:
+        self._channel.stop()
+
 
     # --------------------------------
     # Interact Function --------------
@@ -41,13 +66,12 @@ class Perks(Interactable):
             super().interact(player)
             player.add_perk(self.__class__.__name__)
             player.add_perk_UI(self.get_player_perk_image())
-            self._sound.play(fade_ms=2000,maxtime=8000)
-            self._sound.fadeout(8000)
-
 
         
         self._is_interactable = False
         self._show_text = False
+        self._channel.fadeout(7000)
+
 
 
 
