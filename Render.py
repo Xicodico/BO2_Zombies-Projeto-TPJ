@@ -18,7 +18,7 @@ from MysteryBox import Mystery_Box
 if TYPE_CHECKING:
     from GameObject import GameObject
 
-from States import Paused, Playing
+from States import Paused, Playing, Finish
 from UI.UI import HUD
 
 
@@ -165,6 +165,9 @@ class Render():
         # render pause screen
         if isinstance(game_object.get_state(), Paused):
             game_object.get_state().pauseMenu.draw(self.display)
+
+        if isinstance(game_object.get_state(), Finish):
+            game_object.get_state().endGame.draw(self.display)
 
         if isinstance(game_object.get_state(), Playing):
             game_object._hud.draw(

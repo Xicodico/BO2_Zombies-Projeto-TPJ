@@ -143,6 +143,7 @@ class Player():
 
     def set_health(self, health: int) -> None:
         self._health = health
+        print(self._health)
 
 
     # -------------------------------------------

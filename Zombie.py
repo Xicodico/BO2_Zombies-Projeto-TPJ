@@ -30,10 +30,14 @@ class Zombie():
         self._dt = None
         self._walls = []
         self._angled = []
-        
+        self._attack_cooldown = 0
         self._health = health
         self._radius = ZOMBIE_RADIUS
         self._isRunning = False
+        self._closeToPlayer = {
+            "close": False,
+            "player": None,
+        }
         self._direction: tuple[int,int] = (0,0)
         self._velocity = 0.0
         self._sprite = sprite
@@ -75,6 +79,9 @@ class Zombie():
     def get_radius(self) -> float:
         return self._radius
 
+    def get_clock(self) -> float:
+        return self._dt
+
     #setters
     def set_health(self, health) -> None:
         self._health = health
@@ -109,7 +116,12 @@ class Zombie():
 
         for p in players:
             if pygame.Vector2(pos).distance_to(p.get_position()) < rad + p.get_radius():
+                self._closeToPlayer["close"] = True
+                self._closeToPlayer["player"] = p
                 return True
+            else:
+                self._closeToPlayer["close"] = False
+                self._closeToPlayer["player"] = None
 
         return False
     
@@ -130,8 +142,15 @@ class Zombie():
         self._walls = walls
         self._angled = angled
 
+        if self._attack_cooldown != 0:
+            if(self._attack_cooldown - dt < 0):
+                self._attack_cooldown = 0
+            else:
+                self._attack_cooldown -= dt
+
         if self._health <= 0:
             self._fsm.tick("die")
+        elif self._closeToPlayer["close"] == True:
+            self._fsm.tick("attack")
         else:
-            self._fsm.tick("chase")
-        #  check if close to player to tick attack! 
+            self._fsm.tick("chase") 
