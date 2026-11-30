@@ -115,7 +115,7 @@ class Player():
 
     def set_direction(self, direction) -> None:
         self.__direction = direction
-        self.__velocity = 2*self._player_speed if self.__is_sprinting else self._player_speed
+        self.__velocity = 1.35*self._player_speed if self.__is_sprinting else self._player_speed
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
