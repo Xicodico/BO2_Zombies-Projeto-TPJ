@@ -40,7 +40,7 @@ class Remington(Weapon): # Remington 870 MCS
 
         self._damage = 310
         self._penetration = 1
-        self._bullet_lifetime = 0.5 # 0.5 segundos
+        self._bullet_lifetime = 0.4 # 0.5 segundos
         
         self._weapon_shoot_cooldown = 0.75 # 80 RPM
         self._reload_time = 1.63
@@ -61,7 +61,7 @@ class Remington(Weapon): # Remington 870 MCS
                             dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime )
                 
                 shot_vector = pygame.Vector2(0,1)
-                random_rotation = random.randrange(-10,10)
+                random_rotation = random.randrange(-7,7)
                 vector_rotated = shot_vector.rotate(player_rot+random_rotation)
                 shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
                 self._bullets.append(shot)

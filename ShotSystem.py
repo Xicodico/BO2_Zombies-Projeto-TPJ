@@ -178,6 +178,9 @@ class Weapon():
             self._current_magazine_bullets += self._rest_of_ammo              
             self._rest_of_ammo = 0
 
+        if self._rest_of_ammo < 0:
+            self._rest_of_ammo = 0
+
         self._reloading = False
         self._reload_cooldown = self._reload_time
         self.__reload_sound_played = False
@@ -297,15 +300,12 @@ class Shot():
 
         return False
 
-    def _checkZombieHit(self, zombies) -> bool:
+    def _checkZombieHit(self, zombies):
 
         for zombie in zombies:
             distance = pygame.Vector2(self.__position).distance_to(zombie.get_position())
             if zombie.get_health() > 0 and distance <= self.__radius + zombie.get_radius():
                 zombie.set_health(zombie.get_health() - self.__damage)
-                return True
-
-        return False
 
     # -------------------------------
     # Update ------------------------
@@ -315,7 +315,12 @@ class Shot():
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        collided = self._checkCollision(walls, angled) or self._checkZombieHit(zombies)
+        self._checkZombieHit(zombies)
+
+        if self._lifetime:
+            self._lifetime -= dt
+
+            return not self._checkCollision(walls, angled) and (self._lifetime > 0)
+
        
-        
-        return not collided
+        return not self._checkCollision(walls, angled)
