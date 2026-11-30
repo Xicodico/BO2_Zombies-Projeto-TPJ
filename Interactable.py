@@ -77,6 +77,19 @@ class Interactable():
     def set_player_perk_image(self, img: pygame.Surface) -> None:
         raise NotImplementedError()
 
+
+    # -----------------------------------------------
+    # Sound related functions -----------------------
+
+    def has_sound(self) -> bool:
+        return False
+
+    def change_volume(self, distance) -> None:
+        raise NotImplementedError()
+
+    def stop_sound(self) -> None:
+        raise NotImplementedError()
+
     # --------------------------------------------
     # Interact Function --------------------------
 

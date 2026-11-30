@@ -21,8 +21,9 @@ class Weapon():
 
         self._bullets: list[Shot] = []
         self._firemode: str = ''
-        self._damage = 0
-        self._penetration = 1  # Quantos zombies a arma deve penetrar
+        self._damage: int = 0
+        self._bullet_lifetime: float | None = None
+        self._penetration: int = 1  # Quantos zombies a arma deve penetrar
 
         self._img_path = None
         self._img: pygame.Surface = None
@@ -146,7 +147,7 @@ class Weapon():
 
         if self._current_magazine_bullets > 0:
             shot = Shot(player_pos[0], player_pos[1], color='white',
-                        dmg=self._damage, penetration=self._penetration )
+                        dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime )
             
             shot_vector = pygame.Vector2(0,1)
             vector_rotated = shot_vector.rotate(player_rot)
@@ -228,13 +229,15 @@ class Weapon():
 
 
 class Shot():
-    def __init__(self, x: float, y: float, color: str, dmg: int, penetration: int):
+    def __init__(self, x: float, y: float, color: str, dmg: int, penetration: int, lifetime: float):
         self.__position = (x,y)
         self.__velocity = (0,0)
 
         self.__damage = dmg
         self._penetration = penetration # Quantos zombies a arma deve penetrar
         self.__radius = SHOT_RADIUS
+
+        self._lifetime = lifetime
 
         self.__render_radius = SHOT_RADIUS
         self.__color = color

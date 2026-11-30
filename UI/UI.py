@@ -1,5 +1,24 @@
 import pygame
-from constants import FONT_PAUSED_OPTIONS_SIZE, FONT_PAUSED_SIZE
+from Player import Player
+from constants import (
+    BULLET_COUNT_POS_X,
+    BULLET_COUNT_POS_Y,
+    FONT_BULLET_COUNT_SIZE,
+    FONT_INTERACTABLE_SIZE,
+    FONT_PAUSED_OPTIONS_SIZE,
+    FONT_PAUSED_SIZE,
+    FONT_POINTS_SIZE,
+    FONT_WEAPON_NAME_SIZE,
+    PERK_POS_X,
+    PERK_POS_Y,
+    PERK_RENDER_SIZE,
+    POINTS_POS_X,
+    POINTS_POS_Y,
+    SCREEN_HEIGHT,
+    SCREEN_WIDTH,
+    WEAPON_POS_X,
+    WEAPON_POS_Y,
+)
 
 
 class UI():
@@ -8,6 +27,57 @@ class UI():
 
     def click(self, pos):
         pass
+
+
+class HUD(UI):
+    def __init__(self):
+        super().__init__()
+        self.font_interactables = pygame.font.Font(pygame.font.get_default_font(), FONT_INTERACTABLE_SIZE)
+        self.font_points = pygame.font.Font(pygame.font.get_default_font(), FONT_POINTS_SIZE)
+        self.font_bullet_count = pygame.font.Font(pygame.font.get_default_font(), FONT_BULLET_COUNT_SIZE)
+        self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE)
+
+    def draw(
+        self,
+        surface: pygame.Surface,
+        player: Player,
+        round_number: int,
+        scale: int = 1,
+    ) -> None:
+        points = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
+        surface.blit(points, dest=(POINTS_POS_X * scale, POINTS_POS_Y * scale))
+
+        weapon = player.get_weapon()
+        weapon_name = self.font_weapon_name.render(
+            weapon.__class__.__name__.replace('_', ''),
+            True,
+            'whitesmoke',
+        )
+        surface.blit(weapon_name, dest=(scale * WEAPON_POS_X, scale * WEAPON_POS_Y))
+
+        ammo = self.font_bullet_count.render(
+            f'{weapon.get_curr_magazine()} / {weapon.get_rest_ammo()}',
+            True,
+            'whitesmoke',
+        )
+        surface.blit(ammo, dest=(scale * BULLET_COUNT_POS_X, scale * BULLET_COUNT_POS_Y))
+
+        for counter, perk in enumerate(player._current_perks_UI):
+            image = pygame.transform.scale(
+                perk,
+                (scale * PERK_RENDER_SIZE, scale * PERK_RENDER_SIZE),
+            )
+            surface.blit(
+                image,
+                dest=(
+                    scale * (PERK_POS_X + PERK_RENDER_SIZE * (counter - 1)),
+                    scale * PERK_POS_Y,
+                ),
+            )
+
+        wave = self.font_interactables.render(f'Wave : {round_number}', True, 'lightgoldenrod1')
+        surface.blit(wave, dest=(SCREEN_WIDTH - 200, SCREEN_HEIGHT - 300))
+
 
 class PauseMenu(UI):
     def __init__(self):
