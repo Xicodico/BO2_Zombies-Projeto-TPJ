@@ -294,15 +294,25 @@ class Shot():
 
         return False
 
+    def _checkZombieHit(self, zombies) -> bool:
+
+        for zombie in zombies:
+            distance = pygame.Vector2(self.__position).distance_to(zombie.get_position())
+            if zombie.get_health() > 0 and distance <= self.__radius + zombie.get_radius():
+                zombie.set_health(zombie.get_health() - self.__damage)
+                return True
+
+        return False
+
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt: float, walls: list[pygame.Rect], angled) -> None:
+    def update(self, dt: float, walls: list[pygame.Rect], angled, zombies) -> None:
        
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        collided = self._checkCollision(walls, angled)
+        collided = self._checkCollision(walls, angled) or self._checkZombieHit(zombies)
        
         
         return not collided

@@ -28,9 +28,11 @@ class Zombie():
         self._is_sprinting = False
         self._players: list[Player] = None
         self._dt = None
+        self._walls = []
+        self._angled = []
         
         self._health = health
-        self._radius = 0
+        self._radius = ZOMBIE_RADIUS
         self._isRunning = False
         self._direction: tuple[int,int] = (0,0)
         self._velocity = 0.0
@@ -70,6 +72,9 @@ class Zombie():
     def get_players(self) -> list[Player]:
          return self._players
 
+    def get_radius(self) -> float:
+        return self._radius
+
     #setters
     def set_health(self, health) -> None:
         self._health = health
@@ -88,19 +93,42 @@ class Zombie():
     def mul_velocity(self, dt) -> tuple[float,float]:
         return ( self._direction[0] * self._velocity * dt , \
                     self._direction[1] * self._velocity * dt)
+
+    def _checkCollision(self, pos, walls, angled, players):
+        #check collision against - objects , zombies , players...
+
+        rad = self._radius
+        rect = pygame.Rect(pos[0] - rad, pos[1] - rad, 2 * rad, 2 * rad)
+        if rect.collidelist(walls) != -1:
+            return True
+
+        for(x, y, w, h, rot) in angled:
+            local = (pygame.Vector2(pos) - (x, y)).rotate(-rot)
+            if -rad < local.x < w + rad and -rad < local.y < h + rad:
+                return True
+
+        for p in players:
+            if pygame.Vector2(pos).distance_to(p.get_position()) < rad + p.get_radius():
+                return True
+
+        return False
     
     def move(self, dt):
          direction = self.mul_velocity(dt)
-         x = self._position[0] + direction[0]
-         y = self._position[1] + direction[1]
+         x, y = self._position
+         if(not self._checkCollision((x + direction[0], y), self._walls, self._angled, self._players)):
+             x += direction[0]
+         if(not self._checkCollision((x, y + direction[1]), self._walls, self._angled, self._players)):
+             y += direction[1]
          self._position = (x,y)
          self._anim.update(dt)
 
 
-    def update(self, dt, players):
-        if(self._players == None):
-            self._players = players
-            self._dt = dt
+    def update(self, dt, players, walls, angled):
+        self._players = players
+        self._dt = dt
+        self._walls = walls
+        self._angled = angled
 
         if self._health <= 0:
             self._fsm.tick("die")

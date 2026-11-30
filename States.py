@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import random
+from math import atan, atan2
 from constants import *
 from UI.UI import PauseMenu
 
@@ -87,11 +88,13 @@ class Playing(GameState):
                 player.shoot_anim(gameObj.get_dt())
 
             bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)]
+            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, gameObj._zombies)]
 
         #zombie
         for zombie in gameObj._zombies:
-            zombie.update(gameObj.get_dt(), gameObj.get_players())
+            zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled)
+
+        gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
         
         #wave
         #in-wave logic
@@ -169,6 +172,12 @@ class Chase(ZombieState):
             else:
                 zdy = 1
 
+            #calculate rotation
+            angle = atan2((py - zy) , (px - zx))
+            angle_degrees = (angle * 180) / PI
+
+
+            zmb.set_rotation(angle_degrees - 90)
             zmb.set_direction((zdx, zdy))
             zmb.move(zmb._dt)
         

@@ -86,7 +86,9 @@ class GameObject():
 
     def running(self) -> bool:
         return all(player.get_player_running() for player in self.__players)
-    
+
+    def move_zombie(self, dt) -> None:
+        pass
 
     def spawn_zombie(self) -> None:
         x, y = random.choice(self._zombie_spawns)
