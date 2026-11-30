@@ -11,7 +11,7 @@ import pygame
 from math import atan, atan2
 from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
-from States import Playing, Paused
+from States import Playing, Paused, Finish
 
 MYSTERYBOX = pygame.USEREVENT + 1
 
@@ -65,6 +65,11 @@ class Quit(Command):
         for p in gameObj.get_players():
             p.set_player_running(False)
         #pygame.quit()
+
+#end game options
+class Restart(Command):
+    def execute(self, gameObj):
+        pass
 
 class InputHandler():
     def __init__(self):
@@ -159,6 +164,13 @@ class InputHandler():
                         name = gameObj.get_state().pauseMenu.click(event.pos)
                         command: Command = self.menu_commands.get(name, No_op())
                         command.execute(gameObj)
+            elif isinstance(gameObj.get_state(), Finish):
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if event.button == 1:
+                        name = gameObj.get_state().endGame.click(event.pos)
+                        command: Command = self.menu_commands.get(name, No_op())
+                        command.execute(gameObj)
+
 
         if(isinstance(gameObj.get_state(), Playing)):
             direction = (
