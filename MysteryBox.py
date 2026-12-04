@@ -8,7 +8,6 @@ from WeaponsList import *
 
 
 MYSTERYBOX_END = pygame.USEREVENT + 1
-MYSTERYBOX_RANDOMIZE = pygame.USEREVENT + 2
 
 class Mystery_Box(Interactable):
     def __init__(self, spawn_points: list):

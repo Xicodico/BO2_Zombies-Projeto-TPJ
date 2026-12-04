@@ -10,7 +10,7 @@ from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
 from Camera import Camera
-from Door import Door
+from Magic import Magic
 
 
 from MysteryBox import Mystery_Box
@@ -118,6 +118,17 @@ class Render():
                      self.display.blit(interactable.load_UI([interactable._chosen_weapon]),
                                        dest=(self.__scale * (int_x-camera.x),
                                              self.__scale * (int_y-int_h-camera.y)))
+
+
+    def draw_magics(self, magics: list[Magic], camera: Camera):
+        for magic in magics:
+            m_x, m_y = magic.get_position()
+
+            self.display.blit(magic.get_magic_image(), dest=(self.__scale * (m_x-camera.x),
+                                    self.__scale * (m_y-camera.y)))
+
+
+
     # ------------------------------------
     # Update window ----------------------
 

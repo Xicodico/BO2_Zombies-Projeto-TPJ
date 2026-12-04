@@ -43,10 +43,10 @@ class Player():
         self._health = 100
         self._can_interact = False
         self._interacted = False
-        self._current_perks: dict[str,float] = {}
+        self._current_perks: set[str] = set([])
         self._current_perks_UI: set[pygame.Surface] = set([])   
 
-        self._current_magics: set[str] = set([])
+        self._current_magics:  dict[str,float] = {}
         self._current_magics_UI: set[pygame.Surface] = set([])     
 
 

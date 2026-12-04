@@ -21,6 +21,9 @@ from constants import (
     FONT_WAVE_SIZE,
     WAVE_POS_X,
     WAVE_POS_Y,
+    MAGIC_POS_X,
+    MAGIC_POS_Y,
+    MAGIC_RENDER_SIZE
 )
 
 
@@ -79,6 +82,19 @@ class HUD(UI):
                     scale * PERK_POS_Y,
                 ),
             )
+
+        for counter, magic in enumerate(player._current_magics):
+            image = pygame.transform.scale(
+                magic,
+                (scale * MAGIC_RENDER_SIZE, scale * MAGIC_RENDER_SIZE),
+            )
+            surface.blit(
+                image,
+                dest=(
+                    scale * (MAGIC_POS_X + MAGIC_RENDER_SIZE * (counter - 1)),
+                    scale * MAGIC_POS_Y,
+                ),
+            )     
 
         wave = self.font_wave.render(f'{round_number}', True, 'red3')
         surface.blit(wave, dest=(WAVE_POS_X, WAVE_POS_Y))

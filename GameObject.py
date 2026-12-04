@@ -47,6 +47,8 @@ class GameObject():
         self.__dt = 0.0
         self._state = Playing()
         self._hud = HUD()
+
+        self.round_change_flag = False
         
     # -----------------------------------------
     # Getters ---------------------------------
@@ -102,6 +104,7 @@ class GameObject():
                                     random.choice(ZOMBIE_SPRITES),
                                     health))
         self._zombies_to_spawn -= 1
+
 
 
     # -----------------------------------------
