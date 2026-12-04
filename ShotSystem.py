@@ -11,6 +11,9 @@ class Weapon():
         self._current_magazine_bullets = 0
         self._rest_of_ammo = 0
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
         self._reload_time = 0.0
         self._reloading = False
         self._weapon_shoot_cooldown = 0.3
@@ -82,6 +85,12 @@ class Weapon():
 
     def get_reload_time(self) -> float:
         return self._reload_time
+
+    def get_max_magazine_size(self) -> int:
+        return self._max_magazine_size
+
+    def get_max_rest_of_ammo(self) -> int:
+        return self._max_rest_of_ammo
 
     # ----------------------------------------
     # Setters --------------------------------

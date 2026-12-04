@@ -15,7 +15,7 @@ FASTER_PLAYER_SPEED = NORMAL_PLAYER_SPEED + NORMAL_PLAYER_SPEED * 0.15
 PLAYER_SHOOT_SPEED = 1000
 PLAYER_SHOOT_COOLDOWN_SECONDS = 0.3
 PLAYER_INTERACT_DISTANCE = PLAYER_RADIUS * 5
-PLAYER_HOLD_NUMBER = 20
+PLAYER_HOLD_NUMBER = 15
 
 PLAYER_SPRITES = ["PlayerImages/CDC_Agent_Blue.png",
                   "PlayerImages/CDC_Agent_Orange.png",
@@ -28,7 +28,7 @@ PLAYER_SPRITE_STATES = {"IDLE" : [0],
                          }
 PLAYER_SPRITE_FRAME = 64 
 
-# Zombie related constants
+# Zombie related constants -----------------------------
 NORMAL_ZOMBIE_SPEED = 60
 ZOMBIE_RADIUS = 15
 
@@ -73,17 +73,28 @@ WEAPON_POS_X = BULLET_COUNT_POS_X
 WEAPON_POS_Y = BULLET_COUNT_POS_Y - 15
 
 
-# Font related constants ------------------
+# Wave related constants -----------
 
-#HUD
+WAVE_POS_X = PERK_RENDER_SIZE - 15
+WAVE_POS_Y = SCREEN_HEIGHT -  PERK_RENDER_SIZE - 15
+
+
+# Magic related constants -----------------
+
+MAGIC_POS_X = SCREEN_WIDTH / 2
+MAGIC_POS_Y = WAVE_POS_Y
+MAGIC_RENDER_SIZE = PERK_RENDER_SIZE
+
+
+# Font related constants ------------------
+#HUD ---------------------------------------
+FONT_WAVE_SIZE = 50
 FONT_INTERACTABLE_SIZE = 18
 FONT_POINTS_SIZE = 24
 FONT_BULLET_COUNT_SIZE = 32
 FONT_WEAPON_NAME_SIZE = 18
-FONT_ROUND_SIZE = 32
-FONT_WAVE_SIZE = 32
 
-#PAUSE MENU
+#PAUSE MENU -----------------------------
 FONT_PAUSED_SIZE = 64
 FONT_PAUSED_OPTIONS_SIZE = 32
 

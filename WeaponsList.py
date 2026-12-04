@@ -12,6 +12,8 @@ class M1911(Weapon):
         self._rest_of_ammo = 80
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 20
         self._penetration = 1
@@ -36,6 +38,9 @@ class Remington(Weapon): # Remington 870 MCS
         self._magazine_size = 6
         self._rest_of_ammo = 48
         self._current_magazine_bullets = self._magazine_size
+
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
 
         self._damage = 310
@@ -83,6 +88,9 @@ class AN_94(Weapon):
         self._rest_of_ammo = 300
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
 
         self._damage = 97
         self._penetration = 3
@@ -106,6 +114,8 @@ class MP40(Weapon):
         self._rest_of_ammo = 192
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 85
         self._penetration = 3
@@ -127,6 +137,9 @@ class Ray_Gun(Weapon):
         self._magazine_size = 20
         self._rest_of_ammo = 160
         self._current_magazine_bullets = self._magazine_size
+        
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
 
         self._damage = 1000

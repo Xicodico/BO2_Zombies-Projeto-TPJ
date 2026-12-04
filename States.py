@@ -2,8 +2,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import random
-from math import atan, atan2
+import pygame
+from math import atan2
+from os.path import join
 from constants import *
 from UI.UI import PauseMenu, EndGame
 
@@ -12,6 +13,8 @@ if TYPE_CHECKING:
     from GameObject import GameObject
     from Zombie import Zombie
     
+ROUND_START = pygame.USEREVENT + 2
+ROUND_END = pygame.USEREVENT + 3
 
 
 class State:
@@ -61,7 +64,10 @@ class Paused(GameState):
 
 class Playing(GameState):
     def __init__(self):
-        pass
+        # Sound effect when a round ends -------------
+        path = join('SoundEffects','Round_End.mp3')
+        self._sound = pygame.mixer.Sound(path)
+        # --------------------------------------------
 
     def enter(self, gameObj:GameObject):
         pass
@@ -106,9 +112,11 @@ class Playing(GameState):
             gameObj.spawn_zombie()
 
         #next wave
-        if gameObj._zombies_to_spawn == 0 and not gameObj._zombies:
-            gameObj._round += 1
-            gameObj.set_zombies_to_spawn(10 * gameObj._round) #for now, 10 * round
+        if gameObj._zombies_to_spawn == 0 and not gameObj._zombies and not gameObj.round_change_flag:
+            self._sound.play()
+            pygame.time.set_timer(ROUND_END, int(round(self._sound.get_length()*1000*0.8)), loops=1)
+            gameObj.round_change_flag = True
+
 
 class Finish(GameState):
     def __init__(self):

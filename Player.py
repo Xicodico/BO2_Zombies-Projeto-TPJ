@@ -33,7 +33,7 @@ class Player():
         self.__rotation = 0.0
         self.__camera = own_camera
 
-        self._weapon = Remington(x, y)
+        self._weapon = M1911(x, y)
         self._weapon.load_sprites(self._weapon.__class__.__name__.replace('_',''))
         self.__shooting = False
         self._moving = False
@@ -44,7 +44,10 @@ class Player():
         self._can_interact = False
         self._interacted = False
         self._current_perks: set[str] = set([])
-        self._current_perks_UI: set[pygame.Surface] = set([])        
+        self._current_perks_UI: set[pygame.Surface] = set([])   
+
+        self._current_magics:  dict[str,float] = {}
+        self._current_magics_UI: set[pygame.Surface] = set([])     
 
 
     # -------------------------------------------
@@ -166,6 +169,7 @@ class Player():
         if self._shoot_timer > 0:
             return self._shoot_animation.image()
         return self._animation.image()
+    
     # -------------------------------------------
     # Movement actions --------------------------
     def _checkCollision(self, pos, walls, angled):
@@ -212,18 +216,34 @@ class Player():
     def add_perk_UI(self, perk_img) -> None:
         self._current_perks_UI.add(perk_img)
 
+    # -----------------------------------------
+    # Add magics ------------------------------
+
+    def add_magic(self, magic_name) -> None:
+        self._current_magics.add(magic_name)
+
+
+    def add_magic_UI(self, magic_img) -> None:
+        self._current_magics_UI.add(magic_img)
+
+
     # ------------------------------------------
     # Update Player ----------------------------
 
 
     def update(self, dt: float, walls, angled) -> None:
-        
+
+
+        # Move related functions -------------------
         self.move(dt, walls, angled)
 
         if self._moving:
             self._animation.update(dt)
         else:
             self._animation.reset()
+
+
+        # Shoot related functions ---------------------
 
         if self._shoot_timer > 0:
             self._shoot_timer -= dt
@@ -234,4 +254,7 @@ class Player():
 
         else:
             self.__velocity = 0
+
+
+        
         
