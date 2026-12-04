@@ -192,6 +192,10 @@ class GameObject():
 
             if sqrt( pow( px-mx , 2) + pow( py-my , 2) ) <= MAGIC_RENDER_SIZE:
                 magic.activate_magic(player)
+
+                if isinstance(magic, Nuke):
+                    self._zombies.clear()
+
                 self._power_ups.remove(magic)
 
     # ------------------------------------------

@@ -99,11 +99,8 @@ class Nuke(Magic):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-
     def activate_magic(self, player: Player):
         super().activate_magic(player)
-
-
         
 
 
