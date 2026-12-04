@@ -11,7 +11,6 @@ class Weapon():
         self._current_magazine_bullets = 0
         self._rest_of_ammo = 0
 
-        self._max_magazine_size = self._magazine_size
         self._max_rest_of_ammo = self._rest_of_ammo
 
         self._reload_time = 0.0
@@ -25,6 +24,7 @@ class Weapon():
         self._bullets: list[Shot] = []
         self._firemode: str = ''
         self._damage: int = 0
+        self.__default_dmg = self._damage
         self._bullet_lifetime: float | None = None
         self._penetration: int = 1  # Quantos zombies a arma deve penetrar
 
@@ -68,6 +68,9 @@ class Weapon():
     def get_dmg(self) -> int:
         return self._damage
 
+    def get_default_dmg(self) -> int:
+        return self.__default_dmg
+
     def get_penetration(self) -> int:
         return self._penetration
 
@@ -86,9 +89,6 @@ class Weapon():
     def get_reload_time(self) -> float:
         return self._reload_time
 
-    def get_max_magazine_size(self) -> int:
-        return self._max_magazine_size
-
     def get_max_rest_of_ammo(self) -> int:
         return self._max_rest_of_ammo
 
@@ -98,11 +98,11 @@ class Weapon():
     def set_position(self, pos: tuple[float, float]) -> None:
         self._position = pos
 
-    def set_magazine(self, magazine: int) -> None:
-        self._magazine_size = magazine
-
     def set_rest_ammo(self, rest_ammo: int) -> None:
         self._rest_of_ammo = rest_ammo
+
+    def set_current_magazine(self, current_magazine: int) -> None:
+        self._current_magazine_bullets = current_magazine
 
     def set_img(self, img: pygame.Surface):
         self._img = img
@@ -247,7 +247,7 @@ class Shot():
 
         self.__damage = dmg
         self._penetration = penetration # Quantos zombies a arma deve penetrar
-        self.__radius = SHOT_RADIUS
+        self.__radius = SHOT_RADIUS * 1.5
 
         self._lifetime = lifetime
 

@@ -5,27 +5,36 @@ from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
 from Door import Door
+from Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
-from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES
+from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, PLAYER_RADIUS, MAGIC_RENDER_SIZE
 from math import sqrt, pow
+from os.path import join
 from States import GameState, Paused, Playing, Finish
 from UI.UI import HUD
 
 class GameObject():
 
-    def __init__(self, players: list[Player], interactables: list[Interactable],
-                  zombies=[], Non_Interactable=[], town_map = None) -> None:
+    def __init__(self, players: list[Player], interactables: list[Interactable], town_map = None):
 
-        #waves
+        # ----------------------------------------
+        # Zombies and Waves ----------------------
         self._round = 1
+        self.round_change_flag = False
+
         self._zombies: list[Zombie] = []
         self._zombies_to_spawn = 6
-
-        #get zombie spawns from tilemap
         self._zombie_spawns = []
+
         for obj_spawns in town_map.get_layer_by_name('Spawns'):
             if obj_spawns.type == "zombie_spawn":
                 self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
+
+        path = join('SoundEffects','Round_End.mp3')
+        self._round_end_sound = pygame.mixer.Sound(path)
+
+        # -----------------------------------------
+        # Colosions and doors ---------------------
 
         collision = town_map.get_layer_by_name('Collision')
         doors = town_map.get_layer_by_name('Doors')
@@ -38,17 +47,24 @@ class GameObject():
         
         self._angled = [(o.x, o.y, o.width, o.height, o.rotation) for o in collision if o.rotation or hasattr(o, 'points')]
         
+
+        # ------------------------------------------
+
         self.perks = list(town_map.get_layer_by_name('Machines'))
+        self._interactables: list[Interactable] = interactables
+
+        self._power_ups: list[Magic] = []
+        self._power_ups_list = [Nuke, Insta_Kill, Double_Points, Max_Ammo]
+        self._powerup_probability = 50
 
         self.__players: list[Player] = players
-        self._interactables: list[Interactable] = interactables
-        self.__clock = pygame.time.Clock()
 
+        self.__clock = pygame.time.Clock()
         self.__dt = 0.0
+
         self._state = Playing()
         self._hud = HUD()
 
-        self.round_change_flag = False
         
     # -----------------------------------------
     # Getters ---------------------------------
@@ -70,6 +86,7 @@ class GameObject():
 
     def get_zombies_to_spawn(self) -> int:
         return self._zombies_to_spawn
+    
     # -----------------------------------------
     # Seters ----------------------------------
 
@@ -167,8 +184,15 @@ class GameObject():
                     self._walls.remove(pygame.Rect(d._x, d._y, d._width, d._height))
         
 
-
+    def magic_interaction(self, player: Player):
+        px , py = player.get_position()
                 
+        for magic in self._power_ups:
+            mx, my = magic.get_position()
+
+            if sqrt( pow( px-mx , 2) + pow( py-my , 2) ) <= MAGIC_RENDER_SIZE:
+                magic.activate_magic(player)
+                self._power_ups.remove(magic)
 
     # ------------------------------------------
     # Update Game Object -----------------------

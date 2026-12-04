@@ -3,8 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pygame
+import random
+
 from math import atan2
-from os.path import join
 from constants import *
 from UI.UI import PauseMenu, EndGame
 
@@ -64,10 +65,7 @@ class Paused(GameState):
 
 class Playing(GameState):
     def __init__(self):
-        # Sound effect when a round ends -------------
-        path = join('SoundEffects','Round_End.mp3')
-        self._sound = pygame.mixer.Sound(path)
-        # --------------------------------------------
+        pass
 
     def enter(self, gameObj:GameObject):
         pass
@@ -76,10 +74,14 @@ class Playing(GameState):
         pass
     
     def update(self, gameObj: GameObject):
-        #player
+
+        # --------------------------------------
+        # Players -------------------------------
+
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
             gameObj.distance_to_interactable(player)
+            gameObj.magic_interaction(player)
             
             if player._interacted:
                 gameObj.interaction(player)
@@ -96,13 +98,23 @@ class Playing(GameState):
             bullets = player._weapon._bullets
             bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, gameObj._zombies)]
 
-        #zombie
+        # -----------------------------------------
+        # Zombies ---------------------------------
         for zombie in gameObj._zombies:
             zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled)
 
-        gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
+            if zombie.get_health() <= 0:
+                gameObj._zombies.remove(zombie)
+
+                random_number = random.randrange(0,100)
+                if random_number <= gameObj._powerup_probability:
+                    z_x, z_y = zombie.get_position()
+                    gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
+
         
-        #wave
+        # ------------------------------------------
+        # Wave management -------------------------
+
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
@@ -113,8 +125,8 @@ class Playing(GameState):
 
         #next wave
         if gameObj._zombies_to_spawn == 0 and not gameObj._zombies and not gameObj.round_change_flag:
-            self._sound.play()
-            pygame.time.set_timer(ROUND_END, int(round(self._sound.get_length()*1000*0.8)), loops=1)
+            gameObj._round_end_sound.play()
+            pygame.time.set_timer(ROUND_END, int(round(gameObj._round_end_sound.get_length()*1000*0.8)), loops=1)
             gameObj.round_change_flag = True
 
 

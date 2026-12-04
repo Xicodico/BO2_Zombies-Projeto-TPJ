@@ -27,7 +27,6 @@ class M1911(Weapon):
 
         self._img = self.load_sprites('M1911')
         self._sound = pygame.mixer.Sound('SoundEffects/Weapon_Shot/M1911.ogg')
-        self._sound.set_volume(1)
         self.load_reload_sound('M1911')
 
 
@@ -55,6 +54,7 @@ class Remington(Weapon): # Remington 870 MCS
 
         self._img = self.load_sprites('Remington')
         self.load_sound('Remington')
+        self._sound.set_volume(0.7)
         self.load_reload_sound('Remington')
 
 

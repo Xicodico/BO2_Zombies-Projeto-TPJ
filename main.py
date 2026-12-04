@@ -84,13 +84,14 @@ def main():
                           obj_door.properties.get('cost'), obj_door.properties.get('opens_zone')))
 
 
+    # ---------------------------------------------------
     # Game ----------------------------------------------
 
     inputHandler = InputHandler()
     camera = Camera()
     interactables = perks + [mystery_box] + doors
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
-    game_object = GameObject([player], interactables, [], [], town_map)
+    game_object = GameObject([player], interactables, town_map)
     
     while game_object.running():
 

@@ -83,7 +83,7 @@ class HUD(UI):
                 ),
             )
 
-        for counter, magic in enumerate(player._current_magics):
+        for counter, magic in enumerate(player._current_magics_UI.values()):
             image = pygame.transform.scale(
                 magic,
                 (scale * MAGIC_RENDER_SIZE, scale * MAGIC_RENDER_SIZE),

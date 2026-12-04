@@ -173,6 +173,9 @@ class Render():
         if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
 
+        if game_object._power_ups:
+            self.draw_magics(game_object._power_ups, players[0].get_camera())
+
         # render pause screen
         if isinstance(game_object.get_state(), Paused):
             game_object.get_state().pauseMenu.draw(self.display)
