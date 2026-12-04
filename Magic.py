@@ -12,6 +12,7 @@ class Magic():
 
         path = join('CVersion','assets','powerups',self.__class__.__name__.lower() + '.png')
         self._image = pygame.image.load(path)
+        self._image = pygame.transform.scale_by(self._image, 1.25)
 
         # Corresponde ao Símbolo que aparece depois no player UI da perk
                             # que acabou de apanhar
