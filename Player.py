@@ -47,7 +47,7 @@ class Player():
         self._current_perks_UI: set[pygame.Surface] = set([])   
 
         self._current_magics:  dict[str,float] = {}
-        self._current_magics_UI: set[pygame.Surface] = set([])     
+        self._current_magics_UI: dict[str,pygame.Surface] = {} 
 
 
     # -------------------------------------------
@@ -219,12 +219,12 @@ class Player():
     # -----------------------------------------
     # Add magics ------------------------------
 
-    def add_magic(self, magic_name) -> None:
-        self._current_magics.add(magic_name)
+    def add_magic(self, magic_name, magic_timer) -> None:
+        self._current_magics[magic_name] = magic_timer
 
 
-    def add_magic_UI(self, magic_img) -> None:
-        self._current_magics_UI.add(magic_img)
+    def add_magic_UI(self, magic_name, magic_img) -> None:
+        self._current_magics_UI[magic_name] = magic_img
 
 
     # ------------------------------------------
@@ -256,5 +256,23 @@ class Player():
             self.__velocity = 0
 
 
+        # Magic related functions --------------------
+
+        for magic_name in list(self._current_magics):
+            magic_timer = self._current_magics[magic_name]
+            
+            if magic_timer > 0:
+                self._current_magics[magic_name] -= dt
+
+            else:
+                if magic_name == 'DoublePoints':
+                    print('tirar DoublePoints')
+
+                elif magic_name == 'InstaKill':
+                    self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
+
+                self._current_magics_UI.pop(magic_name)
+                self._current_magics.pop(magic_name)
+                
         
         
