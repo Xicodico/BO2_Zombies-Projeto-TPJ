@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import random
 from math import atan, atan2
 from constants import *
-from UI.UI import PauseMenu
+from UI.UI import PauseMenu, EndGame
 
 
 if TYPE_CHECKING:
@@ -98,6 +98,10 @@ class Playing(GameState):
         
         #wave
         #in-wave logic
+        #only 1 player for now
+        if(gameObj.get_players()[0].get_health() <= 0):
+            gameObj.set_state(Finish())
+
         if gameObj._zombies_to_spawn > 0:
             gameObj.spawn_zombie()
 
@@ -108,9 +112,15 @@ class Playing(GameState):
 
 class Finish(GameState):
     def __init__(self):
+        self.endGame = None
+
+    def enter(self, gameObj : GameObject):
+        self.endGame = EndGame()
+
+    def exit(self, gameObj : GameObject):
         pass
     
-    def update(self, gameObj):
+    def update(self, gameObj : GameObject):
         pass
 
 #zombie states
@@ -192,8 +202,13 @@ class Attack(ZombieState):
     def exit(self, zmb):
         pass
 
-    def update(self, zmb):
-        pass
+    def update(self, zmb : Zombie):
+        if(zmb._attack_cooldown == 0):
+            p = zmb._closeToPlayer["player"]
+            p.set_health(p.get_health() - 50)
+            zmb._attack_cooldown = 3
+        
+        zmb.move(zmb._dt)
 
 class Dead(ZombieState):
     def __init__(self):
