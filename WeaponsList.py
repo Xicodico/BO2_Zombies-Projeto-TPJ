@@ -27,7 +27,7 @@ class M1911(Weapon):
 
 
         self._img = self.load_sprites('M1911')
-        self._sound = pygame.mixer.Sound('SoundEffects/Weapon_Shot/M1911.ogg')
+        self.load_sound('M1911')
         self.load_reload_sound('M1911')
 
 
@@ -131,7 +131,8 @@ class MP40(Weapon):
 
 
         self._img = self.load_sprites('MP40')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('MP40')
+        self.load_reload_sound('MP40')
 
 
 class Ray_Gun(Weapon):
@@ -157,4 +158,5 @@ class Ray_Gun(Weapon):
 
 
         self._img = self.load_sprites('RayGun')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('RayGun')
+        self.load_reload_sound('RayGun')
