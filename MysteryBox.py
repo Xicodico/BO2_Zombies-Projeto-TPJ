@@ -178,6 +178,10 @@ class Mystery_Box(Interactable):
                 weapon.set_reload_time(weapon.get_reload_time() * 0.5)
                 weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
 
+            if 'InstaKill' in player._current_magics:
+                weapon = player.get_weapon()
+                weapon.set_dmg(float('inf'))
+
             
             self._randomize_weapon = True
             self._channel = self._sound_buy.play(fade_ms=1000)

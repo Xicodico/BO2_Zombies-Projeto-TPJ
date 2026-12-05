@@ -81,7 +81,6 @@ class Playing(GameState):
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
             gameObj.distance_to_interactable(player)
-            gameObj.magic_interaction(player)
             
             if player._interacted:
                 gameObj.interaction(player)
@@ -107,10 +106,18 @@ class Playing(GameState):
                 gameObj._zombies.remove(zombie)
 
                 random_number = random.randrange(0,100)
-                if random_number <= gameObj._powerup_probability:
+                if random_number <= gameObj._powerup_probability and \
+                    gameObj._spawned_powerups < gameObj._powerup_limit:
+
                     z_x, z_y = zombie.get_position()
+                    gameObj._spawned_powerups += 1
                     gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
 
+
+        # ------------------------------------------
+        # Magics -----------------------------------
+
+        gameObj.magic_interaction(player)
         
         # ------------------------------------------
         # Wave management -------------------------
@@ -127,6 +134,7 @@ class Playing(GameState):
         if gameObj._zombies_to_spawn == 0 and not gameObj._zombies and not gameObj.round_change_flag:
             gameObj._round_end_sound.play()
             pygame.time.set_timer(ROUND_END, int(round(gameObj._round_end_sound.get_length()*1000*0.8)), loops=1)
+            gameObj._spawned_powerups = 0
             gameObj.round_change_flag = True
 
 

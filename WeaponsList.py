@@ -16,6 +16,7 @@ class M1911(Weapon):
         self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 20
+        self._default_dmg = self._damage
         self._penetration = 1
         
         
@@ -43,6 +44,7 @@ class Remington(Weapon): # Remington 870 MCS
 
 
         self._damage = 310
+        self._default_dmg = self._damage
         self._penetration = 1
         self._bullet_lifetime = 0.4 # 0.5 segundos
         
@@ -93,6 +95,7 @@ class AN_94(Weapon):
 
 
         self._damage = 97
+        self._default_dmg = self._damage
         self._penetration = 3
         
         self._weapon_shoot_cooldown = 0.096 # 625 RPM
@@ -118,6 +121,7 @@ class MP40(Weapon):
         self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 85
+        self._default_dmg = self._damage
         self._penetration = 3
         
         self._weapon_shoot_cooldown = 0.112 # 535 RPM
@@ -143,6 +147,7 @@ class Ray_Gun(Weapon):
 
 
         self._damage = 1000
+        self._default_dmg = self._damage
         self._penetration = 1
         
         self._weapon_shoot_cooldown = 0.331 # 181 RPM

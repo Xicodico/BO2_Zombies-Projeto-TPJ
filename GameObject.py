@@ -55,7 +55,10 @@ class GameObject():
 
         self._power_ups: list[Magic] = []
         self._power_ups_list = [Nuke, Insta_Kill, Double_Points, Max_Ammo]
-        self._powerup_probability = 50
+        self._powerup_probability = 100 # Mas também há quem diga que se a equipa chegar a um certo score
+                                      # o powerup é garantido
+        self._spawned_powerups = 0
+        self._powerup_limit = 4 # Há o limite de 4 powerups por ronda
 
         self.__players: list[Player] = players
 
@@ -188,12 +191,20 @@ class GameObject():
         px , py = player.get_position()
                 
         for magic in self._power_ups:
+
+            if magic.timer_over(self.__dt):
+                self._power_ups.remove(magic)
+
             mx, my = magic.get_position()
 
             if sqrt( pow( px-mx , 2) + pow( py-my , 2) ) <= MAGIC_RENDER_SIZE:
-                magic.activate_magic(player)
+                for player_gameobj in self.__players:
+                    magic.activate_magic(player_gameobj)
 
                 if isinstance(magic, Nuke):
+                    for player_gameobj in self.__players:
+                        player_gameobj.add_points(400)
+                        
                     self._zombies.clear()
 
                 self._power_ups.remove(magic)

@@ -24,7 +24,7 @@ class Weapon():
         self._bullets: list[Shot] = []
         self._firemode: str = ''
         self._damage: int = 0
-        self.__default_dmg = self._damage
+        self._default_dmg = self._damage
         self._bullet_lifetime: float | None = None
         self._penetration: int = 1  # Quantos zombies a arma deve penetrar
 
@@ -69,7 +69,7 @@ class Weapon():
         return self._damage
 
     def get_default_dmg(self) -> int:
-        return self.__default_dmg
+        return self._default_dmg
 
     def get_penetration(self) -> int:
         return self._penetration
