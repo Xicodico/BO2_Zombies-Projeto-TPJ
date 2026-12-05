@@ -227,6 +227,17 @@ class Player():
         self._current_magics_UI[magic_name] = magic_img
 
 
+    # -----------------------------------------
+    # Add points ------------------------------
+
+    def add_points(self, points_to_add: int) -> None:
+        if 'DoublePoints' in self._current_magics:
+            self._points += 2 * points_to_add
+
+        else:
+            self._points += points_to_add
+
+
     # ------------------------------------------
     # Update Player ----------------------------
 
@@ -270,6 +281,7 @@ class Player():
 
                 elif magic_name == 'InstaKill':
                     self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
+                    print(self.get_weapon().get_dmg())
 
                 self._current_magics_UI.pop(magic_name)
                 self._current_magics.pop(magic_name)

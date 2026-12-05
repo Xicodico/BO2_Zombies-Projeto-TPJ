@@ -130,8 +130,5 @@ class Max_Ammo(Magic):
         p_max_ammo = player.get_weapon().get_magazine()
         p_max_rest = player.get_weapon().get_max_rest_of_ammo()
 
-        print('Max magazine size:',p_max_ammo)
-        print('Max rest: ',p_max_rest)
-
         player.get_weapon().set_current_magazine(p_max_ammo)
         player.get_weapon().set_rest_ammo(p_max_rest)
