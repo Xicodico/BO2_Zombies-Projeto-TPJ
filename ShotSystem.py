@@ -1,6 +1,6 @@
 import pygame
-from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
-from os.path import join
+from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED
+
 
 class Weapon():
     def __init__(self, x: float, y:float, ):
@@ -309,22 +309,27 @@ class Shot():
 
         return False
 
-    def _checkZombieHit(self, zombies):
+    def _checkZombieHit(self, player_holding_weapon, zombies):
 
         for zombie in zombies:
             distance = pygame.Vector2(self.__position).distance_to(zombie.get_position())
             if zombie.get_health() > 0 and distance <= self.__radius + zombie.get_radius():
                 zombie.set_health(zombie.get_health() - self.__damage)
+                player_holding_weapon.add_points(10) # Damos 10 pontos por cada bala acertada
+
+            if zombie.get_health() <= 0 and distance <= self.__radius + zombie.get_radius():
+                player_holding_weapon.add_points(65) # No original são 50 a 100 pontos dependendo se foi um headshot
+                                                     # Logo fazemos um intermédio que é 10 antigos + 65 = 75
 
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt: float, walls: list[pygame.Rect], angled, zombies) -> None:
+    def update(self, dt: float, walls: list[pygame.Rect], angled, player_holding_weapon, zombies) -> None:
        
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        self._checkZombieHit(zombies)
+        self._checkZombieHit(player_holding_weapon, zombies)
 
         if self._lifetime:
             self._lifetime -= dt

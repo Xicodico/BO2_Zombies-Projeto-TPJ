@@ -95,7 +95,7 @@ class Playing(GameState):
                 player.shoot_anim(gameObj.get_dt())
 
             bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, gameObj._zombies)]
+            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, player, gameObj._zombies)]
 
         # -----------------------------------------
         # Zombies ---------------------------------

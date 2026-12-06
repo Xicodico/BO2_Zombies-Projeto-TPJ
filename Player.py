@@ -1,7 +1,7 @@
 import pygame
 
 from ShotSystem import Weapon
-from WeaponsList import M1911, Remington
+from WeaponsList import M1911
 from Animation import PlayerAnimation
 from Camera import Camera
 
@@ -39,7 +39,7 @@ class Player():
         self._moving = False
 
 
-        self._points = 15000
+        self._points = 500
         self._health = 100
         self._can_interact = False
         self._interacted = False
@@ -276,10 +276,7 @@ class Player():
                 self._current_magics[magic_name] -= dt
 
             else:
-                if magic_name == 'DoublePoints':
-                    print('tirar DoublePoints')
-
-                elif magic_name == 'InstaKill':
+                if magic_name == 'InstaKill':
                     self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
                     print(self.get_weapon().get_dmg())
 
