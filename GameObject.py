@@ -55,7 +55,7 @@ class GameObject():
 
         self._power_ups: list[Magic] = []
         self._power_ups_list = [Nuke, Insta_Kill, Double_Points, Max_Ammo]
-        self._powerup_probability = 100 # Mas também há quem diga que se a equipa chegar a um certo score
+        self._powerup_probability = 2 # Mas também há quem diga que se a equipa chegar a um certo score
                                       # o powerup é garantido
         self._spawned_powerups = 0
         self._powerup_limit = 4 # Há o limite de 4 powerups por ronda
