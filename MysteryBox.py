@@ -144,7 +144,7 @@ class Mystery_Box(Interactable):
             if number <= self._teddy_chance:
                 self._chosen_weapon = 'Teddy'
                 self._teddy_counter = -1
-            elif number <= 90:
+            elif number <= 95:
                 self._chosen_weapon = random.choice(self._list_of_weapons[:-1])
             else:
                 self._chosen_weapon = Ray_Gun

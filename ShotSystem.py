@@ -25,7 +25,7 @@ class Weapon():
         self._firemode: str = ''
         self._damage: int = 0
         self._default_dmg = self._damage
-        self._bullet_lifetime: float | None = None
+        self._bullet_lifetime: float = 2
         self._penetration: int = 1  # Quantos zombies a arma deve penetrar
 
         self._img_path = None
@@ -254,6 +254,8 @@ class Shot():
         self.__render_radius = SHOT_RADIUS
         self.__color = color
 
+        self._money_list = [43, 45, 80, 60, 72, 89, 74, 43, 54, 55, 78, 55, 81, 56, 54, 50, 74, 77, 69, 72, 54, 42, 52, 88, 40, 57]
+        self._money_index = 0
 
     # ------------------------------------
     # Getters ---------------------------
@@ -316,10 +318,19 @@ class Shot():
             if zombie.get_health() > 0 and distance <= self.__radius + zombie.get_radius():
                 zombie.set_health(zombie.get_health() - self.__damage)
                 player_holding_weapon.add_points(10) # Damos 10 pontos por cada bala acertada
+                self.set_velocity(self.get_velocity() * (1 - 1/10))
 
             if zombie.get_health() <= 0 and distance <= self.__radius + zombie.get_radius():
-                player_holding_weapon.add_points(65) # No original são 50 a 100 pontos dependendo se foi um headshot
+
+                if self._money_index < len(self._money_list)-1:
+                    self._money_index += 1
+                else:
+                    self._money_index = 0
+
+                player_holding_weapon.add_points(self._money_list[self._money_index]) # No original são 50 a 100 pontos dependendo se foi um headshot
                                                      # Logo fazemos um intermédio que é 10 antigos + 65 = 75
+
+                                    
 
     # -------------------------------
     # Update ------------------------
