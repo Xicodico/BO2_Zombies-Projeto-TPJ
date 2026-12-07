@@ -39,8 +39,6 @@ def main():
     town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
 
 
-
-
     # ---------------------------------------
     # Extrair objetos do tilemap para realizarmos as computações em python
 

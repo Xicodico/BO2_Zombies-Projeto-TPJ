@@ -1,5 +1,4 @@
 import pygame
-import random
 
 from ShotSystem import *
 
@@ -59,6 +58,9 @@ class Remington(Weapon): # Remington 870 MCS
         self._sound.set_volume(0.7)
         self.load_reload_sound('Remington')
 
+        self.__bullet_orientation = [6,2,-7,4,-2,-5,-7,4,2,-2,-3,0,-2,-7,-4,4,-2,3,7,-1]
+        self.__bullet_orientation_index = 0
+
 
     def shoot(self, player_pos, player_rot):
 
@@ -68,7 +70,15 @@ class Remington(Weapon): # Remington 870 MCS
                             dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime )
                 
                 shot_vector = pygame.Vector2(0,1)
-                random_rotation = random.randrange(-7,7)
+
+                if self.__bullet_orientation_index < len(self.__bullet_orientation)-1:
+                    self.__bullet_orientation_index += 1
+                else:
+                    self.__bullet_orientation_index = 0
+
+
+                random_rotation = self.__bullet_orientation[self.__bullet_orientation_index]
+
                 vector_rotated = shot_vector.rotate(player_rot+random_rotation)
                 shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
                 self._bullets.append(shot)

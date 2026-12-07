@@ -97,6 +97,14 @@ class Playing(GameState):
             bullets = player._weapon._bullets
             bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, player, gameObj._zombies)]
 
+
+            # ------------------------------------------
+            # Magics -----------------------------------
+
+            gameObj.magic_interaction(player)
+        
+
+
         # -----------------------------------------
         # Zombies ---------------------------------
         for zombie in gameObj._zombies:
@@ -114,11 +122,7 @@ class Playing(GameState):
                     gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
 
 
-        # ------------------------------------------
-        # Magics -----------------------------------
 
-        gameObj.magic_interaction(player)
-        
         # ------------------------------------------
         # Wave management -------------------------
 

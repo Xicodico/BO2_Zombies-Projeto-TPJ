@@ -126,7 +126,6 @@ class GameObject():
         self._zombies_to_spawn -= 1
 
 
-
     # -----------------------------------------
     # Calculate Player Distance to Interactable
     # If the distance is inferior to the interactable distance range then he cannot interact with it
@@ -150,10 +149,8 @@ class GameObject():
                     else:
                         player.set_can_interact(False)
 
-
                 else:
                     interactable.set_show_text(False)
-
 
                 if interactable.has_sound():
                     interactable.change_volume(distance)
@@ -186,6 +183,9 @@ class GameObject():
                     d._is_interactable = False
                     self._walls.remove(pygame.Rect(d._x, d._y, d._width, d._height))
         
+
+    # ---------------------------------------------------
+    # Approaching magic drops ---------------------------
 
     def magic_interaction(self, player: Player):
         px , py = player.get_position()

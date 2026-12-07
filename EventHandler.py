@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from Player import Player
     from MysteryBox import Mystery_Box
-    from Magic import Magic
     from GameObject import GameObject
     
 
@@ -23,6 +22,7 @@ from States import Playing, Paused, Finish
 MYSTERYBOX = pygame.USEREVENT + 1
 ROUND_START = pygame.USEREVENT + 2
 ROUND_END = pygame.USEREVENT + 3
+CLOSEMYSTERYBOX = pygame.USEREVENT + 4
 
 # ---------------------------------------------
 
@@ -62,7 +62,18 @@ class No_op(Command):
 
 class MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
+        pygame.time.set_timer(CLOSEMYSTERYBOX, 1000*10, loops=1)
         mystery_box.give_weapon()
+
+class Close_MysteryBox_Event(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        print('Timer over!')
+        if mystery_box._render_random_weapons:
+            mystery_box.set_cost(950)
+            mystery_box.set_text(f'Hold E for {mystery_box.__class__.__name__.replace('_',' ')} (Cost: {mystery_box._cost})')
+            mystery_box._render_random_weapons = False
+            mystery_box._randomize_weapon = True
+        
 
 class Round_Over(Command):
     def execute(self, gameObj: GameObject):
@@ -190,6 +201,10 @@ class InputHandler():
 
                 elif event.type == MYSTERYBOX:
                     command: Command = MysteryBox_Event()
+                    command.execute(mystery_box)
+
+                elif event.type == CLOSEMYSTERYBOX:
+                    command: Command = Close_MysteryBox_Event()
                     command.execute(mystery_box)
 
                 elif event.type == ROUND_START:
