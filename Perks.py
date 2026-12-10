@@ -70,10 +70,8 @@ class Perks(Interactable):
         
         self._is_interactable = False
         self._show_text = False
-        self._channel.fadeout(7000)
-
-
-
+        self._channel.fadeout(5000)
+        
 
 
 

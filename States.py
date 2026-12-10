@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pygame
 import random
-from math import atan, atan2
+
+from math import atan2
 from constants import *
 from UI.UI import PauseMenu, EndGame
 
@@ -12,6 +14,8 @@ if TYPE_CHECKING:
     from GameObject import GameObject
     from Zombie import Zombie
     
+ROUND_START = pygame.USEREVENT + 2
+ROUND_END = pygame.USEREVENT + 3
 
 
 class State:
@@ -70,7 +74,10 @@ class Playing(GameState):
         pass
     
     def update(self, gameObj: GameObject):
-        #player
+
+        # --------------------------------------
+        # Players -------------------------------
+
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
             gameObj.distance_to_interactable(player)
@@ -88,9 +95,18 @@ class Playing(GameState):
                 player.shoot_anim(gameObj.get_dt())
 
             bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, gameObj._zombies)]
+            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, player, gameObj._zombies)]
 
-        #zombie
+
+            # ------------------------------------------
+            # Magics -----------------------------------
+
+            gameObj.magic_interaction(player)
+        
+
+
+        # -----------------------------------------
+        # Zombies ---------------------------------
         for zombie in gameObj._zombies:
             zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
 
@@ -104,6 +120,22 @@ class Playing(GameState):
             gameObj._dead_zombies.pop(0)
         
         #wave
+            if zombie.get_health() <= 0:
+                gameObj._zombies.remove(zombie)
+
+                random_number = random.randrange(0,100)
+                if random_number <= gameObj._powerup_probability and \
+                    gameObj._spawned_powerups < gameObj._powerup_limit:
+
+                    z_x, z_y = zombie.get_position()
+                    gameObj._spawned_powerups += 1
+                    gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
+
+
+
+        # ------------------------------------------
+        # Wave management -------------------------
+
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
@@ -113,9 +145,12 @@ class Playing(GameState):
             gameObj.spawn_zombie(gameObj.get_dt())
 
         #next wave
-        if gameObj._zombies_to_spawn == 0 and not gameObj._zombies:
-            gameObj._round += 1
-            gameObj.set_zombies_to_spawn(10 * gameObj._round) #for now, 10 * round
+        if gameObj._zombies_to_spawn == 0 and not gameObj._zombies and not gameObj.round_change_flag:
+            gameObj._round_end_sound.play()
+            pygame.time.set_timer(ROUND_END, int(round(gameObj._round_end_sound.get_length()*1000*0.8)), loops=1)
+            gameObj._spawned_powerups = 0
+            gameObj.round_change_flag = True
+
 
 class Finish(GameState):
     def __init__(self):

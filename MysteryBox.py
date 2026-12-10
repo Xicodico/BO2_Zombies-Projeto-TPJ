@@ -8,7 +8,6 @@ from WeaponsList import *
 
 
 MYSTERYBOX_END = pygame.USEREVENT + 1
-MYSTERYBOX_RANDOMIZE = pygame.USEREVENT + 2
 
 class Mystery_Box(Interactable):
     def __init__(self, spawn_points: list):
@@ -145,7 +144,7 @@ class Mystery_Box(Interactable):
             if number <= self._teddy_chance:
                 self._chosen_weapon = 'Teddy'
                 self._teddy_counter = -1
-            elif number <= 90:
+            elif number <= 95:
                 self._chosen_weapon = random.choice(self._list_of_weapons[:-1])
             else:
                 self._chosen_weapon = Ray_Gun
@@ -178,6 +177,10 @@ class Mystery_Box(Interactable):
                 weapon = player.get_weapon()
                 weapon.set_reload_time(weapon.get_reload_time() * 0.5)
                 weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
+
+            if 'InstaKill' in player._current_magics:
+                weapon = player.get_weapon()
+                weapon.set_dmg(float('inf'))
 
             
             self._randomize_weapon = True

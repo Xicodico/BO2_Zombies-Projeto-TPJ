@@ -8,12 +8,23 @@ if TYPE_CHECKING:
     
 
 import pygame
-from math import atan, atan2
+from os.path import join
+from math import atan2
+
+
 from constants import PI, PLAYER_HOLD_NUMBER
 from Camera import Camera
 from States import Playing, Paused, Finish
 
+# -------------------------------------------
+# Custom Events -----------------------------
+
 MYSTERYBOX = pygame.USEREVENT + 1
+ROUND_START = pygame.USEREVENT + 2
+ROUND_END = pygame.USEREVENT + 3
+CLOSEMYSTERYBOX = pygame.USEREVENT + 4
+
+# ---------------------------------------------
 
 class Command():
     def execute() -> None:
@@ -42,16 +53,45 @@ class Mouse(Command):
                                                     # Em relação ao cursor. Logo temos de adicionar 90º
                                                     # para o cursor estar alinhado com o disparo
 
-class MysteryBox_Event(Command):
-    def execute(self, mystery_box: Mystery_Box):
-        mystery_box.give_weapon()
-
-
 class No_op(Command):
     def execute(self, player: Player):
         pass
 
-#menu options
+# -------------------------------------
+# Event Classes -----------------------
+
+class MysteryBox_Event(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        pygame.time.set_timer(CLOSEMYSTERYBOX, 1000*10, loops=1)
+        mystery_box.give_weapon()
+
+class Close_MysteryBox_Event(Command):
+    def execute(self, mystery_box: Mystery_Box):
+        print('Timer over!')
+        if mystery_box._render_random_weapons:
+            mystery_box.set_cost(950)
+            mystery_box.set_text(f'Hold E for {mystery_box.__class__.__name__.replace('_',' ')} (Cost: {mystery_box._cost})')
+            mystery_box._render_random_weapons = False
+            mystery_box._randomize_weapon = True
+        
+
+class Round_Over(Command):
+    def execute(self, gameObj: GameObject):
+        gameObj._round += 1
+        path = join('SoundEffects','Round_Begin.mp3')
+        self._sound = pygame.mixer.Sound(path)
+        self._sound.play()
+        pygame.time.set_timer(ROUND_START, int(round(self._sound.get_length()*1000)), loops=1)
+        
+
+class Round_Start(Command):
+    def execute(self, gameObj: GameObject):
+        gameObj.set_zombies_to_spawn(10 * gameObj._round) #for now, 10 * round
+        gameObj.round_change_flag = False
+
+
+# ---------------------------------------
+# Menu options -------------------------
 class Resume(Command):
     def execute(self, gameObj: GameObject):
         gameObj.set_state(Playing())
@@ -78,6 +118,8 @@ class InputHandler():
             pygame.MOUSEBUTTONUP: LeftClick_Up,
             pygame.MOUSEMOTION: Mouse,
             MYSTERYBOX: MysteryBox_Event,
+            ROUND_END: Round_Over,
+            ROUND_START: Round_Start,
             0 : No_op
         }
 
@@ -154,9 +196,25 @@ class InputHandler():
                     command: Command = self.handleInput(event_key=pygame.MOUSEMOTION)
                     command.execute(player, event.dict.get('pos'), player.get_camera())
 
+                # ------------------------------------------------
+                # Custom game events -----------------------------
+
                 elif event.type == MYSTERYBOX:
                     command: Command = MysteryBox_Event()
                     command.execute(mystery_box)
+
+                elif event.type == CLOSEMYSTERYBOX:
+                    command: Command = Close_MysteryBox_Event()
+                    command.execute(mystery_box)
+
+                elif event.type == ROUND_START:
+                    command: Command = Round_Start()
+                    command.execute(gameObj)
+
+                elif event.type == ROUND_END:
+                    command: Command = Round_Over()
+                    command.execute(gameObj)
+
 
             elif isinstance(gameObj.get_state(), Paused):
                 if event.type == pygame.MOUSEBUTTONDOWN:

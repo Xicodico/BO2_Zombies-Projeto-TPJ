@@ -1,6 +1,6 @@
 import pygame
-from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED, SCREEN_HEIGHT, SCREEN_WIDTH
-from os.path import join
+from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED
+
 
 class Weapon():
     def __init__(self, x: float, y:float, ):
@@ -10,6 +10,8 @@ class Weapon():
         self._magazine_size = 0
         self._current_magazine_bullets = 0
         self._rest_of_ammo = 0
+
+        self._max_rest_of_ammo = self._rest_of_ammo
 
         self._reload_time = 0.0
         self._reloading = False
@@ -22,7 +24,8 @@ class Weapon():
         self._bullets: list[Shot] = []
         self._firemode: str = ''
         self._damage: int = 0
-        self._bullet_lifetime: float | None = None
+        self._default_dmg = self._damage
+        self._bullet_lifetime: float = 2
         self._penetration: int = 1  # Quantos zombies a arma deve penetrar
 
         self._img_path = None
@@ -65,6 +68,9 @@ class Weapon():
     def get_dmg(self) -> int:
         return self._damage
 
+    def get_default_dmg(self) -> int:
+        return self._default_dmg
+
     def get_penetration(self) -> int:
         return self._penetration
 
@@ -83,17 +89,20 @@ class Weapon():
     def get_reload_time(self) -> float:
         return self._reload_time
 
+    def get_max_rest_of_ammo(self) -> int:
+        return self._max_rest_of_ammo
+
     # ----------------------------------------
     # Setters --------------------------------
 
     def set_position(self, pos: tuple[float, float]) -> None:
         self._position = pos
 
-    def set_magazine(self, magazine: int) -> None:
-        self._magazine_size = magazine
-
     def set_rest_ammo(self, rest_ammo: int) -> None:
         self._rest_of_ammo = rest_ammo
+
+    def set_current_magazine(self, current_magazine: int) -> None:
+        self._current_magazine_bullets = current_magazine
 
     def set_img(self, img: pygame.Surface):
         self._img = img
@@ -238,13 +247,15 @@ class Shot():
 
         self.__damage = dmg
         self._penetration = penetration # Quantos zombies a arma deve penetrar
-        self.__radius = SHOT_RADIUS
+        self.__radius = SHOT_RADIUS * 1.5
 
         self._lifetime = lifetime
 
         self.__render_radius = SHOT_RADIUS
         self.__color = color
 
+        self._money_list = [43, 45, 80, 60, 72, 89, 74, 43, 54, 55, 78, 55, 81, 56, 54, 50, 74, 77, 69, 72, 54, 42, 52, 88, 40, 57]
+        self._money_index = 0
 
     # ------------------------------------
     # Getters ---------------------------
@@ -300,22 +311,36 @@ class Shot():
 
         return False
 
-    def _checkZombieHit(self, zombies):
+    def _checkZombieHit(self, player_holding_weapon, zombies):
 
         for zombie in zombies:
             distance = pygame.Vector2(self.__position).distance_to(zombie.get_position())
             if zombie.get_health() > 0 and distance <= self.__radius + zombie.get_radius():
                 zombie.set_health(zombie.get_health() - self.__damage)
+                player_holding_weapon.add_points(10) # Damos 10 pontos por cada bala acertada
+                self.set_velocity(self.get_velocity() * (1 - 1/10))
+
+            if zombie.get_health() <= 0 and distance <= self.__radius + zombie.get_radius():
+
+                if self._money_index < len(self._money_list)-1:
+                    self._money_index += 1
+                else:
+                    self._money_index = 0
+
+                player_holding_weapon.add_points(self._money_list[self._money_index]) # No original são 50 a 100 pontos dependendo se foi um headshot
+                                                     # Logo fazemos um intermédio que é 10 antigos + 65 = 75
+
+                                    
 
     # -------------------------------
     # Update ------------------------
 
-    def update(self, dt: float, walls: list[pygame.Rect], angled, zombies) -> None:
+    def update(self, dt: float, walls: list[pygame.Rect], angled, player_holding_weapon, zombies) -> None:
        
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        self._checkZombieHit(zombies)
+        self._checkZombieHit(player_holding_weapon, zombies)
 
         if self._lifetime:
             self._lifetime -= dt

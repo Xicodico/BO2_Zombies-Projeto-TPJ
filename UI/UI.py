@@ -18,6 +18,12 @@ from constants import (
     SCREEN_WIDTH,
     WEAPON_POS_X,
     WEAPON_POS_Y,
+    FONT_WAVE_SIZE,
+    WAVE_POS_X,
+    WAVE_POS_Y,
+    MAGIC_POS_X,
+    MAGIC_POS_Y,
+    MAGIC_RENDER_SIZE
 )
 
 
@@ -36,6 +42,8 @@ class HUD(UI):
         self.font_points = pygame.font.Font(pygame.font.get_default_font(), FONT_POINTS_SIZE)
         self.font_bullet_count = pygame.font.Font(pygame.font.get_default_font(), FONT_BULLET_COUNT_SIZE)
         self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE)
+        self.font_wave = pygame.font.SysFont('Agency FB', FONT_WAVE_SIZE)
+
 
     def draw(
         self,
@@ -75,8 +83,21 @@ class HUD(UI):
                 ),
             )
 
-        wave = self.font_interactables.render(f'Wave : {round_number}', True, 'lightgoldenrod1')
-        surface.blit(wave, dest=(SCREEN_WIDTH - 200, SCREEN_HEIGHT - 300))
+        for counter, magic in enumerate(player._current_magics_UI.values()):
+            image = pygame.transform.scale(
+                magic,
+                (scale * MAGIC_RENDER_SIZE, scale * MAGIC_RENDER_SIZE),
+            )
+            surface.blit(
+                image,
+                dest=(
+                    scale * (MAGIC_POS_X + MAGIC_RENDER_SIZE * (counter - 1)),
+                    scale * MAGIC_POS_Y,
+                ),
+            )     
+
+        wave = self.font_wave.render(f'{round_number}', True, 'red3')
+        surface.blit(wave, dest=(WAVE_POS_X, WAVE_POS_Y))
 
 
 class PauseMenu(UI):

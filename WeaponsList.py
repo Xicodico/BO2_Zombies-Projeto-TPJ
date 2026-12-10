@@ -1,5 +1,4 @@
 import pygame
-import random
 
 from ShotSystem import *
 
@@ -12,8 +11,11 @@ class M1911(Weapon):
         self._rest_of_ammo = 80
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 20
+        self._default_dmg = self._damage
         self._penetration = 1
         
         
@@ -24,8 +26,7 @@ class M1911(Weapon):
 
 
         self._img = self.load_sprites('M1911')
-        self._sound = pygame.mixer.Sound('SoundEffects/Weapon_Shot/M1911.ogg')
-        self._sound.set_volume(1)
+        self.load_sound('M1911')
         self.load_reload_sound('M1911')
 
 
@@ -37,8 +38,12 @@ class Remington(Weapon): # Remington 870 MCS
         self._rest_of_ammo = 48
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
 
         self._damage = 310
+        self._default_dmg = self._damage
         self._penetration = 1
         self._bullet_lifetime = 0.4 # 0.5 segundos
         
@@ -50,7 +55,11 @@ class Remington(Weapon): # Remington 870 MCS
 
         self._img = self.load_sprites('Remington')
         self.load_sound('Remington')
+        self._sound.set_volume(0.7)
         self.load_reload_sound('Remington')
+
+        self.__bullet_orientation = [6,2,-7,4,-2,-5,-7,4,2,-2,-3,0,-2,-7,-4,4,-2,3,7,-1]
+        self.__bullet_orientation_index = 0
 
 
     def shoot(self, player_pos, player_rot):
@@ -61,7 +70,15 @@ class Remington(Weapon): # Remington 870 MCS
                             dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime )
                 
                 shot_vector = pygame.Vector2(0,1)
-                random_rotation = random.randrange(-7,7)
+
+                if self.__bullet_orientation_index < len(self.__bullet_orientation)-1:
+                    self.__bullet_orientation_index += 1
+                else:
+                    self.__bullet_orientation_index = 0
+
+
+                random_rotation = self.__bullet_orientation[self.__bullet_orientation_index]
+
                 vector_rotated = shot_vector.rotate(player_rot+random_rotation)
                 shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
                 self._bullets.append(shot)
@@ -83,8 +100,12 @@ class AN_94(Weapon):
         self._rest_of_ammo = 300
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
 
         self._damage = 97
+        self._default_dmg = self._damage
         self._penetration = 3
         
         self._weapon_shoot_cooldown = 0.096 # 625 RPM
@@ -106,8 +127,11 @@ class MP40(Weapon):
         self._rest_of_ammo = 192
         self._current_magazine_bullets = self._magazine_size
 
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
         self._damage = 85
+        self._default_dmg = self._damage
         self._penetration = 3
         
         self._weapon_shoot_cooldown = 0.112 # 535 RPM
@@ -117,7 +141,8 @@ class MP40(Weapon):
 
 
         self._img = self.load_sprites('MP40')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('MP40')
+        self.load_reload_sound('MP40')
 
 
 class Ray_Gun(Weapon):
@@ -127,9 +152,13 @@ class Ray_Gun(Weapon):
         self._magazine_size = 20
         self._rest_of_ammo = 160
         self._current_magazine_bullets = self._magazine_size
+        
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
 
 
         self._damage = 1000
+        self._default_dmg = self._damage
         self._penetration = 1
         
         self._weapon_shoot_cooldown = 0.331 # 181 RPM
@@ -139,4 +168,5 @@ class Ray_Gun(Weapon):
 
 
         self._img = self.load_sprites('RayGun')
-        self._sound: pygame.mixer.Sound = None
+        self.load_sound('RayGun')
+        self.load_reload_sound('RayGun')

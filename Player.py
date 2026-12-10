@@ -39,12 +39,15 @@ class Player():
         self._moving = False
 
 
-        self._points = 15000
+        self._points = 500
         self._health = 100
         self._can_interact = False
         self._interacted = False
         self._current_perks: set[str] = set([])
-        self._current_perks_UI: set[pygame.Surface] = set([])        
+        self._current_perks_UI: set[pygame.Surface] = set([])   
+
+        self._current_magics:  dict[str,float] = {}
+        self._current_magics_UI: dict[str,pygame.Surface] = {} 
 
 
     # -------------------------------------------
@@ -166,6 +169,7 @@ class Player():
         if self._shoot_timer > 0:
             return self._shoot_animation.image()
         return self._animation.image()
+    
     # -------------------------------------------
     # Movement actions --------------------------
     def _checkCollision(self, pos, walls, angled):
@@ -212,18 +216,45 @@ class Player():
     def add_perk_UI(self, perk_img) -> None:
         self._current_perks_UI.add(perk_img)
 
+    # -----------------------------------------
+    # Add magics ------------------------------
+
+    def add_magic(self, magic_name, magic_timer) -> None:
+        self._current_magics[magic_name] = magic_timer
+
+
+    def add_magic_UI(self, magic_name, magic_img) -> None:
+        self._current_magics_UI[magic_name] = magic_img
+
+
+    # -----------------------------------------
+    # Add points ------------------------------
+
+    def add_points(self, points_to_add: int) -> None:
+        if 'DoublePoints' in self._current_magics:
+            self._points += 2 * points_to_add
+
+        else:
+            self._points += points_to_add
+
+
     # ------------------------------------------
     # Update Player ----------------------------
 
 
     def update(self, dt: float, walls, angled) -> None:
-        
+
+
+        # Move related functions -------------------
         self.move(dt, walls, angled)
 
         if self._moving:
             self._animation.update(dt)
         else:
             self._animation.reset()
+
+
+        # Shoot related functions ---------------------
 
         if self._shoot_timer > 0:
             self._shoot_timer -= dt
@@ -234,4 +265,22 @@ class Player():
 
         else:
             self.__velocity = 0
+
+
+        # Magic related functions --------------------
+
+        for magic_name in list(self._current_magics):
+            magic_timer = self._current_magics[magic_name]
+            
+            if magic_timer > 0:
+                self._current_magics[magic_name] -= dt
+
+            else:
+                if magic_name == 'InstaKill':
+                    self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
+
+                self._current_magics_UI.pop(magic_name)
+                self._current_magics.pop(magic_name)
+                
+        
         

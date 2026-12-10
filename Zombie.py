@@ -8,6 +8,7 @@ from constants import *
 from FSM import FSM
 from States import ZombieState, Chase, Attack, Dead
 import random
+from Magic import Magic
 
 if TYPE_CHECKING:
     from Player import Player
