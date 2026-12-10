@@ -156,6 +156,7 @@ class Render():
         
 
         
+        self.draw_zombies(game_object._dead_zombies, game_object, players[0].get_camera())
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
         self.draw_players(players)
 

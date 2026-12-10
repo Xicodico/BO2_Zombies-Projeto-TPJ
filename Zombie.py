@@ -30,6 +30,7 @@ class Zombie():
         self._dt = None
         self._walls = []
         self._angled = []
+        self._zombies = []
         self._attack_cooldown = 0
         self._health = health
         self._radius = ZOMBIE_RADIUS
@@ -52,6 +53,7 @@ class Zombie():
                                                      size,
                                                      size) for i in range(3)]
         self._anim = ZombieAnimation(frames)
+        self._dead_frame = self._spriteSheet.subsurface(ZOMBIE_SPRITE_STATES["DEAD"][0] * size, 0, size, size)
         
         
         #for prototypes later........
@@ -101,7 +103,7 @@ class Zombie():
         return ( self._direction[0] * self._velocity * dt , \
                     self._direction[1] * self._velocity * dt)
 
-    def _checkCollision(self, pos, walls, angled, players):
+    def _checkCollision(self, pos, walls, angled, players, zombies):
         #check collision against - objects , zombies , players...
 
         rad = self._radius
@@ -123,24 +125,31 @@ class Zombie():
                 self._closeToPlayer["close"] = False
                 self._closeToPlayer["player"] = None
 
+        for z in zombies:
+            if z is not self and z.get_health() > 0:
+                d = pygame.Vector2(pos).distance_to(z.get_position())
+                if d < rad + z.get_radius() and d < pygame.Vector2(self._position).distance_to(z.get_position()):
+                    return True
+
         return False
     
     def move(self, dt):
          direction = self.mul_velocity(dt)
          x, y = self._position
-         if(not self._checkCollision((x + direction[0], y), self._walls, self._angled, self._players)):
+         if(not self._checkCollision((x + direction[0], y), self._walls, self._angled, self._players, self._zombies)):
              x += direction[0]
-         if(not self._checkCollision((x, y + direction[1]), self._walls, self._angled, self._players)):
+         if(not self._checkCollision((x, y + direction[1]), self._walls, self._angled, self._players, self._zombies)):
              y += direction[1]
          self._position = (x,y)
          self._anim.update(dt)
 
 
-    def update(self, dt, players, walls, angled):
+    def update(self, dt, players, walls, angled, zombies):
         self._players = players
         self._dt = dt
         self._walls = walls
         self._angled = angled
+        self._zombies = zombies
 
         if self._attack_cooldown != 0:
             if(self._attack_cooldown - dt < 0):

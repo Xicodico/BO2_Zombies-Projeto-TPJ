@@ -6,7 +6,7 @@ from Zombie import Zombie
 from Interactable import Interactable
 from Door import Door
 
-from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES
+from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX
 from math import sqrt, pow
 from States import GameState, Paused, Playing, Finish
 from UI.UI import HUD
@@ -26,6 +26,9 @@ class GameObject():
         for obj_spawns in town_map.get_layer_by_name('Spawns'):
             if obj_spawns.type == "zombie_spawn":
                 self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
+
+        self._dead_zombies: list[Zombie] = []
+        self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
 
         collision = town_map.get_layer_by_name('Collision')
         doors = town_map.get_layer_by_name('Doors')
@@ -93,15 +96,19 @@ class GameObject():
     def move_zombie(self, dt) -> None:
         pass
 
-    def spawn_zombie(self) -> None:
-        x, y = random.choice(self._zombie_spawns)
-        health = 50
-        health += 50 * self._round
-        self._zombies.append(Zombie(x,
-                                    y,
-                                    random.choice(ZOMBIE_SPRITES),
-                                    health))
-        self._zombies_to_spawn -= 1
+    def spawn_zombie(self, dt) -> None:
+        for i, (x, y) in enumerate(self._zombie_spawns):
+            self._spawn_timers[i] -= dt
+
+            if self._spawn_timers[i] <= 0 and self._zombies_to_spawn > 0 and len(self._zombies) < MAX_ALIVE_ZOMBIES:
+                health = 50
+                health += 50 * self._round
+                self._zombies.append(Zombie(x,
+                                            y,
+                                            random.choice(ZOMBIE_SPRITES),
+                                            health))
+                self._zombies_to_spawn -= 1
+                self._spawn_timers[i] = random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX)
 
 
     # -----------------------------------------
