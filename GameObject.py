@@ -211,7 +211,8 @@ class GameObject():
                     for player_gameobj in self.__players:
                         player_gameobj.add_points(400)
                         
-                    self._zombies.clear()
+                    for zombie in self._zombies:
+                        zombie.set_health(0)
 
                 self._power_ups.remove(magic)
 

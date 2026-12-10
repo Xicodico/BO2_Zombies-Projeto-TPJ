@@ -114,15 +114,6 @@ class Playing(GameState):
             if zombie.get_health() <= 0:
                 gameObj._dead_zombies.append(zombie)
 
-        gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
-
-        if len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
-            gameObj._dead_zombies.pop(0)
-        
-        #wave
-            if zombie.get_health() <= 0:
-                gameObj._zombies.remove(zombie)
-
                 random_number = random.randrange(0,100)
                 if random_number <= gameObj._powerup_probability and \
                     gameObj._spawned_powerups < gameObj._powerup_limit:
@@ -130,6 +121,11 @@ class Playing(GameState):
                     z_x, z_y = zombie.get_position()
                     gameObj._spawned_powerups += 1
                     gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
+
+        gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
+
+        while len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
+            gameObj._dead_zombies.pop(0)
 
 
 

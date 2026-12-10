@@ -116,7 +116,6 @@ class Quick_Revive(Perks):
 
     def interact(self, player):
         super().interact(player)
-        player.set_health(250)
 
 
 class Double_Tap(Perks):
@@ -130,7 +129,7 @@ class Double_Tap(Perks):
 
     def interact(self, player):
         super().interact(player)
-        player.set_health(250)
+        
 
 
 class Stamina_Up(Perks):

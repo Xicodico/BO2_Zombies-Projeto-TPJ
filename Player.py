@@ -5,7 +5,7 @@ from WeaponsList import M1911, Remington
 from Animation import PlayerAnimation
 from Camera import Camera
 
-from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME
+from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
 
 
 class Player():
@@ -41,6 +41,8 @@ class Player():
 
         self._points = 500
         self._health = 100
+        self._max_health = 100
+        self._regen_timer = 0.0
         self._can_interact = False
         self._interacted = False
         self._current_perks: set[str] = set([])
@@ -145,6 +147,10 @@ class Player():
         self._points = points
 
     def set_health(self, health: int) -> None:
+        if health < self._health:
+            self._regen_timer = PLAYER_REGEN_DELAY
+        else:
+            self._max_health = health
         self._health = health
         print(self._health)
 
@@ -244,6 +250,10 @@ class Player():
 
     def update(self, dt: float, walls, angled) -> None:
 
+        if self._regen_timer > 0:
+            self._regen_timer -= dt
+        elif 0 < self._health < self._max_health:
+            self._health = min(self._max_health, self._health + self._max_health / PLAYER_REGEN_TIME * dt)
 
         # Move related functions -------------------
         self.move(dt, walls, angled)
