@@ -108,8 +108,18 @@ class Playing(GameState):
         # -----------------------------------------
         # Zombies ---------------------------------
         for zombie in gameObj._zombies:
-            zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled)
+            zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
 
+        for zombie in gameObj._zombies:
+            if zombie.get_health() <= 0:
+                gameObj._dead_zombies.append(zombie)
+
+        gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
+
+        if len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
+            gameObj._dead_zombies.pop(0)
+        
+        #wave
             if zombie.get_health() <= 0:
                 gameObj._zombies.remove(zombie)
 
@@ -132,7 +142,7 @@ class Playing(GameState):
             gameObj.set_state(Finish())
 
         if gameObj._zombies_to_spawn > 0:
-            gameObj.spawn_zombie()
+            gameObj.spawn_zombie(gameObj.get_dt())
 
         #next wave
         if gameObj._zombies_to_spawn == 0 and not gameObj._zombies and not gameObj.round_change_flag:
@@ -235,11 +245,16 @@ class Attack(ZombieState):
         pass
 
     def update(self, zmb : Zombie):
+
+        #attack player
         if(zmb._attack_cooldown == 0):
             p = zmb._closeToPlayer["player"]
             p.set_health(p.get_health() - 50)
-            zmb._attack_cooldown = 3
+            zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
+
+        #rotate sprites
         
+        #keep cycle going... need fix probs
         zmb.move(zmb._dt)
 
 class Dead(ZombieState):
@@ -247,7 +262,8 @@ class Dead(ZombieState):
         pass
     
     def enter(self, zmb):
-        pass
+        zmb._anim._frames = [zmb._dead_frame]
+        zmb._anim.set_frame(0)
 
     def exit(self, zmb):
         pass

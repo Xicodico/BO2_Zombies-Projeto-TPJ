@@ -31,6 +31,11 @@ PLAYER_SPRITE_FRAME = 64
 # Zombie related constants -----------------------------
 NORMAL_ZOMBIE_SPEED = 60
 ZOMBIE_RADIUS = 15
+ZOMBIE_ATTACK_COOLDOWN = 3
+MAX_ALIVE_ZOMBIES = 24
+MAX_DEAD_ZOMBIES = 18
+ZOMBIE_SPAWN_DELAY_MIN = 3
+ZOMBIE_SPAWN_DELAY_MAX = 5
 
 ZOMBIE_SPRITES = ["ZombieImages/Zombie_Walker_1.png",
                   "ZombieImages/Zombie_Walker_2.png",
