@@ -7,9 +7,9 @@ from os.path import join
 
 # Import de atores no jogo -----------------
 from Player import Player
-from ShotSystem import Shot
-from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Double_Tap, Speed_Cola
+from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Speed_Cola
 from MysteryBox import Mystery_Box
+from PackAPunch import PackAPunch
 from Door import Door
 
 # Import de funcionalidades do jogo ---------------
@@ -72,6 +72,11 @@ def main():
                                             obj_machines.width, obj_machines.height)
                     perks.append(stamina_up)
 
+        if obj_machines.type == 'pack_a_punch':
+            pack_a_punch = PackAPunch(obj_machines.x, obj_machines.y, obj_machines.rotation,
+                                        obj_machines.width, obj_machines.height)
+
+
     mystery_box_spawns = list(town_map.get_layer_by_name('Mystery Box'))
     mystery_box = Mystery_Box(mystery_box_spawns)
 
@@ -87,7 +92,7 @@ def main():
 
     inputHandler = InputHandler()
     camera = Camera()
-    interactables = perks + [mystery_box] + doors
+    interactables = perks + [mystery_box] + doors + [pack_a_punch]
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
     game_object = GameObject([player], interactables, town_map)
     

@@ -170,3 +170,142 @@ class Ray_Gun(Weapon):
         self._img = self.load_sprites('RayGun')
         self.load_sound('RayGun')
         self.load_reload_sound('RayGun')
+
+
+# ------------------------------------------------
+# Upgraded Weapons -------------------------------
+
+class Mustang_and_Sally(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 8
+        self._rest_of_ammo = 80
+        self._current_magazine_bullets = self._magazine_size
+
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
+        self._damage = 20
+        self._default_dmg = self._damage
+        self._penetration = 1
+        
+        
+        self._weapon_shoot_cooldown = 0.096 # 625 RPM
+        self._reload_time = 1.63
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Semi-automatic'
+
+
+        self._img = self.load_sprites('M1911')
+        self.load_sound('Upgraded')
+        self.load_reload_sound('M1911')
+
+
+class Refitted_870(Remington):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 6
+        self._rest_of_ammo = 48
+        self._current_magazine_bullets = self._magazine_size
+
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
+
+        self._damage = 310
+        self._default_dmg = self._damage
+        self._penetration = 1
+        self._bullet_lifetime = 0.4 # 0.5 segundos
+        
+        self._weapon_shoot_cooldown = 0.75 # 80 RPM
+        self._reload_time = 1.63
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Semi-automatic'
+
+
+        self._img = self.load_sprites('Remington')
+        self.load_sound('Upgraded')
+        self._sound.set_volume(0.7)
+        self.load_reload_sound('Remington')
+
+
+class Actuated_Neutralizer_94000(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 30
+        self._rest_of_ammo = 300
+        self._current_magazine_bullets = self._magazine_size
+
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
+
+        self._damage = 97
+        self._default_dmg = self._damage
+        self._penetration = 3
+        
+        self._weapon_shoot_cooldown = 0.096 # 625 RPM
+        self._reload_time = 2.39
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Automatic'
+
+
+        self._img = self.load_sprites('AN94')
+        self.load_sound('Upgraded')
+        self.load_reload_sound('AN94')  # AK-47 reload, the zip has no AN-94 reload
+
+
+class The_Afterburner(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 32
+        self._rest_of_ammo = 192
+        self._current_magazine_bullets = self._magazine_size
+
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
+        self._damage = 85
+        self._default_dmg = self._damage
+        self._penetration = 3
+        
+        self._weapon_shoot_cooldown = 0.112 # 535 RPM
+        self._reload_time = 2.39
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Automatic'
+
+
+        self._img = self.load_sprites('MP40')
+        self.load_sound('Upgraded')
+        self.load_reload_sound('MP40')  
+
+
+class Porters_X2_Ray_Gun(Weapon):
+    def __init__(self, x, y):
+        super().__init__(x, y)
+
+        self._magazine_size = 20
+        self._rest_of_ammo = 160
+        self._current_magazine_bullets = self._magazine_size
+        
+        self._max_magazine_size = self._magazine_size
+        self._max_rest_of_ammo = self._rest_of_ammo
+
+
+        self._damage = 1500
+        self._default_dmg = self._damage
+        self._penetration = 1
+        
+        self._weapon_shoot_cooldown = 0.331 # 181 RPM
+        self._reload_time = 3
+        self._reload_cooldown = self._reload_time
+        self._firemode = 'Automatic'
+
+
+        self._img = self.load_sprites('RayGun')
+        self.load_sound('RayGun')
+        self.load_reload_sound('RayGun')  

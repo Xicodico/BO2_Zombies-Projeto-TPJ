@@ -84,8 +84,6 @@ class Render():
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
             self.display.blit(rotate, rect)
 
-            """ pygame.draw.polygon(self.display, "white",
-                                self.triangle(screen_pos, PLAYER_RADIUS, player.get_rotation()), 0) """
 
             self.draw_weapon_shots(player.get_weapon(), camera)
 

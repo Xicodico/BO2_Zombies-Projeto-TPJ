@@ -33,13 +33,14 @@ class Player():
         self.__rotation = 0.0
         self.__camera = own_camera
 
-        self._weapon = Remington(x, y)
+        self._weapon = M1911(x, y)
         self._weapon.load_sprites(self._weapon.__class__.__name__.replace('_',''))
         self.__shooting = False
         self._moving = False
 
 
-        self._points = 500
+        self._points = 5000
+        self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100
         self._regen_timer = 0.0
@@ -242,6 +243,8 @@ class Player():
 
         else:
             self._points += points_to_add
+
+        self._points_to_render.append(points_to_add)
 
 
     # ------------------------------------------
