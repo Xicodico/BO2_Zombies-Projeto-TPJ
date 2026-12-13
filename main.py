@@ -36,7 +36,7 @@ def main():
     # ------------------------------------------
     # Load Map (Tiled .tmx) --------------------
     render = Render(SCREEN_SCALE,SCREEN_WIDTH,SCREEN_HEIGHT)
-    town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
+    town_map = pytmx.load_pygame(join('Assets', 'Maps', 'town.tmx'))
 
 
     # ---------------------------------------

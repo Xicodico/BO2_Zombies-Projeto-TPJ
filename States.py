@@ -80,6 +80,17 @@ class Playing(GameState):
 
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
+
+            px, py = player.get_position()
+            tile = (int(px // 32), int(py // 32))
+            if tile in gameObj._lava:
+                player._lava_timer -= gameObj.get_dt()
+                if player._lava_timer <= 0:
+                    player.set_health(player.get_health() - gameObj._lava[tile])
+                    player.blood_hit(BLOOD_LAVA_ATTACK, BLOOD_LAVA_DECAY)
+                    player._lava_timer = LAVA_DAMAGE_INTERVAL
+            else:
+                player._lava_timer = 0
             gameObj.distance_to_interactable(player)
             
             if player._interacted:
@@ -246,6 +257,7 @@ class Attack(ZombieState):
         if(zmb._attack_cooldown == 0):
             p = zmb._closeToPlayer["player"]
             p.set_health(p.get_health() - 50)
+            p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
             zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
 
         #rotate sprites

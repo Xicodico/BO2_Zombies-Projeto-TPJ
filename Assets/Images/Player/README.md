@@ -11,8 +11,8 @@ Same hazmat-suit agent for every player. Only the suit colour changes:
 
 ![preview](preview.png)
 
-The body has **no weapon**. The gun is a separate layer from `WeaponImages/InHand/` drawn on top
-(see `WeaponImages/README.md`), so any player can hold any gun.
+The body has **no weapon**. The gun is a separate layer from `Assets/Images/Weapons/InHand/` drawn on top
+(see `Assets/Images/Weapons/README.md`), so any player can hold any gun.
 
 Each sheet has **2 rows × 7 frames, 64 × 64 px** each:
 

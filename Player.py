@@ -1,4 +1,5 @@
 import pygame
+import random
 
 from ShotSystem import Weapon
 from WeaponsList import M1911, Remington
@@ -49,7 +50,13 @@ class Player():
         self._current_perks_UI: set[pygame.Surface] = set([])   
 
         self._current_magics:  dict[str,float] = {}
-        self._current_magics_UI: dict[str,pygame.Surface] = {} 
+        self._current_magics_UI: dict[str,pygame.Surface] = {}
+
+        self._blood_image = None
+        self._blood_timer = 0.0
+        self._blood_attack = 0.0
+        self._blood_decay = 0.0
+        self._lava_timer = 0.0
 
 
     # -------------------------------------------
@@ -154,6 +161,12 @@ class Player():
         self._health = health
         print(self._health)
 
+    def blood_hit(self, attack: float, decay: float) -> None:
+        self._blood_image = random.choice(['Effect_11', 'Veins_1'])
+        self._blood_timer = 0.0
+        self._blood_attack = attack
+        self._blood_decay = decay
+
 
     # -------------------------------------------
     # Increase Velocity -------------------------
@@ -249,6 +262,8 @@ class Player():
 
 
     def update(self, dt: float, walls, angled) -> None:
+
+        self._blood_timer += dt
 
         if self._regen_timer > 0:
             self._regen_timer -= dt

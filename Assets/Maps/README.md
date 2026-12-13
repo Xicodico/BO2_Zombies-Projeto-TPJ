@@ -87,7 +87,7 @@ import pytmx
 from os.path import join
 
 # after pygame.display.set_mode(...)
-town_map = pytmx.load_pygame(join('Maps', 'town.tmx'))
+town_map = pytmx.load_pygame(join('Assets', 'Maps', 'town.tmx'))
 
 for layer in town_map.visible_layers:
     if isinstance(layer, pytmx.TiledTileLayer):
