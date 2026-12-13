@@ -23,7 +23,7 @@ class Magic():
         self._original_magic_timer = self._magic_timer
         self._picked = False
 
-        path = join('SoundEffects','Magic_Sound_Effects','COD' + self.__class__.__name__.replace('_','') + '.mp3')
+        path = join('Assets','Sounds','Magic_Sound_Effects','COD' + self.__class__.__name__.replace('_','') + '.mp3')
         self._sound = pygame.mixer.Sound(path)
 
 
