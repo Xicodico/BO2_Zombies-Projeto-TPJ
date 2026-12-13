@@ -23,7 +23,9 @@ from constants import (
     WAVE_POS_Y,
     MAGIC_POS_X,
     MAGIC_POS_Y,
-    MAGIC_RENDER_SIZE
+    MAGIC_RENDER_SIZE,
+    BLOOD_HEALTH_THRESHOLD,
+    BLOOD_DROPS_CYCLE
 )
 
 from os.path import join
@@ -46,14 +48,14 @@ class HUD(UI):
         self.font_weapon_name = pygame.font.Font(pygame.font.get_default_font(), FONT_WEAPON_NAME_SIZE)
         self.font_wave = pygame.font.SysFont('Agency FB', FONT_WAVE_SIZE)
 
-        self.red_vignette = pygame.image.load(
-            join('CVersion', 'assets', 'RedVignette.png')
-        ).convert_alpha()
-        self._vignette_alpha = None
-
-
-
-        self._point_floating_counter = 0
+        size = (SCREEN_WIDTH, SCREEN_HEIGHT)
+        path = 'UI/HUD/Images/Blood Vignette/'
+        self.blood_images = {
+            'Effect_11': pygame.transform.scale(pygame.image.load(path + 'Effect_11.png'), size),
+            'Veins_1': pygame.transform.scale(pygame.image.load(path + 'Veins_1.png'), size),
+        }
+        self.blood_blur = pygame.transform.scale(pygame.image.load(path + 'Blood_Blur_1.png'), size)
+        self.blood_drops = pygame.transform.scale(pygame.image.load(path + 'Blood_Drops.png'), size)
 
 
     def draw(
@@ -63,30 +65,32 @@ class HUD(UI):
         round_number: int,
         scale: int = 1,
     ) -> None:
+        if player.get_health() < BLOOD_HEALTH_THRESHOLD:
+            alpha = 255 * (1 - player.get_health() / BLOOD_HEALTH_THRESHOLD)
+            self.blood_blur.set_alpha(int(alpha))
+            surface.blit(self.blood_blur, (0, 0))
 
-        health = player.get_health()
-        if health <= 25:
-            alpha = 220
-        elif health <= 50:
-            alpha = 150
-        elif health <= 75:
-            alpha = 75
-        else:
-            alpha = 0
+            half = BLOOD_DROPS_CYCLE / 2
+            t = pygame.time.get_ticks() / 1000 % BLOOD_DROPS_CYCLE
+            if t < half:
+                pulse = t / half
+            else:
+                pulse = (BLOOD_DROPS_CYCLE - t) / half
+            self.blood_drops.set_alpha(int(alpha * pulse))
+            surface.blit(self.blood_drops, (0, 0))
 
-        if alpha:
-            if self.red_vignette.get_size() != surface.get_size():
-                self.red_vignette = pygame.transform.scale(
-                    self.red_vignette,
-                    surface.get_size(),
-                )
-                self._vignette_alpha = None
-            if self._vignette_alpha != alpha:
-                self.red_vignette.set_alpha(alpha)
-                self._vignette_alpha = alpha
-            surface.blit(self.red_vignette, (0, 0))
+        if player._blood_image:
+            t = player._blood_timer
+            if t < player._blood_attack:
+                alpha = t / player._blood_attack
+            else:
+                alpha = 1 - (t - player._blood_attack) / player._blood_decay
+            if alpha > 0:
+                image = self.blood_images[player._blood_image]
+                image.set_alpha(int(255 * alpha))
+                surface.blit(image, (0, 0))
 
-        points = self.font_points.render(str(player.get_points()), True, 'whitesmoke')
+        points =self.font_points.render(str(player.get_points()), True, 'whitesmoke')
         surface.blit(points, dest=(POINTS_POS_X * scale, POINTS_POS_Y * scale))
 
         weapon = player.get_weapon()

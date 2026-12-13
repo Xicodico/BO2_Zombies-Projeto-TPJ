@@ -46,13 +46,13 @@ class Mystery_Box(Interactable):
         self._randomize_counter =  0    # Segundo entre frames das armas que são mostradas pela mystery box
                                         # Temos 60 frames por segundo aproximadamente por isso, demora 60 * x segundos
 
-        path = join('SoundEffects','MysteryBox.mp3')
+        path = join('Assets','Sounds','MysteryBox.mp3')
         self._sound_box = pygame.mixer.Sound(path)
 
-        path = join('SoundEffects','BuySound.mp3')
+        path = join('Assets','Sounds','BuySound.mp3')
         self._sound_buy = pygame.mixer.Sound(path)
 
-        path = join('SoundEffects','TeddySound.mp3')
+        path = join('Assets','Sounds','TeddySound.mp3')
         self._sound_teddy= pygame.mixer.Sound(path)
         self._sound_teddy.set_volume(0.7)
 
@@ -90,7 +90,7 @@ class Mystery_Box(Interactable):
             self._random_name = list_of_weapons[0].__name__.replace('_','')
 
 
-        self._random_ui = pygame.image.load(f"WeaponImages/UI/{self._random_name}_UI.png").convert_alpha()
+        self._random_ui = pygame.image.load(f"Assets/Images/Weapons/UI/{self._random_name}_UI.png").convert_alpha()
         self._random_ui = pygame.transform.scale_by(self._random_ui, 0.4)
         return self._random_ui
 

@@ -14,7 +14,7 @@ class Perks(Interactable):
                             # que acabou de apanhar
 
 
-        path = join('SoundEffects','Machine_Jingle',self.__class__.__name__.replace('_','') + '_Jingle.mp3')
+        path = join('Assets','Sounds','Machine_Jingle',self.__class__.__name__.replace('_','') + '_Jingle.mp3')
         self._sound = pygame.mixer.Sound(path)
 
         self._channel = self._sound.play(loops=-1)
@@ -81,7 +81,7 @@ class Jugger_Nog(Perks):
 
         self.set_cost(2500)
 
-        path = join('PerkImages','UI','JuggerNog_UI.png')
+        path = join('UI','HUD','Images','Perks','JuggerNog_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):
@@ -96,7 +96,7 @@ class Speed_Cola(Perks):
 
         self.set_cost(3000)
 
-        path = join('PerkImages','UI','SpeedCola_UI.png')
+        path = join('UI','HUD','Images','Perks','SpeedCola_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):
@@ -111,7 +111,7 @@ class Quick_Revive(Perks):
 
         self.set_cost(1500)
 
-        path = join('PerkImages','UI','QuickRevive_UI.png')
+        path = join('UI','HUD','Images','Perks','QuickRevive_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):
@@ -124,7 +124,7 @@ class Double_Tap(Perks):
 
         self.set_cost(2000)
 
-        path = join('PerkImages','UI','DoubleTap_UI.png')
+        path = join('UI','HUD','Images','Perks','DoubleTap_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):
@@ -138,7 +138,7 @@ class Stamina_Up(Perks):
 
         self.set_cost(2000)
 
-        path = join('PerkImages','UI','StaminaUp_UI.png')
+        path = join('UI','HUD','Images','Perks','StaminaUp_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):

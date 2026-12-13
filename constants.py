@@ -19,10 +19,21 @@ PLAYER_HOLD_NUMBER = 15
 PLAYER_REGEN_DELAY = 5
 PLAYER_REGEN_TIME = 10
 
-PLAYER_SPRITES = ["PlayerImages/CDC_Agent_Blue.png",
-                  "PlayerImages/CDC_Agent_Orange.png",
-                  "PlayerImages/CDC_Agent_White.png",
-                  "PlayerImages/CDC_Agent_Yellow.png"]
+LAVA_DAMAGE = 15
+LAVA_CRACK_DAMAGE = 5
+LAVA_DAMAGE_INTERVAL = 1
+
+BLOOD_HEALTH_THRESHOLD = 60
+BLOOD_DROPS_CYCLE = 4
+BLOOD_HIT_ATTACK = 0.05
+BLOOD_HIT_DECAY = 0.4
+BLOOD_LAVA_ATTACK = 0.15
+BLOOD_LAVA_DECAY = 0.25
+
+PLAYER_SPRITES = ["Assets/Images/Player/CDC_Agent_Blue.png",
+                  "Assets/Images/Player/CDC_Agent_Orange.png",
+                  "Assets/Images/Player/CDC_Agent_White.png",
+                  "Assets/Images/Player/CDC_Agent_Yellow.png"]
 PLAYER_SPRITE_STATES = {"IDLE" : [0],
                          "WALK" : [1, 2, 3, 4],
                          "SHOOT": [5],
@@ -39,11 +50,11 @@ MAX_DEAD_ZOMBIES = 18
 ZOMBIE_SPAWN_DELAY_MIN = 3
 ZOMBIE_SPAWN_DELAY_MAX = 5
 
-ZOMBIE_SPRITES = ["ZombieImages/Zombie_Walker_1.png",
-                  "ZombieImages/Zombie_Walker_2.png",
-                  "ZombieImages/Zombie_Walker_3.png",
-                  "ZombieImages/Zombie_Brute.png",
-                  "ZombieImages/Zombie_Burned.png"]
+ZOMBIE_SPRITES = ["Assets/Images/Zombies/Zombie_Walker_1.png",
+                  "Assets/Images/Zombies/Zombie_Walker_2.png",
+                  "Assets/Images/Zombies/Zombie_Walker_3.png",
+                  "Assets/Images/Zombies/Zombie_Brute.png",
+                  "Assets/Images/Zombies/Zombie_Burned.png"]
 ZOMBIE_SPRITE_STATES = {"WALK" : [0, 1, 2],
                         "ATTACK" : [4, 5],
                         "DEAD" : [6]

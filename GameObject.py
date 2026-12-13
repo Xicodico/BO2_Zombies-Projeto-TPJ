@@ -7,7 +7,7 @@ from Interactable import Interactable
 from Door import Door
 from Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
-from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX, PLAYER_RADIUS, MAGIC_RENDER_SIZE
+from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX, PLAYER_RADIUS, MAGIC_RENDER_SIZE, LAVA_DAMAGE, LAVA_CRACK_DAMAGE
 from math import sqrt, pow
 from os.path import join
 from States import GameState, Paused, Playing, Finish
@@ -32,7 +32,7 @@ class GameObject():
 
         self._dead_zombies: list[Zombie] = []
         self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
-        path = join('SoundEffects','Round_End.mp3')
+        path = join('Assets','Sounds','Round_End.mp3')
         self._round_end_sound = pygame.mixer.Sound(path)
 
         # -----------------------------------------
@@ -48,6 +48,15 @@ class GameObject():
         self._opened_zones: set[str] = set()
         
         self._angled = [(o.x, o.y, o.width, o.height, o.rotation) for o in collision if o.rotation or hasattr(o, 'points')]
+
+        self._lava = {}
+        for layer_name in ('Cracks', 'Ground'):
+            for x, y, gid in town_map.get_layer_by_name(layer_name).iter_data():
+                props = town_map.get_tile_properties_by_gid(gid)
+                if props and props.get('hazard') == 'lava':
+                    self._lava[(x, y)] = LAVA_DAMAGE
+                elif props and props.get('hazard') == 'lava_crack':
+                    self._lava[(x, y)] = LAVA_CRACK_DAMAGE
         
 
         # ------------------------------------------

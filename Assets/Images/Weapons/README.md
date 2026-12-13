@@ -14,8 +14,8 @@
 
 Each player sprite is two layers on the same 64 × 64 grid:
 
-1. the **body** frame from `PlayerImages/CDC_Agent_<colour>.png`, in the row for the weapon's grip;
-2. the **weapon** frame from `WeaponImages/InHand/<weapon>.png`, with the **same frame index**,
+1. the **body** frame from `Assets/Images/Player/CDC_Agent_<colour>.png`, in the row for the weapon's grip;
+2. the **weapon** frame from `Assets/Images/Weapons/InHand/<weapon>.png`, with the **same frame index**,
    drawn at (0, 0) on top of the body. It includes the gloves, so the hands hold the gun.
 
 Weapon sheets have the same 7 frames as the bodies:

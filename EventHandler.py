@@ -78,7 +78,7 @@ class Close_MysteryBox_Event(Command):
 class Round_Over(Command):
     def execute(self, gameObj: GameObject):
         gameObj._round += 1
-        path = join('SoundEffects','Round_Begin.mp3')
+        path = join('Assets','Sounds','Round_Begin.mp3')
         self._sound = pygame.mixer.Sound(path)
         self._sound.play()
         pygame.time.set_timer(ROUND_START, int(round(self._sound.get_length()*1000)), loops=1)

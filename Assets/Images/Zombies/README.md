@@ -22,7 +22,7 @@ Suggested collision radius: Walker about 18 px, Burned about 16 px, Brute about 
   they belong to) in the `Spawns` layer.
 
 ```python
-sheet = pygame.image.load(join('ZombieImages', 'Zombie_Brute.png')).convert_alpha()
+sheet = pygame.image.load(join('Assets', 'Images', 'Zombies', 'Zombie_Brute.png')).convert_alpha()
 size = sheet.get_height()                    # 64, or 80 for the Brute
 frames = [sheet.subsurface((i * size, 0, size, size)) for i in range(sheet.get_width() // size)]
 ```

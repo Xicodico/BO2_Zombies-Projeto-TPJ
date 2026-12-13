@@ -130,17 +130,17 @@ class Weapon():
 
 
     def load_sprites(self, name: str) -> None:
-        sheet = pygame.image.load(f"WeaponImages/InHand/{name}.png").convert_alpha()
+        sheet = pygame.image.load(f"Assets/Images/Weapons/InHand/{name}.png").convert_alpha()
         self._frames = [sheet.subsurface((i * 64, 0, 64, 64)) for i in range(7)]
         self._img = self._frames[0]
-        ui = pygame.image.load(f"WeaponImages/UI/{name}_UI.png").convert_alpha()
+        ui = pygame.image.load(f"Assets/Images/Weapons/UI/{name}_UI.png").convert_alpha()
 
     
     def load_sound(self, name: str) -> None:
-        self._sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Shot/{name}.ogg')
+        self._sound = pygame.mixer.Sound(f'Assets/Sounds/Weapon_Shot/{name}.ogg')
 
     def load_reload_sound(self, name: str) -> None:
-        self._reload_sound = pygame.mixer.Sound(f'SoundEffects/Weapon_Reload/{name}.ogg')
+        self._reload_sound = pygame.mixer.Sound(f'Assets/Sounds/Weapon_Reload/{name}.ogg')
     
         
     def get_frame(self, index: int) -> pygame.Surface:

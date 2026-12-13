@@ -331,6 +331,101 @@
    <frame tileid="502" duration="260"/>
   </animation>
  </tile>
+ <tile id="370">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="371">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="372">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="373">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="374">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="375">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="376">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="377">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="378">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="379">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="380">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="381">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="382">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="383">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="384">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="385">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="386">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="387">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
+ <tile id="388">
+  <properties>
+   <property name="hazard" value="lava_crack"/>
+  </properties>
+ </tile>
  <tile id="437">
   <properties>
    <property name="hazard" value="lava"/>
