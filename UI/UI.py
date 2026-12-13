@@ -49,13 +49,23 @@ class HUD(UI):
         self.font_wave = pygame.font.SysFont('Agency FB', FONT_WAVE_SIZE)
 
         size = (SCREEN_WIDTH, SCREEN_HEIGHT)
-        path = 'UI/HUD/Images/Blood Vignette/'
+        path = join('UI', 'HUD', 'Images', 'Blood Vignette')
         self.blood_images = {
-            'Effect_11': pygame.transform.scale(pygame.image.load(path + 'Effect_11.png'), size),
-            'Veins_1': pygame.transform.scale(pygame.image.load(path + 'Veins_1.png'), size),
+            name: pygame.transform.scale(
+                pygame.image.load(join(path, f'{name}.png')).convert_alpha(),
+                size,
+            )
+            for name in ('Effect_11', 'Veins_1')
         }
-        self.blood_blur = pygame.transform.scale(pygame.image.load(path + 'Blood_Blur_1.png'), size)
-        self.blood_drops = pygame.transform.scale(pygame.image.load(path + 'Blood_Drops.png'), size)
+        self.blood_blur = pygame.transform.scale(
+            pygame.image.load(join(path, 'Blood_Blur_1.png')).convert_alpha(),
+            size,
+        )
+        self.blood_drops = pygame.transform.scale(
+            pygame.image.load(join(path, 'Blood_Drops.png')).convert_alpha(),
+            size,
+        )
+        self._blood_blur_alpha = None
 
 
     def draw(
@@ -65,9 +75,20 @@ class HUD(UI):
         round_number: int,
         scale: int = 1,
     ) -> None:
-        if player.get_health() < BLOOD_HEALTH_THRESHOLD:
-            alpha = 255 * (1 - player.get_health() / BLOOD_HEALTH_THRESHOLD)
-            self.blood_blur.set_alpha(int(alpha))
+        health = player.get_health()
+        if health <= 25:
+            alpha = 220
+        elif health <= 50:
+            alpha = 150
+        elif health <= BLOOD_HEALTH_THRESHOLD:
+            alpha = 75
+        else:
+            alpha = 0
+
+        if alpha:
+            if self._blood_blur_alpha != alpha:
+                self.blood_blur.set_alpha(alpha)
+                self._blood_blur_alpha = alpha
             surface.blit(self.blood_blur, (0, 0))
 
             half = BLOOD_DROPS_CYCLE / 2
