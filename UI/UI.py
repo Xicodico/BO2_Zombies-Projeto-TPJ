@@ -28,6 +28,8 @@ from constants import (
     BLOOD_DROPS_CYCLE
 )
 
+from os.path import join
+
 
 class UI():
     def __init__(self):
@@ -99,12 +101,14 @@ class HUD(UI):
         )
         surface.blit(weapon_name, dest=(scale * WEAPON_POS_X, scale * WEAPON_POS_Y))
 
+
         ammo = self.font_bullet_count.render(
             f'{weapon.get_curr_magazine()} / {weapon.get_rest_ammo()}',
             True,
             'whitesmoke',
         )
         surface.blit(ammo, dest=(scale * BULLET_COUNT_POS_X, scale * BULLET_COUNT_POS_Y))
+
 
         for counter, perk in enumerate(player._current_perks_UI):
             image = pygame.transform.scale(
@@ -131,6 +135,19 @@ class HUD(UI):
                     scale * MAGIC_POS_Y,
                 ),
             )     
+
+        if player._points_to_render:
+            self._point_floating_counter += 1
+            points_to_add = self.font_points.render('+' + str(player._points_to_render[0]), True, 'gold2')
+            surface.blit(points_to_add, dest=(POINTS_POS_X * scale - FONT_POINTS_SIZE - self._point_floating_counter,
+                                       POINTS_POS_Y * scale - FONT_POINTS_SIZE - self._point_floating_counter))
+
+            if self._point_floating_counter >= 15:
+                player._points_to_render.pop(0)
+                self._point_floating_counter = 0
+
+        else:
+            self._point_floating_counter = 0
 
         wave = self.font_wave.render(f'{round_number}', True, 'red3')
         surface.blit(wave, dest=(WAVE_POS_X, WAVE_POS_Y))
