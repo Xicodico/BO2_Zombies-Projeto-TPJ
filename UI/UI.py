@@ -163,7 +163,7 @@ class HUD(UI):
             surface.blit(points_to_add, dest=(POINTS_POS_X * scale - FONT_POINTS_SIZE - self._point_floating_counter,
                                        POINTS_POS_Y * scale - FONT_POINTS_SIZE - self._point_floating_counter))
 
-            if self._point_floating_counter >= 15:
+            if self._point_floating_counter >= 10:
                 player._points_to_render.pop(0)
                 self._point_floating_counter = 0
 
@@ -218,6 +218,21 @@ class PauseMenu(UI):
 
     def update(self):
         pass
+
+
+class Downed(UI):
+    def __init__(self):      
+        self.width, self.height = pygame.display.get_surface().get_size()
+        self.overlay = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
+    
+    def draw(self, surface: pygame.Surface):
+        #escurecer o jogo
+        self.overlay.fill((0, 0, 0, 160))
+        surface.blit(self.overlay, (0, 0))
+
+    def update(self):
+        pass
+
 
 class EndGame(UI):
     def __init__(self):

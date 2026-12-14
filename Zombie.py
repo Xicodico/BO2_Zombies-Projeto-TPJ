@@ -55,6 +55,13 @@ class Zombie():
                                                      size) for i in range(3)]
         self._anim = ZombieAnimation(frames)
         self._dead_frame = self._spriteSheet.subsurface(ZOMBIE_SPRITE_STATES["DEAD"][0] * size, 0, size, size)
+
+        if sprite == "Assets/Images/Zombies/Zombie_Burned.png":
+            self._zombie_speed = FASTER_ZOMBIE_SPEED
+
+        elif sprite == "Assets/Images/Zombies/Zombie_Brute.png":
+            self._zombie_speed = SLOWER_ZOMBIE_SPEED
+            self._health *= 1.5
         
         
         #for prototypes later........
@@ -98,6 +105,9 @@ class Zombie():
     def set_direction(self, direction) -> None:
         self._direction = direction
         self._velocity = 2*self._zombie_speed if self._is_sprinting else self._zombie_speed
+
+    def increase_speed(self) -> None:
+        self._zombie_speed = FASTER_ZOMBIE_SPEED
     
     #methods
     def mul_velocity(self, dt) -> tuple[float,float]:

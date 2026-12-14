@@ -7,7 +7,7 @@ import random
 
 from math import atan2
 from constants import *
-from UI.UI import PauseMenu, EndGame
+from UI.UI import PauseMenu, EndGame, Downed
 
 
 if TYPE_CHECKING:
@@ -121,7 +121,6 @@ class Playing(GameState):
         for zombie in gameObj._zombies:
             zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
 
-        for zombie in gameObj._zombies:
             if zombie.get_health() <= 0:
                 gameObj._dead_zombies.append(zombie)
 
@@ -135,6 +134,9 @@ class Playing(GameState):
 
         gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
 
+        if len(gameObj._zombies) == 1 and gameObj._zombies[0]._zombie_speed != FASTER_ZOMBIE_SPEED:
+            gameObj._zombies[0].increase_speed()
+
         while len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
             gameObj._dead_zombies.pop(0)
 
@@ -146,6 +148,22 @@ class Playing(GameState):
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
+            player = gameObj.get_players()[0]
+
+            if 'Quick_Revive' in player.get_perks():
+                player._downed_counter += 1
+                player._current_perks.remove('Quick_Revive')
+                player._current_perks_UI.remove('Quick_Revive')
+
+                print('Not dead yet')
+
+                if player._downed_counter >= 3:
+                    for interactable in gameObj._interactables:
+                        if interactable.__class__.__name__ == 'Quick_Revive':
+                            interactable.set_is_interactable(False)
+
+
+
             gameObj.set_state(Finish())
 
         if gameObj._zombies_to_spawn > 0:
@@ -157,6 +175,20 @@ class Playing(GameState):
             pygame.time.set_timer(ROUND_END, int(round(gameObj._round_end_sound.get_length()*1000*0.8)), loops=1)
             gameObj._spawned_powerups = 0
             gameObj.round_change_flag = True
+
+
+class Downed(GameState):
+    def __init__(self):
+        self.endGame = None
+
+    def enter(self, gameObj : GameObject):
+        self.endGame = EndGame()
+
+    def exit(self, gameObj : GameObject):
+        pass
+    
+    def update(self, gameObj : GameObject):
+        pass  
 
 
 class Finish(GameState):

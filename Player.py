@@ -34,7 +34,7 @@ class Player():
         self.__rotation = 0.0
         self.__camera = own_camera
 
-        self._weapon = M1911(x, y)
+        self._weapon = Remington(x, y)
         self._weapon.load_sprites(self._weapon.__class__.__name__.replace('_',''))
         self.__shooting = False
         self._moving = False
@@ -58,6 +58,9 @@ class Player():
         self._blood_attack = 0.0
         self._blood_decay = 0.0
         self._lava_timer = 0.0
+
+        self._downed = False
+        self._downed_counter = 0
 
 
     # -------------------------------------------
@@ -252,11 +255,9 @@ class Player():
 
     def add_points(self, points_to_add: int) -> None:
         if 'DoublePoints' in self._current_magics:
-            self._points += 2 * points_to_add
-
-        else:
-            self._points += points_to_add
-
+            points_to_add *= 2
+ 
+        self._points += points_to_add
         self._points_to_render.append(points_to_add)
 
 

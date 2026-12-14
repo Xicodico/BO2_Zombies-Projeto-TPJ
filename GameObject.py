@@ -4,6 +4,7 @@ import random
 from Player import Player
 from Zombie import Zombie
 from Interactable import Interactable
+from Perks import Quick_Revive
 from Door import Door
 from Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
