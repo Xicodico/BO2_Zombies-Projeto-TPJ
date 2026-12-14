@@ -14,7 +14,7 @@ class PackAPunch(Interactable):
         self.set_cost(5000)
         self._list_of_weapons: list[type[Weapon]] = [Mustang_and_Sally, Refitted_870, Actuated_Neutralizer_94000, The_Afterburner, Porters_X2_Ray_Gun]
 
-        path = join('SoundEffects',self.__class__.__name__.replace('_','') + '.mp3')
+        path = join('Assets','Sounds',self.__class__.__name__.replace('_','') + '.mp3')
         self._sound = pygame.mixer.Sound(path)
 
 
