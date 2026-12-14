@@ -19,7 +19,7 @@ class M1911(Weapon):
         self._penetration = 1
         
         
-        self._weapon_shoot_cooldown = 0.096 # 625 RPM
+        self._weapon_shoot_cooldown = 0.096 # 625 RPM -> 60/625
         self._reload_time = 1.63
         self._reload_cooldown = self._reload_time
         self._firemode = 'Semi-automatic'
@@ -47,7 +47,7 @@ class Remington(Weapon): # Remington 870 MCS
         self._penetration = 1
         self._bullet_lifetime = 0.4 # 0.5 segundos
         
-        self._weapon_shoot_cooldown = 0.75 # 80 RPM
+        self._weapon_shoot_cooldown = 0.75 # 80 RPM -> 60/80
         self._reload_time = 1.63
         self._reload_cooldown = self._reload_time
         self._firemode = 'Semi-automatic'
@@ -179,20 +179,20 @@ class Mustang_and_Sally(Weapon):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 8
-        self._rest_of_ammo = 80
+        self._magazine_size = 6
+        self._rest_of_ammo = 62
         self._current_magazine_bullets = self._magazine_size
 
         self._max_magazine_size = self._magazine_size
         self._max_rest_of_ammo = self._rest_of_ammo
 
-        self._damage = 20
+        self._damage = 1000
         self._default_dmg = self._damage
         self._penetration = 1
         
         
-        self._weapon_shoot_cooldown = 0.096 # 625 RPM
-        self._reload_time = 1.63
+        self._weapon_shoot_cooldown = 0.2 # 300 RPM
+        self._reload_time = 1.6
         self._reload_cooldown = self._reload_time
         self._firemode = 'Semi-automatic'
 
@@ -206,15 +206,15 @@ class Refitted_870(Remington):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 6
-        self._rest_of_ammo = 48
+        self._magazine_size = 10
+        self._rest_of_ammo = 70
         self._current_magazine_bullets = self._magazine_size
 
         self._max_magazine_size = self._magazine_size
         self._max_rest_of_ammo = self._rest_of_ammo
 
 
-        self._damage = 310
+        self._damage = 600
         self._default_dmg = self._damage
         self._penetration = 1
         self._bullet_lifetime = 0.4 # 0.5 segundos
@@ -235,15 +235,15 @@ class Actuated_Neutralizer_94000(Weapon):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 30
-        self._rest_of_ammo = 300
+        self._magazine_size = 50
+        self._rest_of_ammo = 600
         self._current_magazine_bullets = self._magazine_size
 
         self._max_magazine_size = self._magazine_size
         self._max_rest_of_ammo = self._rest_of_ammo
 
 
-        self._damage = 97
+        self._damage = 180
         self._default_dmg = self._damage
         self._penetration = 3
         
@@ -262,14 +262,14 @@ class The_Afterburner(Weapon):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 32
-        self._rest_of_ammo = 192
+        self._magazine_size = 64
+        self._rest_of_ammo = 256
         self._current_magazine_bullets = self._magazine_size
 
         self._max_magazine_size = self._magazine_size
         self._max_rest_of_ammo = self._rest_of_ammo
 
-        self._damage = 85
+        self._damage = 160
         self._default_dmg = self._damage
         self._penetration = 3
         
@@ -288,8 +288,8 @@ class Porters_X2_Ray_Gun(Weapon):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        self._magazine_size = 20
-        self._rest_of_ammo = 160
+        self._magazine_size = 40
+        self._rest_of_ammo = 200
         self._current_magazine_bullets = self._magazine_size
         
         self._max_magazine_size = self._magazine_size
