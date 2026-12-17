@@ -6,7 +6,7 @@ from WeaponsList import M1911, Remington
 from Animation import PlayerAnimation
 from Camera import Camera
 
-from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
+from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_SPRITE_STATES, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
 
 
 class Player():
@@ -26,6 +26,10 @@ class Player():
                                                                         0,
                                                                         PLAYER_SPRITE_FRAME,
                                                                         PLAYER_SPRITE_FRAME)])
+        self._dead_frame = self._spriteSheet.subsurface(PLAYER_SPRITE_STATES["DEAD"][0] * PLAYER_SPRITE_FRAME, 0,
+                                                        PLAYER_SPRITE_FRAME, PLAYER_SPRITE_FRAME)
+        self._downed_frame = self._spriteSheet.subsurface(PLAYER_SPRITE_STATES["DOWNED"][0] * PLAYER_SPRITE_FRAME, 0,
+                                                          PLAYER_SPRITE_FRAME, PLAYER_SPRITE_FRAME)
         self._shoot_timer = 0.0
         self.__direction: tuple[int,int] = (0,0)
         self.__velocity = 0.0

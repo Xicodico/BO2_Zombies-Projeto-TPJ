@@ -37,7 +37,8 @@ PLAYER_SPRITES = ["Assets/Images/Player/CDC_Agent_Blue.png",
 PLAYER_SPRITE_STATES = {"IDLE" : [0],
                          "WALK" : [1, 2, 3, 4],
                          "SHOOT": [5],
-                         "DEAD" : [6]
+                         "DEAD" : [7],
+                         "DOWNED" : [8]
                          }
 PLAYER_SPRITE_FRAME = 64 
 
@@ -49,6 +50,9 @@ MAX_ALIVE_ZOMBIES = 24
 MAX_DEAD_ZOMBIES = 18
 ZOMBIE_SPAWN_DELAY_MIN = 3
 ZOMBIE_SPAWN_DELAY_MAX = 5
+ZOMBIE_WANDER_RUN_CHANCE = 0.4
+ZOMBIE_WANDER_TURN_MIN = 1.0
+ZOMBIE_WANDER_TURN_MAX = 3.0
 
 ZOMBIE_SPRITES = ["Assets/Images/Zombies/Zombie_Walker_1.png",
                   "Assets/Images/Zombies/Zombie_Walker_2.png",

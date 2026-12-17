@@ -78,7 +78,8 @@ class Render():
             frame = player._animation.image().copy()
             wep = player.get_weapon()
             gun_index = 5 if player._shoot_timer > 0 else 0
-            frame.blit(wep.get_frame(gun_index), (0, 0))
+            if player.get_health() > 0:
+                frame.blit(wep.get_frame(gun_index), (0, 0))
             rotate = pygame.transform.rotate(frame, -player.get_rotation())
 
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
@@ -166,8 +167,9 @@ class Render():
 
         
         self.draw_zombies(game_object._dead_zombies, game_object, players[0].get_camera())
+        self.draw_players([p for p in players if p.get_health() <= 0])
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
-        self.draw_players(players)
+        self.draw_players([p for p in players if p.get_health() > 0])
 
         if interactables:
             self.draw_interactable(interactables, players[0].get_camera())
