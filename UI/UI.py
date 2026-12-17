@@ -1,5 +1,5 @@
 import pygame
-from Player import Player
+from Entities.Player import Player
 from constants import (
     BULLET_COUNT_POS_X,
     BULLET_COUNT_POS_Y,

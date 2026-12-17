@@ -2,9 +2,9 @@ import pygame
 import random
 
 from os.path import join
-from Interactable import Interactable
-from Player import Player
-from WeaponsList import *
+from Interactables.Interactable import Interactable
+from Entities.Player import Player
+from Weapons.WeaponsList import *
 
 
 MYSTERYBOX_END = pygame.USEREVENT + 1

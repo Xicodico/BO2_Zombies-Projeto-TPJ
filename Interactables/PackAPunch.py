@@ -1,9 +1,9 @@
 import pygame
 
 from os.path import join
-from Interactable import Interactable
-from Player import Player
-from WeaponsList import Weapon, Mustang_and_Sally, Refitted_870, Actuated_Neutralizer_94000, The_Afterburner, Porters_X2_Ray_Gun
+from Interactables.Interactable import Interactable
+from Entities.Player import Player
+from Weapons.WeaponsList import Weapon, Mustang_and_Sally, Refitted_870, Actuated_Neutralizer_94000, The_Afterburner, Porters_X2_Ray_Gun
 
 
 class PackAPunch(Interactable):

@@ -1,10 +1,10 @@
 import pygame
 import random
 
-from ShotSystem import Weapon
-from WeaponsList import M1911, Remington
-from Animation import PlayerAnimation
-from Camera import Camera
+from Weapons.ShotSystem import Weapon
+from Weapons.WeaponsList import M1911, Remington
+from Graphics.Animation import PlayerAnimation
+from Graphics.Camera import Camera
 
 from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_SPRITE_STATES, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
 

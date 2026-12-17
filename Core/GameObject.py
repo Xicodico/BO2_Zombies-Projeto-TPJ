@@ -1,16 +1,16 @@
 import pygame
 import random
 
-from Player import Player
-from Zombie import Zombie
-from Interactable import Interactable
-from Door import Door
-from Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
+from Entities.Player import Player
+from Entities.Zombie import Zombie
+from Interactables.Interactable import Interactable
+from Interactables.Door import Door
+from PowerUps.Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
 from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX, PLAYER_RADIUS, MAGIC_RENDER_SIZE, LAVA_DAMAGE, LAVA_CRACK_DAMAGE
 from math import sqrt, pow
 from os.path import join
-from States import GameState, Paused, Playing, Finish
+from Core.States import GameState, Paused, Playing, Finish
 from UI.UI import HUD
 
 class GameObject():

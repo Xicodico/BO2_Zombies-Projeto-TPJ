@@ -2,9 +2,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from Player import Player
-    from MysteryBox import Mystery_Box
-    from GameObject import GameObject
+    from Entities.Player import Player
+    from Interactables.MysteryBox import Mystery_Box
+    from Core.GameObject import GameObject
     
 
 import pygame
@@ -13,8 +13,8 @@ from math import atan2
 
 
 from constants import PI, PLAYER_HOLD_NUMBER
-from Camera import Camera
-from States import Playing, Paused, Finish
+from Graphics.Camera import Camera
+from Core.States import Playing, Paused, Finish
 
 # -------------------------------------------
 # Custom Events -----------------------------

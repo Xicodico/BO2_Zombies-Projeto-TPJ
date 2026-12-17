@@ -5,20 +5,20 @@ from typing import TYPE_CHECKING
 import pygame
 import pytmx
 
-from ShotSystem import Shot, Weapon
-from Player import Player
-from Zombie import Zombie
-from Interactable import Interactable
-from Camera import Camera
-from Magic import Magic
+from Weapons.ShotSystem import Shot, Weapon
+from Entities.Player import Player
+from Entities.Zombie import Zombie
+from Interactables.Interactable import Interactable
+from Graphics.Camera import Camera
+from PowerUps.Magic import Magic
 
 
-from MysteryBox import Mystery_Box
+from Interactables.MysteryBox import Mystery_Box
 
 if TYPE_CHECKING:
-    from GameObject import GameObject
+    from Core.GameObject import GameObject
 
-from States import Paused, Playing, Finish
+from Core.States import Paused, Playing, Finish
 from UI.UI import HUD
 
 

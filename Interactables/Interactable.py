@@ -1,6 +1,6 @@
 import pygame
 
-from Player import Player
+from Entities.Player import Player
 
 class Interactable():
     def __init__(self, x:float, y:float, rotation:float, width:int, height:int):

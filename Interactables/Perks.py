@@ -1,8 +1,8 @@
 import pygame
 
 from os.path import join
-from Interactable import Interactable
-from Player import Player
+from Interactables.Interactable import Interactable
+from Entities.Player import Player
 from constants import FASTER_PLAYER_SPEED, PERK_HEARABLE_DISTANCE, PERK_CONSTANT_HEARING_DISTANCE
 
 

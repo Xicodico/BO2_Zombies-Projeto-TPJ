@@ -3,15 +3,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pygame
-from Animation import ZombieAnimation
+from Graphics.Animation import ZombieAnimation
 from constants import *
-from FSM import FSM
-from States import ZombieState, Chase, Attack, Dead, Wandering
+from Core.FSM import FSM
+from Core.States import ZombieState, Chase, Attack, Dead, Wandering
 import random
-from Magic import Magic
+from PowerUps.Magic import Magic
 
 if TYPE_CHECKING:
-    from Player import Player
+    from Entities.Player import Player
 
 chase, attack, dead, wandering = Chase(), Attack(), Dead(), Wandering()
 rules = {

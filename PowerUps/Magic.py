@@ -1,6 +1,6 @@
 import pygame
 
-from Player import Player
+from Entities.Player import Player
 
 from os.path import join
 
@@ -10,7 +10,7 @@ class Magic():
         self._y = y
 
 
-        path = join('CVersion','assets','powerups',self.__class__.__name__.lower() + '.png')
+        path = join('Assets','Images','PowerUps',self.__class__.__name__.lower() + '.png')
         self._image = pygame.image.load(path)
         self._image = pygame.transform.scale_by(self._image, 1.25)
 
@@ -84,7 +84,7 @@ class Insta_Kill(Magic):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        path = join('CVersion','assets','powerups','hud', 'insta_kill.png')
+        path = join('Assets','Images','PowerUps','HUD', 'insta_kill.png')
         self._symbol = pygame.image.load(path)
 
 
@@ -101,7 +101,7 @@ class Double_Points(Magic):
     def __init__(self, x, y):
         super().__init__(x, y)
 
-        path = join('CVersion','assets','powerups','hud', 'double_points.png')
+        path = join('Assets','Images','PowerUps','HUD', 'double_points.png')
         self._symbol = pygame.image.load(path)
 
 

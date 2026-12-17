@@ -12,8 +12,8 @@ from UI.UI import PauseMenu, EndGame
 
 
 if TYPE_CHECKING:
-    from GameObject import GameObject
-    from Zombie import Zombie
+    from Core.GameObject import GameObject
+    from Entities.Zombie import Zombie
     
 ROUND_START = pygame.USEREVENT + 2
 ROUND_END = pygame.USEREVENT + 3

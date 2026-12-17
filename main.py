@@ -6,17 +6,17 @@ from os.path import join
 
 
 # Import de atores no jogo -----------------
-from Player import Player
-from Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Speed_Cola
-from MysteryBox import Mystery_Box
-from PackAPunch import PackAPunch
-from Door import Door
+from Entities.Player import Player
+from Interactables.Perks import Jugger_Nog, Stamina_Up, Quick_Revive, Speed_Cola
+from Interactables.MysteryBox import Mystery_Box
+from Interactables.PackAPunch import PackAPunch
+from Interactables.Door import Door
 
 # Import de funcionalidades do jogo ---------------
-from GameObject import GameObject
-from EventHandler import InputHandler
-from Render import Render
-from Camera import Camera
+from Core.GameObject import GameObject
+from Core.EventHandler import InputHandler
+from Graphics.Render import Render
+from Graphics.Camera import Camera
 
 # Import de constantes ----------------------
 from constants import SCREEN_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, PLAYER_SPRITES 

@@ -1,6 +1,6 @@
 import pygame
-from Player import Player
-from Interactable import Interactable
+from Entities.Player import Player
+from Interactables.Interactable import Interactable
 
 from os.path import join
 

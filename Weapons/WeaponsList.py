@@ -1,6 +1,6 @@
 import pygame
 
-from ShotSystem import *
+from Weapons.ShotSystem import *
 
 
 class M1911(Weapon):
