@@ -149,7 +149,21 @@ class Playing(GameState):
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
-            gameObj.set_state(GameOverWander())
+            player = gameObj.get_players()[0]
+
+            if 'Quick_Revive' in player.get_perks():
+                player._downed_counter += 1
+                player._current_perks.clear()
+                player._current_perks_UI.clear()
+
+                if player._downed_counter >= 3:
+                    for interactable in gameObj._interactables:
+                        if interactable.__class__.__name__ == 'Quick_Revive':
+                            interactable.set_is_interactable(False)
+
+            else:
+                gameObj.set_state(GameOverWander())
+
             return
 
         if gameObj._zombies_to_spawn > 0:

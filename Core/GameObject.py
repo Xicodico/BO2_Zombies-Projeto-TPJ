@@ -149,13 +149,13 @@ class GameObject():
         px , py = player.get_position()
 
         for interactable in self._interactables:
-            if interactable.get_is_interactable():
-  
-                ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
-                        interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
-                distance = sqrt( pow( px-ix , 2) + pow( py-iy , 2) )
+            ix, iy = ( interactable.get_position()[0] + interactable.get_draw_size()[0]/2,
+                    interactable.get_position()[1] + interactable.get_draw_size()[1]/2)
 
+            distance = sqrt( pow( px-ix , 2) + pow( py-iy , 2) )
+
+            if interactable.get_is_interactable() and interactable.__class__.__name__ not in player._current_perks:
                 if distance <= PLAYER_INTERACT_DISTANCE:
                     interactable.set_show_text(True)
 
@@ -167,8 +167,8 @@ class GameObject():
                 else:
                     interactable.set_show_text(False)
 
-                if interactable.has_sound():
-                    interactable.change_volume(distance)
+            if interactable.has_sound():
+                interactable.change_volume(distance)
 
 
     # ----------------------------------------

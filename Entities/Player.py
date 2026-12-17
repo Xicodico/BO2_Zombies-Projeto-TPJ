@@ -6,7 +6,13 @@ from Weapons.WeaponsList import M1911, Remington
 from Graphics.Animation import PlayerAnimation
 from Graphics.Camera import Camera
 
-from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_SPRITE_STATES, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
+from constants import PLAYER_RADIUS, \
+                      NORMAL_PLAYER_SPEED, \
+                      SPRINT_MULTIPLIER, \
+                      PLAYER_SPRITE_FRAME,\
+                      PLAYER_SPRITE_STATES,\
+                      PLAYER_REGEN_DELAY,\
+                      PLAYER_REGEN_TIME
 
 
 class Player():
@@ -62,6 +68,9 @@ class Player():
         self._blood_attack = 0.0
         self._blood_decay = 0.0
         self._lava_timer = 0.0
+
+        self._downed = False
+        self._downed_counter = 0
 
 
     # -------------------------------------------
@@ -132,7 +141,7 @@ class Player():
 
     def set_direction(self, direction) -> None:
         self.__direction = direction
-        self.__velocity = 1.35*self._player_speed if self.__is_sprinting else self._player_speed
+        self.__velocity = SPRINT_MULTIPLIER * self._player_speed if self.__is_sprinting else self._player_speed
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
@@ -164,7 +173,6 @@ class Player():
         else:
             self._max_health = health
         self._health = health
-        print(self._health)
 
     def blood_hit(self, attack: float, decay: float) -> None:
         self._blood_image = random.choice(['Effect_11', 'Veins_1'])
