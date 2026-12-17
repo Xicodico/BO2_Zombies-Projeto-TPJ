@@ -171,7 +171,7 @@ class InputHandler():
                 if isinstance(gameObj.get_state(), Playing):
                     self.__pressed_keys.clear()
                     gameObj.set_state(Paused())
-                else:
+                elif isinstance(gameObj.get_state(), Paused):
                     self.__pressed_keys.clear()
                     gameObj.set_state(Playing())
 

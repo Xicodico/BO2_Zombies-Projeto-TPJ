@@ -6,19 +6,22 @@ import pygame
 from Animation import ZombieAnimation
 from constants import *
 from FSM import FSM
-from States import ZombieState, Chase, Attack, Dead
+from States import ZombieState, Chase, Attack, Dead, Wandering
 import random
 from Magic import Magic
 
 if TYPE_CHECKING:
     from Player import Player
 
-chase, attack, dead = Chase(), Attack(), Dead()
+chase, attack, dead, wandering = Chase(), Attack(), Dead(), Wandering()
 rules = {
      (chase, "attack"): attack,
      (attack, "chase"): chase,
      (chase, "die"): dead,
      (attack, "die"): dead,
+     (chase, "wander"): wandering,
+     (attack, "wander"): wandering,
+     (wandering, "die"): dead,
 }
 
 class Zombie():
@@ -33,6 +36,8 @@ class Zombie():
         self._angled = []
         self._zombies = []
         self._attack_cooldown = 0
+        self._wander_dir = (0.0, 0.0)
+        self._wander_timer = 0.0
         self._health = health
         self._radius = ZOMBIE_RADIUS
         self._isRunning = False
@@ -158,8 +163,16 @@ class Zombie():
             else:
                 self._attack_cooldown -= dt
 
+        all_dead = True
+        for p in players:
+            if p.get_health() > 0:
+                all_dead = False
+                break
+
         if self._health <= 0:
             self._fsm.tick("die")
+        elif all_dead:
+            self._fsm.tick("wander")
         elif self._closeToPlayer["close"] == True:
             self._fsm.tick("attack")
         else:

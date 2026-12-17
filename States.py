@@ -5,7 +5,8 @@ from typing import TYPE_CHECKING
 import pygame
 import random
 
-from math import atan2
+from math import atan2, cos, sin, radians
+from os.path import join
 from constants import *
 from UI.UI import PauseMenu, EndGame
 
@@ -146,7 +147,8 @@ class Playing(GameState):
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
-            gameObj.set_state(Finish())
+            gameObj.set_state(GameOverWander())
+            return
 
         if gameObj._zombies_to_spawn > 0:
             gameObj.spawn_zombie(gameObj.get_dt())
@@ -171,6 +173,36 @@ class Finish(GameState):
     
     def update(self, gameObj : GameObject):
         pass
+
+class GameOverWander(GameState):
+    def __init__(self):
+        self.timer = 0
+        self.sound = None
+
+    def enter(self, gameObj : GameObject):
+        for player in gameObj.get_players():
+            player.set_direction((0,0))
+            player.set_shooting(False)
+            player._shoot_timer = 0
+            player._animation._frames = [player._dead_frame]
+            player._animation.set_frame(0)
+
+        path = join('Assets','Sounds','game_over.mp3')
+        self.sound = pygame.mixer.Sound(path)
+        self.sound.play()
+        self.timer = self.sound.get_length()
+
+    def exit(self, gameObj : GameObject):
+        pass
+
+    def update(self, gameObj : GameObject):
+        dt = gameObj.get_dt()
+        for zombie in gameObj._zombies:
+            zombie.update(dt, gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
+
+        self.timer -= dt
+        if self.timer <= 0:
+            gameObj.set_state(Finish())
 
 #zombie states
 
@@ -282,15 +314,29 @@ class Dead(ZombieState):
 class Wandering(ZombieState):
     def __init__(self):
         pass
-    
-    def enter(self, zmb):
-        pass
 
-    def exit(self, zmb):
-        pass
+    def enter(self, zmb: Zombie):
+        zmb._is_sprinting = random.random() < ZOMBIE_WANDER_RUN_CHANCE
+        self.new_heading(zmb)
 
-    def update(self, zmb):
-        pass
+    def exit(self, zmb: Zombie):
+        zmb._is_sprinting = False
+
+    def new_heading(self, zmb: Zombie):
+        angle = random.uniform(0, 360)
+        zmb._wander_dir = (cos(radians(angle)), sin(radians(angle)))
+        zmb._wander_timer = random.uniform(ZOMBIE_WANDER_TURN_MIN, ZOMBIE_WANDER_TURN_MAX)
+        zmb.set_rotation(angle - 90)
+        zmb.set_direction(zmb._wander_dir)
+
+    def update(self, zmb: Zombie):
+        zmb._wander_timer -= zmb._dt
+        before = zmb.get_position()
+        zmb.move(zmb._dt)
+        if zmb._is_sprinting:
+            zmb._anim.update(zmb._dt)
+        if zmb._wander_timer <= 0 or zmb.get_position() == before:
+            self.new_heading(zmb)
 
 class Distracted(ZombieState):
     def __init__(self):
