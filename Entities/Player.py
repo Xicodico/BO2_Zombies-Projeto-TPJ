@@ -12,7 +12,8 @@ from constants import PLAYER_RADIUS, \
                       PLAYER_SPRITE_FRAME,\
                       PLAYER_SPRITE_STATES,\
                       PLAYER_REGEN_DELAY,\
-                      PLAYER_REGEN_TIME
+                      PLAYER_REGEN_TIME, \
+                      DOWN_TIME_SECONDS
 
 
 class Player():
@@ -70,7 +71,7 @@ class Player():
         self._lava_timer = 0.0
 
         self._downed = False
-        self._downed_counter = 0
+        self._downed_timer: float = 0
 
 
     # -------------------------------------------
@@ -285,6 +286,22 @@ class Player():
             self._regen_timer -= dt
         elif 0 < self._health < self._max_health:
             self._health = min(self._max_health, self._health + self._max_health / PLAYER_REGEN_TIME * dt)
+
+        elif self._health <= 0 and 'Quick_Revive' in self._current_perks:
+            self.set_direction((0,0))
+            self.set_shooting(False)
+            self._shoot_timer = 0
+            self._animation._frames = [self._dead_frame]
+            self._animation.set_frame(0)
+            self._downed_timer += dt
+
+            if self._downed_timer >= DOWN_TIME_SECONDS:
+                self._current_perks.clear()
+                self._current_perks_UI.clear()
+                self._current_magics.clear()
+                self._current_perks_UI.clear()
+                self._downed_timer = 0
+
 
         # Move related functions -------------------
         self.move(dt, walls, angled)
