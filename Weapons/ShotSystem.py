@@ -320,15 +320,9 @@ class Shot():
                 player_holding_weapon.add_points(10) # Damos 10 pontos por cada bala acertada
                 self.set_velocity(self.get_velocity() * (1 - 1/10))
 
-            if zombie.get_health() <= 0 and distance <= self.__radius + zombie.get_radius():
-
-                if self._money_index < len(self._money_list)-1:
-                    self._money_index += 1
-                else:
-                    self._money_index = 0
-
-                player_holding_weapon.add_points(self._money_list[self._money_index]) # No original são 50 a 100 pontos dependendo se foi um headshot
-                                                     # Logo fazemos um intermédio que é 10 antigos + 65 = 75
+            if zombie.get_health() <= 0:
+                    player_holding_weapon.add_points(65) # No original são 50 a 100 pontos dependendo se foi um headshot
+                                                         # Logo fazemos um intermédio que é 10 antigos + 65 = 75
 
                                     
 

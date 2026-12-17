@@ -256,12 +256,13 @@ class Player():
 
     def add_points(self, points_to_add: int) -> None:
         if 'DoublePoints' in self._current_magics:
-            self._points += 2 * points_to_add
+            points_to_add *= 2
 
-        else:
-            self._points += points_to_add
 
+        self._points += points_to_add
         self._points_to_render.append(points_to_add)
+        if len(self._points_to_render) >= 5:
+            self._points_to_render.pop(0)
 
 
     # ------------------------------------------

@@ -122,7 +122,6 @@ class Playing(GameState):
         for zombie in gameObj._zombies:
             zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
 
-        for zombie in gameObj._zombies:
             if zombie.get_health() <= 0:
                 gameObj._dead_zombies.append(zombie)
 
@@ -138,6 +137,9 @@ class Playing(GameState):
 
         while len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
             gameObj._dead_zombies.pop(0)
+
+        if len(gameObj._zombies) == 1 and gameObj._zombies[0]._zombie_speed != FASTER_ZOMBIE_SPEED:
+            gameObj._zombies[0].increase_speed()
 
 
 

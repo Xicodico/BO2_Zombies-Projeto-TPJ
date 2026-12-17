@@ -14,6 +14,7 @@ from constants import (
     PERK_RENDER_SIZE,
     POINTS_POS_X,
     POINTS_POS_Y,
+    POINT_RENDER_TIME,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     WEAPON_POS_X,
@@ -163,7 +164,7 @@ class HUD(UI):
             surface.blit(points_to_add, dest=(POINTS_POS_X * scale - FONT_POINTS_SIZE - self._point_floating_counter,
                                        POINTS_POS_Y * scale - FONT_POINTS_SIZE - self._point_floating_counter))
 
-            if self._point_floating_counter >= 15:
+            if self._point_floating_counter >= POINT_RENDER_TIME:
                 player._points_to_render.pop(0)
                 self._point_floating_counter = 0
 
