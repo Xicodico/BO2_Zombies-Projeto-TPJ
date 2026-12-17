@@ -123,6 +123,8 @@ class Zombie():
                 return True
 
         for p in players:
+            if p.get_health() <= 0:
+                continue
             if pygame.Vector2(pos).distance_to(p.get_position()) < rad + p.get_radius():
                 self._closeToPlayer["close"] = True
                 self._closeToPlayer["player"] = p
