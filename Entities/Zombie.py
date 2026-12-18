@@ -56,7 +56,7 @@ class Zombie():
 
         elif sprite == "Assets/Images/Zombies/Zombie_Brute.png":
             self._zombie_speed = SLOWER_ZOMBIE_SPEED
-            self._health *= 1.5
+            self._health *= 1.25
             
         self._position = (x,y)
         self._velocity = 0.0

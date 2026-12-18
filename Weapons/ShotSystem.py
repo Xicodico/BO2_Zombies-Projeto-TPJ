@@ -254,9 +254,6 @@ class Shot():
         self.__render_radius = SHOT_RADIUS
         self.__color = color
 
-        self._money_list = [43, 45, 80, 60, 72, 89, 74, 43, 54, 55, 78, 55, 81, 56, 54, 50, 74, 77, 69, 72, 54, 42, 52, 88, 40, 57]
-        self._money_index = 0
-
     # ------------------------------------
     # Getters ---------------------------
 

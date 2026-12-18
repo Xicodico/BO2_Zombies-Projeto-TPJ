@@ -5,6 +5,7 @@ from Entities.Player import Player
 from Entities.Zombie import Zombie
 from Interactables.Interactable import Interactable
 from Interactables.Door import Door
+from Interactables.PackAPunch import PackAPunch
 from PowerUps.Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
 from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX, PLAYER_RADIUS, MAGIC_RENDER_SIZE, LAVA_DAMAGE, LAVA_CRACK_DAMAGE
@@ -169,6 +170,10 @@ class GameObject():
 
             if interactable.has_sound():
                 interactable.change_volume(distance)
+
+            if isinstance(interactable, PackAPunch) and player._weapon.__class__ in interactable._list_of_weapons:
+                interactable.set_show_text(False)
+                interactable.set_is_interactable(False)
 
 
     # ----------------------------------------

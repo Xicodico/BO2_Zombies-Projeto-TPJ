@@ -52,7 +52,7 @@ class Player():
         self._moving = False
 
 
-        self._points = 500
+        self._points = 50000
         self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100

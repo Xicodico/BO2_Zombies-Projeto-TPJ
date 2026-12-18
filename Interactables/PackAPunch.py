@@ -17,7 +17,6 @@ class PackAPunch(Interactable):
         path = join('Assets','Sounds',self.__class__.__name__.replace('_','') + '.mp3')
         self._sound = pygame.mixer.Sound(path)
 
-
     # --------------------------------
     # Interact Function --------------
 
@@ -46,5 +45,4 @@ class PackAPunch(Interactable):
                 case 'Ray_Gun':
                     super().interact(player)
                     player.set_weapon(Porters_X2_Ray_Gun(x,y))
-
 

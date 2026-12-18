@@ -86,16 +86,20 @@ def main():
         doors.append(Door(obj_door.x, obj_door.y, obj_door.rotation, obj_door.width, obj_door.height,
                           obj_door.properties.get('cost'), obj_door.properties.get('opens_zone')))
 
-
-    # ---------------------------------------------------
-    # Game ----------------------------------------------
-
+    # ----------------------------------------
+    # Inicializar variáveis ------------------
+ 
     inputHandler = InputHandler()
     camera = Camera()
     interactables = perks + [mystery_box] + doors + [pack_a_punch]
     player = Player(player_spawns[0][0], player_spawns[0][1], PLAYER_SPRITES[0], camera)
     game_object = GameObject([player], interactables, town_map)
     
+
+    # ---------------------------------------------------
+    # Game ----------------------------------------------
+
+
     while game_object.running():
 
         # Handle the inputs -------------
