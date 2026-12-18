@@ -14,6 +14,7 @@ from constants import (
     PERK_RENDER_SIZE,
     POINTS_POS_X,
     POINTS_POS_Y,
+    POINT_RENDER_TIME,
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     WEAPON_POS_X,
@@ -38,6 +39,9 @@ class UI():
     def click(self, pos):
         pass
 
+
+# ---------------------------------------------------
+# Default HUD class to draw -------------------------
 
 class HUD(UI):
     def __init__(self):
@@ -68,13 +72,19 @@ class HUD(UI):
         self._blood_blur_alpha = None
 
 
-    def draw(
-        self,
-        surface: pygame.Surface,
-        player: Player,
-        round_number: int,
-        scale: int = 1,
-    ) -> None:
+
+        self.width, self.height = pygame.display.get_surface().get_size()
+        self.overlay = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
+
+    # ------------------------------------------------------
+    # What to draw in the UI if the player is alive -------
+
+    def draw_if_alive(self,
+                      surface: pygame.Surface,
+                      player: Player,
+                      round_number: int,
+                      scale: int = 1) -> None:
+
         health = player.get_health()
         if health <= 25:
             alpha = 220
@@ -111,25 +121,6 @@ class HUD(UI):
                 image.set_alpha(int(255 * alpha))
                 surface.blit(image, (0, 0))
 
-        points =self.font_points.render(str(player.get_points()), True, 'whitesmoke')
-        surface.blit(points, dest=(POINTS_POS_X * scale, POINTS_POS_Y * scale))
-
-        weapon = player.get_weapon()
-        weapon_name = self.font_weapon_name.render(
-            weapon.__class__.__name__.replace('_', ''),
-            True,
-            'whitesmoke',
-        )
-        surface.blit(weapon_name, dest=(scale * WEAPON_POS_X, scale * WEAPON_POS_Y))
-
-
-        ammo = self.font_bullet_count.render(
-            f'{weapon.get_curr_magazine()} / {weapon.get_rest_ammo()}',
-            True,
-            'whitesmoke',
-        )
-        surface.blit(ammo, dest=(scale * BULLET_COUNT_POS_X, scale * BULLET_COUNT_POS_Y))
-
 
         for counter, perk in enumerate(player._current_perks_UI):
             image = pygame.transform.scale(
@@ -161,18 +152,60 @@ class HUD(UI):
             self._point_floating_counter += 1
             points_to_add = self.font_points.render('+' + str(player._points_to_render[0]), True, 'gold2')
             surface.blit(points_to_add, dest=(POINTS_POS_X * scale - FONT_POINTS_SIZE - self._point_floating_counter,
-                                       POINTS_POS_Y * scale - FONT_POINTS_SIZE - self._point_floating_counter))
+                                    POINTS_POS_Y * scale - FONT_POINTS_SIZE - self._point_floating_counter))
 
-            if self._point_floating_counter >= 15:
+            if self._point_floating_counter >= POINT_RENDER_TIME:
                 player._points_to_render.pop(0)
                 self._point_floating_counter = 0
 
         else:
             self._point_floating_counter = 0
 
+
+    # --------------------------------------------------
+    # Standard draw function ---------------------------
+
+    def draw(
+        self,
+        surface: pygame.Surface,
+        player: Player,
+        round_number: int,
+        scale: int = 1,
+    ) -> None:
+
+        if player._downed:
+            self.overlay.fill((0, 0, 0, 70))
+            surface.blit(self.overlay, (0, 0))
+
+        else:
+            self.draw_if_alive(surface, player, round_number, scale)
+
+        points =self.font_points.render(str(player.get_points()), True, 'whitesmoke')
+        surface.blit(points, dest=(POINTS_POS_X * scale, POINTS_POS_Y * scale))
+
+        weapon = player.get_weapon()
+        weapon_name = self.font_weapon_name.render(
+            weapon.__class__.__name__.replace('_', ''),
+            True,
+            'whitesmoke',
+        )
+        surface.blit(weapon_name, dest=(scale * WEAPON_POS_X, scale * WEAPON_POS_Y))
+
+
+        ammo = self.font_bullet_count.render(
+            f'{weapon.get_curr_magazine()} / {weapon.get_rest_ammo()}',
+            True,
+            'whitesmoke',
+        )
+        surface.blit(ammo, dest=(scale * BULLET_COUNT_POS_X, scale * BULLET_COUNT_POS_Y))
+
+
         wave = self.font_wave.render(f'{round_number}', True, 'red3')
         surface.blit(wave, dest=(WAVE_POS_X, WAVE_POS_Y))
 
+
+# -------------------------------------------------------------
+# Pause Menu triggered  when ESC button is pressed -------------
 
 class PauseMenu(UI):
     def __init__(self):
@@ -218,6 +251,10 @@ class PauseMenu(UI):
 
     def update(self):
         pass
+
+
+# -------------------------------------------------
+# Game Over UI ------------------------------------
 
 class EndGame(UI):
     def __init__(self):

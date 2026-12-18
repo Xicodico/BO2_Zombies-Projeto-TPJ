@@ -41,7 +41,7 @@ class Perks(Interactable):
         return True
           
 
-    def change_volume(self, distance) -> None:
+    def change_volume(self, distance) -> None:        
         if distance > PERK_HEARABLE_DISTANCE:
             self._channel.set_volume(0.0)
             return
@@ -49,7 +49,7 @@ class Perks(Interactable):
         volume = (PERK_HEARABLE_DISTANCE - distance) / (
             PERK_HEARABLE_DISTANCE - PERK_CONSTANT_HEARING_DISTANCE
         )
-        volume = max(0.0, min(1.0, volume))
+        volume = max(0.0, min(1.0 * (1-int(not self._is_interactable)*0.9), volume))
         self._channel.set_volume(volume)
 
 
@@ -68,9 +68,7 @@ class Perks(Interactable):
             player.add_perk_UI(self.get_player_perk_image())
 
         
-        self._is_interactable = False
         self._show_text = False
-        self._channel.fadeout(5000)
         
 
 
@@ -110,12 +108,19 @@ class Quick_Revive(Perks):
         super().__init__(x, y, rotation, width, height)
 
         self.set_cost(1500)
+        self._number_of_uses = 0
 
         path = join('UI','HUD','Images','Perks','QuickRevive_UI.png')
         self._symbol = pygame.image.load(path)
 
     def interact(self, player):
         super().interact(player)
+        self._number_of_uses += 1
+
+        if self._number_of_uses >= 3:
+            self._is_interactable = False
+
+
 
 
 class Double_Tap(Perks):

@@ -82,6 +82,9 @@ class Playing(GameState):
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
 
+            if player._downed:
+                continue
+
             px, py = player.get_position()
             tile = (int(px // 32), int(py // 32))
             if tile in gameObj._lava:
@@ -122,7 +125,6 @@ class Playing(GameState):
         for zombie in gameObj._zombies:
             zombie.update(gameObj.get_dt(), gameObj.get_players(), gameObj._walls, gameObj._angled, gameObj._zombies)
 
-        for zombie in gameObj._zombies:
             if zombie.get_health() <= 0:
                 gameObj._dead_zombies.append(zombie)
 
@@ -139,6 +141,9 @@ class Playing(GameState):
         while len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
             gameObj._dead_zombies.pop(0)
 
+        if len(gameObj._zombies) == 1 and gameObj._zombies[0]._zombie_speed != FASTER_ZOMBIE_SPEED:
+            gameObj._zombies[0].increase_speed()
+
 
 
         # ------------------------------------------
@@ -147,7 +152,14 @@ class Playing(GameState):
         #in-wave logic
         #only 1 player for now
         if(gameObj.get_players()[0].get_health() <= 0):
-            gameObj.set_state(GameOverWander())
+            player = gameObj.get_players()[0]
+
+            if 'Quick_Revive' in player._current_perks:
+                return
+            
+            else:
+                gameObj.set_state(GameOverWander())
+
             return
 
         if gameObj._zombies_to_spawn > 0:
@@ -204,7 +216,8 @@ class GameOverWander(GameState):
         if self.timer <= 0:
             gameObj.set_state(Finish())
 
-#zombie states
+# --------------------------------------------------
+# Zombie states -----------------------------------
 
 #in black ops it works like
 # 1 - spawn 
@@ -288,9 +301,10 @@ class Attack(ZombieState):
         #attack player
         if(zmb._attack_cooldown == 0):
             p = zmb._closeToPlayer["player"]
-            p.set_health(p.get_health() - 50)
-            p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
-            zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
+            if not p._invicible:
+                p.set_health(p.get_health() - 50)
+                p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
+                zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
 
         #rotate sprites
         

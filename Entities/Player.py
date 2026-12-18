@@ -6,7 +6,15 @@ from Weapons.WeaponsList import M1911, Remington
 from Graphics.Animation import PlayerAnimation
 from Graphics.Camera import Camera
 
-from constants import PLAYER_RADIUS, NORMAL_PLAYER_SPEED, PLAYER_SPRITE_FRAME, PLAYER_SPRITE_STATES, PLAYER_REGEN_DELAY, PLAYER_REGEN_TIME
+from constants import PLAYER_RADIUS, \
+                      NORMAL_PLAYER_SPEED, \
+                      SPRINT_MULTIPLIER, \
+                      PLAYER_SPRITE_FRAME,\
+                      PLAYER_SPRITE_STATES,\
+                      PLAYER_REGEN_DELAY,\
+                      PLAYER_REGEN_TIME, \
+                      INVICIBLE_DURATION_SECONDS, \
+                      DOWN_TIME_SECONDS
 
 
 class Player():
@@ -44,7 +52,7 @@ class Player():
         self._moving = False
 
 
-        self._points = 5000
+        self._points = 500
         self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100
@@ -62,6 +70,12 @@ class Player():
         self._blood_attack = 0.0
         self._blood_decay = 0.0
         self._lava_timer = 0.0
+
+        self._downed = False
+        self._invicible = False
+        self._begin_invicible_timer = True
+        self._downed_timer: float = 0
+        self._invicible_timer: float = 0
 
 
     # -------------------------------------------
@@ -132,7 +146,7 @@ class Player():
 
     def set_direction(self, direction) -> None:
         self.__direction = direction
-        self.__velocity = 1.35*self._player_speed if self.__is_sprinting else self._player_speed
+        self.__velocity = SPRINT_MULTIPLIER * self._player_speed if self.__is_sprinting else self._player_speed
 
     def set_velocity(self, velocity) -> None:
         self.__velocity = velocity
@@ -164,7 +178,6 @@ class Player():
         else:
             self._max_health = health
         self._health = health
-        print(self._health)
 
     def blood_hit(self, attack: float, decay: float) -> None:
         self._blood_image = random.choice(['Effect_11', 'Veins_1'])
@@ -217,6 +230,10 @@ class Player():
 
 
     def move(self, dt, walls, angled) -> None:
+        if self._downed:
+            self._moving = False
+            return
+
         direction = self.mul_velocity(dt)
         x, y = self.__position
         if(not self._checkCollision((x + direction[0], y), walls, angled)):
@@ -256,12 +273,13 @@ class Player():
 
     def add_points(self, points_to_add: int) -> None:
         if 'DoublePoints' in self._current_magics:
-            self._points += 2 * points_to_add
+            points_to_add *= 2
 
-        else:
-            self._points += points_to_add
 
+        self._points += points_to_add
         self._points_to_render.append(points_to_add)
+        if len(self._points_to_render) >= 5:
+            self._points_to_render.pop(0)
 
 
     # ------------------------------------------
@@ -270,49 +288,90 @@ class Player():
 
     def update(self, dt: float, walls, angled) -> None:
 
-        self._blood_timer += dt
+        #print(f'self._current_perks: {self._current_perks} ; dt: {dt}\nself.health: {self._health} ; self._downed: {self._downed}\n')
 
         if self._regen_timer > 0:
             self._regen_timer -= dt
         elif 0 < self._health < self._max_health:
             self._health = min(self._max_health, self._health + self._max_health / PLAYER_REGEN_TIME * dt)
 
-        # Move related functions -------------------
-        self.move(dt, walls, angled)
 
-        if self._moving:
-            self._animation.update(dt)
+
+        if self._health <= 0 and 'Quick_Revive' in self._current_perks:
+            self._downed_timer += dt
+            self._downed = True
+
+
+            if self._downed_timer >= DOWN_TIME_SECONDS:
+                self._current_perks.clear()
+                self._current_perks_UI.clear()
+                self._downed = False
+                self._invicible = True
+                self._begin_invicible_timer = True
+                self._animation._frames = [self._spriteSheet.subsurface((i + 1) * PLAYER_SPRITE_FRAME,
+                                                0,
+                                                PLAYER_SPRITE_FRAME,
+                                                PLAYER_SPRITE_FRAME) for i in range(4)]
+                self._health = 100
+
+                
+
+        if self._begin_invicible_timer:
+            self._invicible_timer += dt
+
+            if self._invicible_timer >= INVICIBLE_DURATION_SECONDS:
+                self._invicible = False
+                self._invicible_timer = 0
+                self._downed_timer = 0
+                self._begin_invicible_timer = False
+
+        if self._downed:
+            self.set_direction((0,0))
+            self.set_shooting(False)
+            self._shoot_timer = 0
+            self._animation._frames = [self._downed_frame]
+            self._animation.set_frame(0)
+
         else:
-            self._animation.reset()
+
+            self._blood_timer += dt
+
+            # Move related functions -------------------
+            self.move(dt, walls, angled)
+
+            if self._moving:
+                self._animation.update(dt)
+            else:
+                self._animation.reset()
 
 
-        # Shoot related functions ---------------------
+            # Shoot related functions ---------------------
 
-        if self._shoot_timer > 0:
-            self._shoot_timer -= dt
-            self._shoot_animation.update(dt)
+            if self._shoot_timer > 0:
+                self._shoot_timer -= dt
+                self._shoot_animation.update(dt)
 
-        if self.__velocity - self._player_speed * dt > 0:
-            self.__velocity -= self._player_speed * dt * 5
-
-        else:
-            self.__velocity = 0
-
-
-        # Magic related functions --------------------
-
-        for magic_name in list(self._current_magics):
-            magic_timer = self._current_magics[magic_name]
-            
-            if magic_timer > 0:
-                self._current_magics[magic_name] -= dt
+            if self.__velocity - self._player_speed * dt > 0:
+                self.__velocity -= self._player_speed * dt * 5
 
             else:
-                if magic_name == 'InstaKill':
-                    self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
+                self.__velocity = 0
 
-                self._current_magics_UI.pop(magic_name)
-                self._current_magics.pop(magic_name)
+
+            # Magic related functions --------------------
+
+            for magic_name in list(self._current_magics):
+                magic_timer = self._current_magics[magic_name]
+                
+                if magic_timer > 0:
+                    self._current_magics[magic_name] -= dt
+
+                else:
+                    if magic_name == 'InstaKill':
+                        self.get_weapon().set_dmg(self.get_weapon().get_default_dmg())
+
+                    self._current_magics_UI.pop(magic_name)
+                    self._current_magics.pop(magic_name)
                 
         
         

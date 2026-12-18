@@ -22,6 +22,8 @@ rules = {
      (chase, "wander"): wandering,
      (attack, "wander"): wandering,
      (wandering, "die"): dead,
+     (wandering, 'attack'): attack,
+     (wandering, 'chase'): chase
 }
 
 class Zombie():
@@ -48,6 +50,14 @@ class Zombie():
         self._direction: tuple[int,int] = (0,0)
         self._velocity = 0.0
         self._sprite = sprite
+
+        if sprite == "Assets/Images/Zombies/Zombie_Burned.png":
+            self._zombie_speed = FASTER_ZOMBIE_SPEED
+
+        elif sprite == "Assets/Images/Zombies/Zombie_Brute.png":
+            self._zombie_speed = SLOWER_ZOMBIE_SPEED
+            self._health *= 1.5
+            
         self._position = (x,y)
         self._velocity = 0.0
         self.__rotation = 0.0
@@ -105,6 +115,10 @@ class Zombie():
         self._velocity = 2*self._zombie_speed if self._is_sprinting else self._zombie_speed
     
     #methods
+
+    def increase_speed(self) -> None:
+        self._zombie_speed = FASTER_ZOMBIE_SPEED
+
     def mul_velocity(self, dt) -> tuple[float,float]:
         return ( self._direction[0] * self._velocity * dt , \
                     self._direction[1] * self._velocity * dt)
@@ -123,13 +137,14 @@ class Zombie():
                 return True
 
         for p in players:
-            if pygame.Vector2(pos).distance_to(p.get_position()) < rad + p.get_radius():
-                self._closeToPlayer["close"] = True
-                self._closeToPlayer["player"] = p
-                return True
-            else:
-                self._closeToPlayer["close"] = False
-                self._closeToPlayer["player"] = None
+            if not p._downed:
+                if pygame.Vector2(pos).distance_to(p.get_position()) < rad + p.get_radius():
+                    self._closeToPlayer["close"] = True
+                    self._closeToPlayer["player"] = p
+                    return True
+                else:
+                    self._closeToPlayer["close"] = False
+                    self._closeToPlayer["player"] = None
 
         for z in zombies:
             if z is not self and z.get_health() > 0:
@@ -176,4 +191,4 @@ class Zombie():
         elif self._closeToPlayer["close"] == True:
             self._fsm.tick("attack")
         else:
-            self._fsm.tick("chase") 
+            self._fsm.tick("chase")

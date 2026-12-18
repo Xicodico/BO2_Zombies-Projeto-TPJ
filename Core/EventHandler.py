@@ -32,6 +32,8 @@ class Command():
 
 class LeftClick_Down(Command):
     def execute(self, player: Player):
+        if player._downed:
+            return
         player.set_shooting(True)
 
 
@@ -43,6 +45,8 @@ class LeftClick_Up(Command):
 
 class Mouse(Command):
     def execute(self, player: Player, mouse_pos: tuple[int,int], camera: Camera):
+        if player._downed:
+            return
         mouse_pos = (mouse_pos[0] + camera.x, mouse_pos[1] + camera.y)
         p_pos = player.get_position()
 
@@ -177,7 +181,7 @@ class InputHandler():
 
             if(isinstance(gameObj.get_state(), Playing)):
 
-                #commands while in playing state    
+                # Commands while in playing state    
                 # Shooting Action ------------------------------
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -230,7 +234,7 @@ class InputHandler():
                         command.execute(gameObj)
 
 
-        if(isinstance(gameObj.get_state(), Playing)):
+        if(isinstance(gameObj.get_state(), Playing)) and not player._downed:
             direction = (
                 int(pygame.K_d in self.__pressed_keys) - int(pygame.K_a in self.__pressed_keys),
                 int(pygame.K_s in self.__pressed_keys) - int(pygame.K_w in self.__pressed_keys),
