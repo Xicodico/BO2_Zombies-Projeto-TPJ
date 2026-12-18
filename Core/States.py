@@ -82,6 +82,9 @@ class Playing(GameState):
         for player in gameObj.get_players():
             player.update(gameObj.get_dt(), gameObj._walls, gameObj._angled)
 
+            if player._downed:
+                continue
+
             px, py = player.get_position()
             tile = (int(px // 32), int(py // 32))
             if tile in gameObj._lava:
@@ -151,16 +154,9 @@ class Playing(GameState):
         if(gameObj.get_players()[0].get_health() <= 0):
             player = gameObj.get_players()[0]
 
-            if 'Quick_Revive' in player.get_perks():
-                player._downed_counter += 1
-                player._current_perks.clear()
-                player._current_perks_UI.clear()
-
-                if player._downed_counter >= 3:
-                    for interactable in gameObj._interactables:
-                        if interactable.__class__.__name__ == 'Quick_Revive':
-                            interactable.set_is_interactable(False)
-
+            if 'Quick_Revive' in player._current_perks:
+                return
+            
             else:
                 gameObj.set_state(GameOverWander())
 
@@ -220,7 +216,8 @@ class GameOverWander(GameState):
         if self.timer <= 0:
             gameObj.set_state(Finish())
 
-#zombie states
+# --------------------------------------------------
+# Zombie states -----------------------------------
 
 #in black ops it works like
 # 1 - spawn 

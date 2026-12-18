@@ -50,7 +50,6 @@ class Perks(Interactable):
             PERK_HEARABLE_DISTANCE - PERK_CONSTANT_HEARING_DISTANCE
         )
         volume = max(0.0, min(1.0 * (1-int(not self._is_interactable)*0.9), volume))
-        print(volume)
         self._channel.set_volume(volume)
 
 
