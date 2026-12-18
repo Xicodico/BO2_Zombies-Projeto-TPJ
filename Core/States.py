@@ -301,9 +301,10 @@ class Attack(ZombieState):
         #attack player
         if(zmb._attack_cooldown == 0):
             p = zmb._closeToPlayer["player"]
-            p.set_health(p.get_health() - 50)
-            p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
-            zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
+            if not p._invicible:
+                p.set_health(p.get_health() - 50)
+                p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
+                zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
 
         #rotate sprites
         

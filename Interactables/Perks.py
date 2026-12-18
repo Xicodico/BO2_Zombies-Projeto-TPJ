@@ -68,7 +68,6 @@ class Perks(Interactable):
             player.add_perk_UI(self.get_player_perk_image())
 
         
-        self._is_interactable = False
         self._show_text = False
         
 
@@ -116,11 +115,12 @@ class Quick_Revive(Perks):
 
     def interact(self, player):
         super().interact(player)
+        self._number_of_uses += 1
 
         if self._number_of_uses >= 3:
             self._is_interactable = False
-        else:
-            self._is_interactable = True
+
+
 
 
 class Double_Tap(Perks):

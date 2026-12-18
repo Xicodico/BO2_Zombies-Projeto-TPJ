@@ -13,6 +13,7 @@ from constants import PLAYER_RADIUS, \
                       PLAYER_SPRITE_STATES,\
                       PLAYER_REGEN_DELAY,\
                       PLAYER_REGEN_TIME, \
+                      INVICIBLE_DURATION_SECONDS, \
                       DOWN_TIME_SECONDS
 
 
@@ -51,7 +52,7 @@ class Player():
         self._moving = False
 
 
-        self._points = 5000
+        self._points = 500
         self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100
@@ -71,7 +72,10 @@ class Player():
         self._lava_timer = 0.0
 
         self._downed = False
+        self._invicible = False
+        self._begin_invicible_timer = True
         self._downed_timer: float = 0
+        self._invicible_timer: float = 0
 
 
     # -------------------------------------------
@@ -290,7 +294,7 @@ class Player():
             self._regen_timer -= dt
         elif 0 < self._health < self._max_health:
             self._health = min(self._max_health, self._health + self._max_health / PLAYER_REGEN_TIME * dt)
-            self._downed_timer = 0
+
 
 
         if self._health <= 0 and 'Quick_Revive' in self._current_perks:
@@ -302,12 +306,24 @@ class Player():
                 self._current_perks.clear()
                 self._current_perks_UI.clear()
                 self._downed = False
+                self._invicible = True
+                self._begin_invicible_timer = True
                 self._animation._frames = [self._spriteSheet.subsurface((i + 1) * PLAYER_SPRITE_FRAME,
                                                 0,
                                                 PLAYER_SPRITE_FRAME,
                                                 PLAYER_SPRITE_FRAME) for i in range(4)]
                 self._health = 100
+
                 
+
+        if self._begin_invicible_timer:
+            self._invicible_timer += dt
+
+            if self._invicible_timer >= INVICIBLE_DURATION_SECONDS:
+                self._invicible = False
+                self._invicible_timer = 0
+                self._downed_timer = 0
+                self._begin_invicible_timer = False
 
         if self._downed:
             self.set_direction((0,0))
