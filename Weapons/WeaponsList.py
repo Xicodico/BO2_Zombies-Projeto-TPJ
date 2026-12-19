@@ -171,6 +171,25 @@ class Ray_Gun(Weapon):
         self.load_sound('RayGun')
         self.load_reload_sound('RayGun')
 
+        self._shot_color = 'green'
+
+    def shoot(self, player_pos, player_rot):
+        if self._current_magazine_bullets > 0:
+            shot = Shot(player_pos[0], player_pos[1], color=self._shot_color,
+                        dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime, explosion=True )
+            
+            shot_vector = pygame.Vector2(0,1)
+            vector_rotated = shot_vector.rotate(player_rot)
+
+            shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
+            self._bullets.append(shot)
+            self._current_magazine_bullets -= 1
+            if self._sound: self._sound.play()
+
+            return True
+
+        return False
+
 
 # ------------------------------------------------
 # Upgraded Weapons -------------------------------
@@ -200,6 +219,23 @@ class Mustang_and_Sally(Weapon):
         self._img = self.load_sprites('M1911')
         self.load_sound('Upgraded')
         self.load_reload_sound('M1911')
+
+    def shoot(self, player_pos, player_rot):
+        if self._current_magazine_bullets > 0:
+            shot = Shot(player_pos[0], player_pos[1], color='white',
+                        dmg=self._damage, penetration=self._penetration, lifetime=self._bullet_lifetime, explosion=True)
+            
+            shot_vector = pygame.Vector2(0,1)
+            vector_rotated = shot_vector.rotate(player_rot)
+
+            shot.set_velocity(vector_rotated * PLAYER_SHOOT_SPEED)
+            self._bullets.append(shot)
+            self._current_magazine_bullets -= 1
+            if self._sound: self._sound.play()
+
+            return True
+
+        return False
 
 
 class Refitted_870(Remington):
@@ -284,7 +320,7 @@ class The_Afterburner(Weapon):
         self.load_reload_sound('MP40')  
 
 
-class Porters_X2_Ray_Gun(Weapon):
+class Porters_X2_Ray_Gun(Ray_Gun):
     def __init__(self, x, y):
         super().__init__(x, y)
 
@@ -308,4 +344,6 @@ class Porters_X2_Ray_Gun(Weapon):
 
         self._img = self.load_sprites('RayGun')
         self.load_sound('RayGun')
-        self.load_reload_sound('RayGun')  
+        self.load_reload_sound('RayGun')
+
+        self._shot_color = 'crimson'

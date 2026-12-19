@@ -95,4 +95,4 @@ class Interactable():
 
     def interact(self, player: Player) -> None:
         player.set_points(player.get_points() - self._cost)
-        print(f'Interacted with  {self.__class__.__name__}')
+        #print(f'Interacted with  {self.__class__.__name__}')

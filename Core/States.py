@@ -110,14 +110,28 @@ class Playing(GameState):
                 player.shoot_anim(gameObj.get_dt())
 
             bullets = player._weapon._bullets
-            bullets[:] = [shot for shot in bullets if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, player, gameObj._zombies)]
+            alive_bullets = []
+            for shot in bullets:
+                if shot.update(gameObj.get_dt(), gameObj._walls, gameObj._angled, player, gameObj._zombies):
+                    alive_bullets.append(shot)
+                elif shot._exploding_shot:
+                    shot.explode(player, gameObj._zombies)
+                    gameObj._explosion_shots.append(shot)
 
+            bullets[:] = alive_bullets
 
             # ------------------------------------------
             # Magics -----------------------------------
 
             gameObj.magic_interaction(player)
-        
+
+        for shot in gameObj._explosion_shots:
+            shot.update_explosion(gameObj.get_dt())
+
+        gameObj._explosion_shots[:] = [
+            shot for shot in gameObj._explosion_shots
+            if shot._explosion_lifetime > 0
+        ]
 
 
         # -----------------------------------------
@@ -128,6 +142,9 @@ class Playing(GameState):
             if zombie.get_health() <= 0:
                 gameObj._dead_zombies.append(zombie)
 
+                if zombie._exploding_zombie:
+                    gameObj._exploded_zombies.append(zombie)
+
                 random_number = random.randrange(0,100)
                 if random_number <= gameObj._powerup_probability and \
                     gameObj._spawned_powerups < gameObj._powerup_limit:
@@ -137,6 +154,13 @@ class Playing(GameState):
                     gameObj._power_ups.append(random.choice(gameObj._power_ups_list)(z_x, z_y))
 
         gameObj._zombies[:] = [zombie for zombie in gameObj._zombies if zombie.get_health() > 0]
+
+        for exploded_zombie in gameObj._exploded_zombies:
+            if exploded_zombie._explosion_lifetime > 0:
+                exploded_zombie.explode(gameObj.get_dt(), gameObj.get_players())
+            else:
+                gameObj._exploded_zombies.remove(exploded_zombie)
+
 
         while len(gameObj._dead_zombies) > MAX_DEAD_ZOMBIES:
             gameObj._dead_zombies.pop(0)

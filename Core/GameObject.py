@@ -32,6 +32,7 @@ class GameObject():
                 self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
 
         self._dead_zombies: list[Zombie] = []
+        self._exploded_zombies: list[Zombie] = []
         self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
         path = join('Assets','Sounds','Round_End.mp3')
         self._round_end_sound = pygame.mixer.Sound(path)
@@ -73,6 +74,7 @@ class GameObject():
         self._powerup_limit = 4 # Há o limite de 4 powerups por ronda
 
         self.__players: list[Player] = players
+        self._explosion_shots = []
 
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
@@ -171,9 +173,13 @@ class GameObject():
             if interactable.has_sound():
                 interactable.change_volume(distance)
 
-            if isinstance(interactable, PackAPunch) and player._weapon.__class__ in interactable._list_of_weapons:
-                interactable.set_show_text(False)
-                interactable.set_is_interactable(False)
+            if isinstance(interactable, PackAPunch):
+                if player._weapon.__class__ in interactable._list_of_weapons:
+                    interactable.set_show_text(False)
+                    interactable.set_is_interactable(False)
+                else:
+                    interactable.set_is_interactable(True)
+            
 
 
     # ----------------------------------------

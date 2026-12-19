@@ -122,6 +122,11 @@ class HUD(UI):
                 surface.blit(image, (0, 0))
 
 
+        if player._exploded:
+            self.overlay.fill((255, 255, 255, 200))
+            surface.blit(self.overlay, (0, 0))
+
+
         for counter, perk in enumerate(player._current_perks_UI):
             image = pygame.transform.scale(
                 perk,

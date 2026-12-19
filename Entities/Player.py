@@ -2,7 +2,7 @@ import pygame
 import random
 
 from Weapons.ShotSystem import Weapon
-from Weapons.WeaponsList import M1911, Remington
+from Weapons.WeaponsList import M1911, Ray_Gun
 from Graphics.Animation import PlayerAnimation
 from Graphics.Camera import Camera
 
@@ -14,7 +14,8 @@ from constants import PLAYER_RADIUS, \
                       PLAYER_REGEN_DELAY,\
                       PLAYER_REGEN_TIME, \
                       INVICIBLE_DURATION_SECONDS, \
-                      DOWN_TIME_SECONDS
+                      DOWN_TIME_SECONDS, \
+                      BLIND_TIMER
 
 
 class Player():
@@ -46,7 +47,7 @@ class Player():
         self.__rotation = 0.0
         self.__camera = own_camera
 
-        self._weapon = M1911(x, y)
+        self._weapon = Ray_Gun(x, y)
         self._weapon.load_sprites(self._weapon.__class__.__name__.replace('_',''))
         self.__shooting = False
         self._moving = False
@@ -76,7 +77,8 @@ class Player():
         self._begin_invicible_timer = True
         self._downed_timer: float = 0
         self._invicible_timer: float = 0
-
+        self._exploded = False
+        self._blind_timer: float = BLIND_TIMER
 
     # -------------------------------------------
     # Getters -----------------------------------
@@ -335,6 +337,13 @@ class Player():
         else:
 
             self._blood_timer += dt
+
+            if self._exploded or self._blind_timer <= 0:
+                self._blind_timer -= dt
+
+                if self._blind_timer <= 0:
+                    self._exploded = False
+                    self._blind_timer = BLIND_TIMER
 
             # Move related functions -------------------
             self.move(dt, walls, angled)

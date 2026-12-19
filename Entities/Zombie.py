@@ -7,7 +7,6 @@ from Graphics.Animation import ZombieAnimation
 from constants import *
 from Core.FSM import FSM
 from Core.States import ZombieState, Chase, Attack, Dead, Wandering
-import random
 from PowerUps.Magic import Magic
 
 if TYPE_CHECKING:
@@ -43,6 +42,7 @@ class Zombie():
         self._health = health
         self._radius = ZOMBIE_RADIUS
         self._isRunning = False
+        self._exploding_zombie = False
         self._closeToPlayer = {
             "close": False,
             "player": None,
@@ -53,6 +53,7 @@ class Zombie():
 
         if sprite == "Assets/Images/Zombies/Zombie_Burned.png":
             self._zombie_speed = FASTER_ZOMBIE_SPEED
+            self._exploding_zombie = True
 
         elif sprite == "Assets/Images/Zombies/Zombie_Brute.png":
             self._zombie_speed = SLOWER_ZOMBIE_SPEED
@@ -70,7 +71,11 @@ class Zombie():
                                                      size) for i in range(3)]
         self._anim = ZombieAnimation(frames)
         self._dead_frame = self._spriteSheet.subsurface(ZOMBIE_SPRITE_STATES["DEAD"][0] * size, 0, size, size)
-        
+
+        self._explosion_radius = ZOMBIE_EXPLOSION_RADIUS
+        self._explosion_lifetime = ZOMBIE_EXPLOSION_LIFETIME_SECONDS
+        self._exploded = False
+
         
         #for prototypes later........
     """     def clone(self, x, y) -> "Zombie":
@@ -165,12 +170,31 @@ class Zombie():
          self._anim.update(dt)
 
 
+    def explode(self, dt, players):
+        self._explosion_lifetime -= dt
+
+        if self._explosion_lifetime >= 0:
+            for player in players:
+                px , py = player.get_position()
+
+                distance = ( (px - self._position[0])**2 + (py -self._position[1])**2 )**(1/2)
+                if distance <= ZOMBIE_EXPLOSION_RADIUS:
+                    if not player._invicible:
+                        player.set_health(player.get_health() - 50)
+                        player._exploded = True
+                        self._explosion_lifetime = 0
+
+
+
     def update(self, dt, players, walls, angled, zombies):
         self._players = players
         self._dt = dt
         self._walls = walls
         self._angled = angled
         self._zombies = zombies
+
+        if self._exploded:
+            self.explode(dt, players)
 
         if self._attack_cooldown != 0:
             if(self._attack_cooldown - dt < 0):
@@ -186,6 +210,9 @@ class Zombie():
 
         if self._health <= 0:
             self._fsm.tick("die")
+            if self._exploding_zombie:
+                self._exploded = True
+
         elif all_dead:
             self._fsm.tick("wander")
         elif self._closeToPlayer["close"] == True:
