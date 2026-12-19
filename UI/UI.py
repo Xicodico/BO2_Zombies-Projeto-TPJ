@@ -234,8 +234,7 @@ class PauseMenu(UI):
 
         btnW, btnH, gap = 160, 70, 20
         for i, (key, label) in enumerate([
-            ('resume', 'Resume'), 
-            ('settings', 'Settings'),
+            ('resume', 'Resume'),
             ('quit', 'Exit')]):
             rect = pygame.Rect(0, 0, btnW, btnH)
             rect.center = (self.width // 2, self.height // 2 + i * (btnH + gap))
