@@ -52,13 +52,25 @@ class Render():
         for shot in shots:
             shot_x, shot_y = shot.get_position()
             screen_pos = (shot_x - camera.x, shot_y - camera.y)
-            pygame.draw.circle(self.display, "white", center=screen_pos,
-                               radius=shot.get_radius(), width=SHOT_WIDTH)
+            pygame.draw.circle(self.display, shot.get_color(), center=screen_pos,
+                               radius=SHOT_RENDER_RADIUS, width=SHOT_WIDTH)
 
     def draw_weapon_shots(self, weapon: Weapon, camera: Camera) -> None:
         shots = weapon.get_bullets()
         if shots:
             self.draw_shot(shots, camera)
+
+    def draw_explosion_shots(self, shots: list[Shot], camera: Camera) -> None:
+        for shot in shots:
+            shot_x, shot_y = shot.get_position()
+            screen_pos = (shot_x - camera.x, shot_y - camera.y)
+            pygame.draw.circle(
+                self.display,
+                shot.get_color(),
+                center=screen_pos,
+                radius=shot._explosion_radius,
+                width=0,
+            )
 
     def draw_zombies(self, zombies: list[Zombie], gameObject, camera: Camera) -> None:
         for zombie in zombies:
@@ -68,6 +80,11 @@ class Render():
             rotate = pygame.transform.rotate(frame, -zombie.get_rotation())
             rect = rotate.get_rect(center=(px - camera.x, py - camera.y))
             self.display.blit(rotate, rect)
+
+            if zombie._explosion_lifetime > 0 and zombie._exploded:
+                pygame.draw.circle(self.display, 'darkorange1', \
+                                    center=(screen_pos.x,screen_pos.y), \
+                                    radius=zombie._explosion_radius, width=0)
 
     def draw_players(self, players: list[Player]) -> None:
         for player in players:
@@ -92,7 +109,7 @@ class Render():
                 pygame.draw.circle(self.display, 'darkolivegreen2',
                                  center=(screen_pos.x - PLAYER_RADIUS - 10, \
                                  screen_pos.y - PLAYER_RADIUS - 10)
-                                 , radius=SHOT_RADIUS*2, width=LINE_WIDTH)
+                                 , radius=SHOT_RADIUS, width=LINE_WIDTH)
 
     def draw_interactable(self, interactables: list[Interactable], camera: Camera):
         for interactable in interactables:
@@ -170,6 +187,7 @@ class Render():
         self.draw_players([p for p in players if p.get_health() <= 0])
         self.draw_zombies(game_object._zombies, game_object, players[0].get_camera())
         self.draw_players([p for p in players if p.get_health() > 0])
+        self.draw_explosion_shots(game_object._explosion_shots, players[0].get_camera())
 
         if interactables:
             self.draw_interactable(interactables, players[0].get_camera())

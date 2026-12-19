@@ -100,20 +100,16 @@ class Resume(Command):
     def execute(self, gameObj: GameObject):
         gameObj.set_state(Playing())
 
-class Settings(Command):
-    def execute(self, gameObj):
-        pass
-
 class Quit(Command):
-    def execute(self, gameObj):
+    def execute(self, gameObj: GameObject):
         for p in gameObj.get_players():
             p.set_player_running(False)
         #pygame.quit()
 
 #end game options
 class Restart(Command):
-    def execute(self, gameObj):
-        pass
+    def execute(self, gameObj: GameObject):
+        gameObj.restart_game()
 
 class InputHandler():
     def __init__(self):
@@ -129,8 +125,8 @@ class InputHandler():
 
         self.menu_commands = {
             'resume': Resume(),
-            'settings': Settings(),
-            'quit': Quit()
+            'quit': Quit(),
+            'restart': Restart()
         }
 
         self.__events = []

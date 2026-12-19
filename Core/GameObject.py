@@ -5,6 +5,7 @@ from Entities.Player import Player
 from Entities.Zombie import Zombie
 from Interactables.Interactable import Interactable
 from Interactables.Door import Door
+from Interactables.PackAPunch import PackAPunch
 from PowerUps.Magic import Magic, Nuke, Max_Ammo, Insta_Kill, Double_Points
 
 from constants import PLAYER_INTERACT_DISTANCE, ZOMBIE_SPRITES, MAX_ALIVE_ZOMBIES, ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX, PLAYER_RADIUS, MAGIC_RENDER_SIZE, LAVA_DAMAGE, LAVA_CRACK_DAMAGE
@@ -25,12 +26,14 @@ class GameObject():
         self._zombies: list[Zombie] = []
         self._zombies_to_spawn = 6
         self._zombie_spawns = []
+        self._town_map = town_map
 
         for obj_spawns in town_map.get_layer_by_name('Spawns'):
             if obj_spawns.type == "zombie_spawn":
                 self._zombie_spawns.append((obj_spawns.x, obj_spawns.y)) 
 
         self._dead_zombies: list[Zombie] = []
+        self._exploded_zombies: list[Zombie] = []
         self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
         path = join('Assets','Sounds','Round_End.mp3')
         self._round_end_sound = pygame.mixer.Sound(path)
@@ -72,6 +75,7 @@ class GameObject():
         self._powerup_limit = 4 # Há o limite de 4 powerups por ronda
 
         self.__players: list[Player] = players
+        self._explosion_shots = []
 
         self.__clock = pygame.time.Clock()
         self.__dt = 0.0
@@ -117,6 +121,38 @@ class GameObject():
 
     def set_zombies(self, zmb : list[Zombie]) -> None:
         self._zombies = zmb
+
+
+    # -------------------------------------------
+    # Restart Game -----------------------------
+
+    def restart_game(self) -> None:
+        self._round = 1
+        self.round_change_flag = False
+
+        self._zombies: list[Zombie] = []
+        self._zombies_to_spawn = 6
+        self._dead_zombies: list[Zombie] = []
+        self._exploded_zombies: list[Zombie] = []
+        self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
+
+        collision = self._town_map.get_layer_by_name('Collision')
+        doors = self._town_map.get_layer_by_name('Doors')
+        
+        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
+                       for o in collision if not o.rotation and not hasattr(o, 'points')] + \
+                    [pygame.Rect(d.x, d.y, d.width, d.height)  for d in doors]
+
+        self._opened_zones: set[str] = set()
+
+        self._power_ups: list[Magic] = []
+        self._spawned_powerups = 0
+        self._explosion_shots = []
+
+
+
+
+
     # ------------------------------------------
     # Game Running -----------------------------
 
@@ -169,6 +205,14 @@ class GameObject():
 
             if interactable.has_sound():
                 interactable.change_volume(distance)
+
+            if isinstance(interactable, PackAPunch):
+                if player._weapon.__class__ in interactable._list_of_weapons:
+                    interactable.set_show_text(False)
+                    interactable.set_is_interactable(False)
+                else:
+                    interactable.set_is_interactable(True)
+            
 
 
     # ----------------------------------------

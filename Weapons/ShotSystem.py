@@ -1,5 +1,7 @@
 import pygame
-from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED
+from constants import SHOT_RADIUS, PLAYER_SHOOT_SPEED, \
+                    SHOT_EXPLOSION_RADIUS, SHOT_RENDER_RADIUS, \
+                    SHOT_EXPLOSION_LIFETIME
 
 
 class Weapon():
@@ -241,21 +243,23 @@ class Weapon():
 
 
 class Shot():
-    def __init__(self, x: float, y: float, color: str, dmg: int, penetration: int, lifetime: float):
+    def __init__(self, x: float, y: float, color: str, dmg: int, penetration: int, lifetime: float, explosion = False):
         self.__position = (x,y)
         self.__velocity = (0,0)
 
         self.__damage = dmg
         self._penetration = penetration # Quantos zombies a arma deve penetrar
-        self.__radius = SHOT_RADIUS * 1.5
+        self.__radius = SHOT_RADIUS
+
+        self._exploding_shot = explosion
+        self._explosion_radius = SHOT_EXPLOSION_RADIUS
+        self._exploded = False
+        self._explosion_lifetime = 0.0
 
         self._lifetime = lifetime
 
-        self.__render_radius = SHOT_RADIUS
+        self.__render_radius = SHOT_RENDER_RADIUS
         self.__color = color
-
-        self._money_list = [43, 45, 80, 60, 72, 89, 74, 43, 54, 55, 78, 55, 81, 56, 54, 50, 74, 77, 69, 72, 54, 42, 52, 88, 40, 57]
-        self._money_index = 0
 
     # ------------------------------------
     # Getters ---------------------------
@@ -319,11 +323,27 @@ class Shot():
                 zombie.set_health(zombie.get_health() - self.__damage)
                 player_holding_weapon.add_points(10) # Damos 10 pontos por cada bala acertada
                 self.set_velocity(self.get_velocity() * (1 - 1/10))
+                return True
 
             if zombie.get_health() <= 0:
-                    player_holding_weapon.add_points(65) # No original são 50 a 100 pontos dependendo se foi um headshot
-                                                         # Logo fazemos um intermédio que é 10 antigos + 65 = 75
+                player_holding_weapon.add_points(65) # No original são 50 a 100 pontos dependendo se foi um headshot
+                                                      # Logo fazemos um intermédio que é 10 antigos + 65 = 75
+                return True
 
+        return False
+
+    def explode(self, player_holding_weapon, zombies) -> None:
+        self._exploded = True
+        self._explosion_lifetime = SHOT_EXPLOSION_LIFETIME
+
+        for zombie in zombies:
+            distance = pygame.Vector2(self.__position).distance_to(zombie.get_position())
+            if zombie.get_health() > 0 and distance <= self._explosion_radius:
+                zombie.set_health(zombie.get_health() - self.__damage)
+                player_holding_weapon.add_points(10)
+
+    def update_explosion(self, dt: float) -> None:
+        self._explosion_lifetime -= dt
                                     
 
     # -------------------------------
@@ -334,12 +354,22 @@ class Shot():
         self.__position = (self.__position[0] + self.__velocity[0] * dt, \
                             self.__position[1] + self.__velocity[1] * dt)
 
-        self._checkZombieHit(player_holding_weapon, zombies)
+        zombie_hit = self._checkZombieHit(
+            player_holding_weapon,
+            zombies,
+        )
+        collision = self._checkCollision(walls, angled)
+
+        if self._exploding_shot:
+            if self._lifetime:
+                self._lifetime -= dt
+
+            return not (zombie_hit or collision) and self._lifetime > 0
 
         if self._lifetime:
             self._lifetime -= dt
 
-            return not self._checkCollision(walls, angled) and (self._lifetime > 0)
+            return not collision and (self._lifetime > 0)
 
        
-        return not self._checkCollision(walls, angled)
+        return not collision

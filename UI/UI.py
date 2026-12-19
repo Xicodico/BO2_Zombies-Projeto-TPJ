@@ -122,6 +122,11 @@ class HUD(UI):
                 surface.blit(image, (0, 0))
 
 
+        if player._exploded:
+            self.overlay.fill((255, 255, 255, 200))
+            surface.blit(self.overlay, (0, 0))
+
+
         for counter, perk in enumerate(player._current_perks_UI):
             image = pygame.transform.scale(
                 perk,
@@ -229,8 +234,7 @@ class PauseMenu(UI):
 
         btnW, btnH, gap = 160, 70, 20
         for i, (key, label) in enumerate([
-            ('resume', 'Resume'), 
-            ('settings', 'Settings'),
+            ('resume', 'Resume'),
             ('quit', 'Exit')]):
             rect = pygame.Rect(0, 0, btnW, btnH)
             rect.center = (self.width // 2, self.height // 2 + i * (btnH + gap))

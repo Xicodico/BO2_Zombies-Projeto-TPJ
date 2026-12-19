@@ -17,7 +17,6 @@ class PackAPunch(Interactable):
         path = join('Assets','Sounds',self.__class__.__name__.replace('_','') + '.mp3')
         self._sound = pygame.mixer.Sound(path)
 
-
     # --------------------------------
     # Interact Function --------------
 
@@ -47,4 +46,13 @@ class PackAPunch(Interactable):
                     super().interact(player)
                     player.set_weapon(Porters_X2_Ray_Gun(x,y))
 
+
+            if 'Speed_Cola' in player.get_perks():
+                weapon = player.get_weapon()
+                weapon.set_reload_time(weapon.get_reload_time() * 0.5)
+                weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
+
+            if 'InstaKill' in player._current_magics:
+                weapon = player.get_weapon()
+                weapon.set_dmg(float('inf'))
 
