@@ -126,9 +126,13 @@ class GameObject():
     def build_walls(self) -> list[pygame.Rect]:
         collision = self._town_map.get_layer_by_name('Collision')
         doors = self._town_map.get_layer_by_name('Doors')
+        machines = self._town_map.get_layer_by_name('Machines')
+        boxes = self._town_map.get_layer_by_name('Mystery Box')
         return [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
                 if not o.rotation and not hasattr(o, 'points')] + \
-               [pygame.Rect(d.x, d.y, d.width, d.height) for d in doors]
+               [pygame.Rect(d.x, d.y, d.width, d.height) for d in doors] + \
+               [pygame.Rect(m.x, m.y, m.width, m.height) for m in machines] + \
+               [pygame.Rect(b.x, b.y, b.width, b.height) for b in boxes]
 
     def restart_game(self) -> None:
         self._round = 1
