@@ -42,11 +42,8 @@ class GameObject():
         # Colosions and doors ---------------------
 
         collision = town_map.get_layer_by_name('Collision')
-        doors = town_map.get_layer_by_name('Doors')
-        
-        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
-                       for o in collision if not o.rotation and not hasattr(o, 'points')] + \
-                    [pygame.Rect(d.x, d.y, d.width, d.height)  for d in doors]
+
+        self._walls = self.build_walls()
 
         self._opened_zones: set[str] = set()
         
@@ -126,6 +123,13 @@ class GameObject():
     # -------------------------------------------
     # Restart Game -----------------------------
 
+    def build_walls(self) -> list[pygame.Rect]:
+        collision = self._town_map.get_layer_by_name('Collision')
+        doors = self._town_map.get_layer_by_name('Doors')
+        return [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
+                if not o.rotation and not hasattr(o, 'points')] + \
+               [pygame.Rect(d.x, d.y, d.width, d.height) for d in doors]
+
     def restart_game(self) -> None:
         self._round = 1
         self.round_change_flag = False
@@ -136,12 +140,7 @@ class GameObject():
         self._exploded_zombies: list[Zombie] = []
         self._spawn_timers = [random.uniform(ZOMBIE_SPAWN_DELAY_MIN, ZOMBIE_SPAWN_DELAY_MAX) for _ in self._zombie_spawns]
 
-        collision = self._town_map.get_layer_by_name('Collision')
-        doors = self._town_map.get_layer_by_name('Doors')
-        
-        self._walls = [pygame.Rect(o.x, o.y, o.width, o.height) for o in collision
-                       for o in collision if not o.rotation and not hasattr(o, 'points')] + \
-                    [pygame.Rect(d.x, d.y, d.width, d.height)  for d in doors]
+        self._walls = self.build_walls()
 
         self._opened_zones: set[str] = set()
 
