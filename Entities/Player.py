@@ -47,13 +47,13 @@ class Player():
         self.__rotation = 0.0
         self.__camera = own_camera
 
-        self._weapon = Ray_Gun(x, y)
+        self._weapon = M1911(x, y)
         self._weapon.load_sprites(self._weapon.__class__.__name__.replace('_',''))
         self.__shooting = False
         self._moving = False
 
 
-        self._points = 50000
+        self._points = 500
         self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100
