@@ -56,6 +56,9 @@ class Player():
 
 <<<<<<< Updated upstream
         self._points = 500
+=======
+        self._points = PLAYER_START_POINTS
+>>>>>>> Stashed changes
         self._points_to_render: list[int] = []
         self._health = 100
         self._max_health = 100
