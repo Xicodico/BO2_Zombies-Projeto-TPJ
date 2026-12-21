@@ -179,18 +179,10 @@ class Weapon():
     # Reload ---------------------------------
 
     def reload(self):
-        if self._rest_of_ammo >= self._magazine_size or \
-            (self._current_magazine_bullets + self._magazine_size) > self._magazine_size:
-
-            self._rest_of_ammo += self._current_magazine_bullets - self._magazine_size
-            self._current_magazine_bullets = self._magazine_size
-
-        else:
-            self._current_magazine_bullets += self._rest_of_ammo              
-            self._rest_of_ammo = 0
-
-        if self._rest_of_ammo < 0:
-            self._rest_of_ammo = 0
+        needed = self._magazine_size - self._current_magazine_bullets
+        taken = min(needed, self._rest_of_ammo)
+        self._current_magazine_bullets += taken
+        self._rest_of_ammo -= taken
 
         self._reloading = False
         self._reload_cooldown = self._reload_time

@@ -173,14 +173,6 @@ class Mystery_Box(Interactable):
                 raise RuntimeError('Mystery Box reward is not a weapon class')
             
             player.set_weapon(self._chosen_weapon(*player.get_position()))
-            if 'Speed_Cola' in player.get_perks():
-                weapon = player.get_weapon()
-                weapon.set_reload_time(weapon.get_reload_time() * 0.5)
-                weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
-
-            if 'InstaKill' in player._current_magics:
-                weapon = player.get_weapon()
-                weapon.set_dmg(float('inf'))
 
             
             self._randomize_weapon = True

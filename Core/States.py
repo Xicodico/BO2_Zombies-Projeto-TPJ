@@ -326,7 +326,7 @@ class Attack(ZombieState):
         if(zmb._attack_cooldown == 0):
             p = zmb._closeToPlayer["player"]
             if not p._invicible:
-                p.set_health(p.get_health() - 50)
+                p.set_health(p.get_health() - ZOMBIE_DAMAGE)
                 p.blood_hit(BLOOD_HIT_ATTACK, BLOOD_HIT_DECAY)
                 zmb._attack_cooldown = ZOMBIE_ATTACK_COOLDOWN
 

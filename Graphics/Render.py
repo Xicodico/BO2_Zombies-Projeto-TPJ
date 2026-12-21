@@ -82,9 +82,10 @@ class Render():
             self.display.blit(rotate, rect)
 
             if zombie._explosion_lifetime > 0 and zombie._exploded:
-                pygame.draw.circle(self.display, 'darkorange1', \
-                                    center=(screen_pos.x,screen_pos.y), \
-                                    radius=zombie._explosion_radius, width=0)
+                radius = zombie._explosion_radius
+                explosion = pygame.Surface((2 * radius, 2 * radius), pygame.SRCALPHA)
+                pygame.draw.circle(explosion, (255, 127, 0, 64), (radius, radius), radius)
+                self.display.blit(explosion, (screen_pos.x - radius, screen_pos.y - radius))
 
     def draw_players(self, players: list[Player]) -> None:
         for player in players:

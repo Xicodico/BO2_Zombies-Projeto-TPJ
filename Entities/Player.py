@@ -7,6 +7,7 @@ from Graphics.Animation import PlayerAnimation
 from Graphics.Camera import Camera
 
 from constants import PLAYER_RADIUS, \
+                      PLAYER_START_POINTS, \
                       NORMAL_PLAYER_SPEED, \
                       SPRINT_MULTIPLIER, \
                       PLAYER_SPRITE_FRAME,\
@@ -53,6 +54,7 @@ class Player():
         self._moving = False
 
 
+<<<<<<< Updated upstream
         self._points = 500
         self._points_to_render: list[int] = []
         self._health = 100
@@ -158,6 +160,11 @@ class Player():
 
     def set_weapon(self, weapon: Weapon) -> None:
         self._weapon = weapon
+        if 'Speed_Cola' in self._current_perks:
+            weapon.set_reload_time(weapon.get_reload_time() * 0.5)
+            weapon.set_reload_cooldown(weapon.get_reload_cooldown() * 0.5)
+        if 'InstaKill' in self._current_magics:
+            weapon.set_dmg(float('inf'))
 
     def set_shooting(self, flag: bool) -> None:
         self.__shooting = flag
@@ -289,8 +296,6 @@ class Player():
 
 
     def update(self, dt: float, walls, angled) -> None:
-
-        #print(f'self._current_perks: {self._current_perks} ; dt: {dt}\nself.health: {self._health} ; self._downed: {self._downed}\n')
 
         if self._regen_timer > 0:
             self._regen_timer -= dt

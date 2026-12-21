@@ -71,7 +71,6 @@ class MysteryBox_Event(Command):
 
 class Close_MysteryBox_Event(Command):
     def execute(self, mystery_box: Mystery_Box):
-        print('Timer over!')
         if mystery_box._render_random_weapons:
             mystery_box.set_cost(950)
             mystery_box.set_text(f'Hold E for {mystery_box.__class__.__name__.replace('_',' ')} (Cost: {mystery_box._cost})')
